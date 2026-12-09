@@ -4,6 +4,9 @@ export type Lang = 'sql' | 'jq' | 'sh';
 /** How a handle's data is primarily held. */
 export type Kind = 'table' | 'json' | 'text';
 
+/** Formats `export()` can return a handle in. */
+export type ExportFormat = 'rows' | 'json' | 'csv' | 'text';
+
 export type LoadFormat = 'auto' | 'csv' | 'tsv' | 'json' | 'jsonl' | 'text';
 
 export interface LoadOptions {

@@ -8,7 +8,7 @@ import { runJq, type JqVar } from './jq.ts';
 import { runShell, type ShellEnv } from './shell/run.ts';
 import {
   DEFAULT_LIMITS, SandpipeError,
-  type HandleInfo, type Kind, type Limits, type LoadOptions, type RunRequest, type RunResult,
+  type ExportFormat, type HandleInfo, type Kind, type Limits, type LoadOptions, type RunRequest, type RunResult,
 } from './types.ts';
 import { summaryLine } from './summary.ts';
 import { clip, closest, compactJson, countLines, describeShape, rowsToCsv, tablePreview } from './values.ts';
@@ -27,7 +27,7 @@ interface Handle {
 const NAME_RE = /^[A-Za-z_][A-Za-z0-9_]{0,63}$/;
 const RESERVED = new Set(['stdin']);
 
-export type ExportFormat = 'rows' | 'json' | 'csv' | 'text';
+export type { ExportFormat };
 
 export class Engine {
   private handles = new Map<string, Handle>();
@@ -36,6 +36,7 @@ export class Engine {
   private sql: Sql;
   readonly limits: Limits;
 
+  /** @internal Use `createNodeEngine()` (Node) or the `Sandpipe` client (browser). */
   constructor(db: DuckDBBindings, private jq: Jq, limits: Partial<Limits> = {}) {
     this.limits = { ...DEFAULT_LIMITS, ...limits };
     this.sql = new Sql(db, this.limits);

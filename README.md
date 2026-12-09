@@ -25,6 +25,76 @@ await sp.load('users', [{ id: 'alice' }]);  // JS values load as JSON
 const text = await sp.callTool(block.input); // -> "ok: r1: table, 4 rows × 2 cols (...)\n| ... |"
 ```
 
+On a server, `sandpipe/node` runs the same engine in-process (no worker, so no timeouts; bring
+your own isolation):
+
+```ts
+import { createNodeEngine } from 'sandpipe/node';
+
+const engine = await createNodeEngine();
+engine.load('orders', csvText);
+const result = engine.run({ lang: 'sql', program: 'SELECT count(*) FROM orders' });
+```
+
+## Installing
+
+The package is self-contained: DuckDB, jq, Arrow and RE2 are bundled into `dist/` along with
+their wasm files, so it has **no runtime dependencies** and never fetches anything at runtime
+(DuckDB extension downloads are disabled). The tarball is ~18 MB (~81 MB unpacked, mostly the
+two DuckDB wasm builds). Requires Node ≥ 20 for `sandpipe/node`; ES2022 browsers with module
+workers for the client.
+
+**Build the tarball** (on a machine with this repo and its dev dependencies):
+
+```bash
+npm ci && npm pack     # runs the build via `prepack`; writes sandpipe-<version>.tgz
+```
+
+**Airgapped install.** Copy the `.tgz` across and install it directly. Because it has no
+dependencies, npm needs no registry and no cache:
+
+```bash
+npm install ./sandpipe-0.0.1.tgz --offline
+```
+
+**Private npm mirror** (Verdaccio, Artifactory, Nexus, …). Publish the tarball once, then
+install by name as usual:
+
+```bash
+npm publish ./sandpipe-0.0.1.tgz --registry https://npm.internal.example/
+npm install sandpipe --registry https://npm.internal.example/
+```
+
+Publishing the prebuilt tarball doesn't run any scripts, so the publishing machine doesn't need
+the dev dependencies. npm uploads the tarball base64-encoded in one request (~24 MB), which is
+over some registries' default upload limit; on Verdaccio set `max_body_size: 100mb`.
+
+## Deploying in a web app
+
+The browser client starts its worker with `new Worker(new URL('./worker.js', import.meta.url))`,
+and the worker finds its wasm the same way, so:
+
+- **Vite:** nothing to configure; the worker and the three `.wasm` files are emitted as assets
+  (tested with `vite build` and the dev server). webpack 5 recognises the same pattern but
+  hasn't been tested. With Vite you can add
+  `optimizeDeps: { exclude: ['sandpipe'] }` if the dev server's dependency pre-bundling ever
+  breaks those relative URLs (it didn't with Vite 8 in our tests).
+- **No bundler, or one that doesn't handle `new URL(…, import.meta.url)`:** serve
+  `node_modules/sandpipe/dist/` as static files (it has no bare imports, so browsers load it
+  as-is), and either import `index.js` from there or point the client at it:
+
+  ```ts
+  const sp = await Sandpipe.create({ assetBaseUrl: '/static/sandpipe/' }); // worker.js + *.wasm
+  ```
+
+  The directory must be same-origin (browsers only start same-origin workers), and the server
+  should send `.wasm` as `application/wasm`.
+
+The wasm files are large (34 MB and 38 MB; about 8 MB each gzipped), so enable compression for
+them. Browsers download only one of the two DuckDB builds (`eh` on anything current, `mvp` as
+the fallback). Third-party licenses for everything bundled are in
+`dist/THIRD_PARTY_LICENSES.txt`.
+
 ## Security model
 
 The agent never supplies JavaScript, only programs in three interpreted languages, and each
@@ -57,16 +127,23 @@ injection; label tool results as data in your agent loop.
 - `src/jq.ts` – jq wrapper and flag allowlist
 - `src/shell/` – tokenizer/parser, executor, built-in commands
 - `src/tool.ts` – the tool definition and result formatting the model sees
-- `src/worker.ts`, `src/client.ts` – browser worker and main-thread client with timeouts
-- `src/node.ts` – in-process engine for Node (tests; no timeout enforcement)
+- `src/worker.ts`, `src/client.ts`, `src/protocol.ts` – browser worker and main-thread client
+  with timeouts
+- `src/node.ts` – in-process engine for Node (`sandpipe/node`; no timeout enforcement)
+- `src/assets.ts`, `src/node-assets.ts` – where the wasm files are when running from source;
+  the build swaps in `build/*.ts`, which point next to the bundled files
+- `scripts/build.mjs` – builds `dist/` (esbuild bundles, wasm, `.d.ts`, licenses)
 
 ## Development
 
 ```bash
-npm test          # vitest, runs the engine in Node
-npm run dev       # playground at http://localhost:5199
+npm test            # vitest, runs the engine from source in Node
+npm run dev         # playground at http://localhost:5199 (runs from source)
 npm run typecheck
+npm run build       # dist/
+npm run test:dist   # smoke test of the built dist/node.js
 ```
 
-The worker uses Vite `?url` imports for wasm assets and an alias for DuckDB's synchronous
-browser build (not in its exports map); see `demo/vite.config.ts`.
+Running from source relies on Vite: the worker uses `?url` imports for the wasm files and an
+alias for DuckDB's synchronous browser build (not in its exports map); see
+`demo/vite.config.ts`. The built package has neither requirement.

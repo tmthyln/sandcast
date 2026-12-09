@@ -2,10 +2,9 @@
 // a program runs past it, the worker is terminated (the only reliable way to stop a busy wasm
 // loop), a fresh one is started, and the handles that existed before the call are rebuilt by
 // replaying the loads and runs that produced them.
-import type { WorkerRequest, WorkerResponse } from './worker.ts';
-import type { ExportFormat } from './engine.ts';
+import type { WorkerRequest, WorkerResponse } from './protocol.ts';
 import { formatResult, parseToolInput } from './tool.ts';
-import type { HandleInfo, Limits, LoadOptions, RunRequest, RunResult } from './types.ts';
+import type { ExportFormat, HandleInfo, Limits, LoadOptions, RunRequest, RunResult } from './types.ts';
 
 export interface SandpipeOptions {
   /** Per-call time limit. Default 10 s. */
@@ -13,6 +12,13 @@ export interface SandpipeOptions {
   /** Time limit for starting a worker and replaying state after a restart. Default 60 s. */
   startupTimeoutMs?: number;
   limits?: Partial<Limits>;
+  /**
+   * URL of a directory serving the package's `dist/` files (worker.js and the .wasm files), for
+   * setups where the bundler doesn't handle `new URL(…, import.meta.url)` or the files are
+   * deployed separately. Must be same-origin (browsers only start same-origin workers).
+   * Default: next to this module.
+   */
+  assetBaseUrl?: string | URL;
   /** Override how the worker is created (e.g. for a custom bundler setup). */
   createWorker?: () => Worker;
 }
@@ -24,7 +30,15 @@ type Op =
 
 class Timeout extends Error {}
 
+// Keep this a literal `new Worker(new URL('./worker.ts', import.meta.url), …)`: bundlers detect the
+// pattern, and the package build rewrites the path to './worker.js'.
 const defaultWorker = () => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module', name: 'sandpipe' });
+
+/** Directory URL with a trailing slash, resolved against the page. */
+const dirUrl = (u: string | URL) => {
+  const s = new URL(u, globalThis.location?.href).href;
+  return s.endsWith('/') ? s : s + '/';
+};
 
 export class Sandpipe {
   private worker!: Worker;
@@ -137,7 +151,12 @@ export class Sandpipe {
   }
 
   private async start(): Promise<void> {
-    this.worker = (this.opts.createWorker ?? defaultWorker)();
+    const base = this.opts.assetBaseUrl === undefined ? undefined : dirUrl(this.opts.assetBaseUrl);
+    this.worker = this.opts.createWorker
+      ? this.opts.createWorker()
+      : base
+        ? new Worker(new URL('worker.js', base), { type: 'module', name: 'sandpipe' })
+        : defaultWorker();
     this.worker.onmessage = (ev: MessageEvent<WorkerResponse>) => {
       const p = this.pending.get(ev.data.id);
       if (!p) return;
@@ -149,7 +168,7 @@ export class Sandpipe {
       for (const p of this.pending.values()) p.reject(new Error(`sandpipe worker error: ${ev.message}`));
       this.pending.clear();
     };
-    await this.call('init', [this.opts.limits ?? {}], this.startupTimeoutMs);
+    await this.call('init', [{ limits: this.opts.limits ?? {}, assetBaseUrl: base }], this.startupTimeoutMs);
   }
 
   private async restart(): Promise<void> {
