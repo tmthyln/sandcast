@@ -7,7 +7,7 @@ contain breaking changes.
 
 ## [Unreleased]
 
-## [0.0.1] - {{RELEASE_DATE}}
+## [0.0.1] - 2026-12-08
 
 ### Added
 

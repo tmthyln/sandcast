@@ -4,7 +4,7 @@
   "description": "Sandboxed in-browser data manipulation for agents: SQL, jq and a shell-style pipeline over CSV/JSON, with no arbitrary code execution.",
   "type": "module",
   "license": "MIT",
-  "author": "{{AUTHOR}}",
+  "author": "Timothy Lin <32549553+tmthyln@users.noreply.github.com>",
   "homepage": "https://github.com/tmthyln/sandcast#readme",
   "repository": {
     "type": "git",

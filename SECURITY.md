@@ -5,12 +5,14 @@ bugs we most want to hear about.
 
 ## Reporting a vulnerability
 
-Please report vulnerabilities privately to **{{SECURITY_CONTACT}}** rather than in a public
-issue. Include the program (`lang` and `program`), the data it ran against if relevant, the
-sandcast version, and the browser or Node version.
+Please report vulnerabilities privately through GitHub's
+[private vulnerability reporting](https://github.com/tmthyln/sandcast/security/advisories/new)
+(the repository's **Security** tab → **Report a vulnerability**), not in a public issue.
+Include the program (`lang` and `program`), the data it ran against if relevant, the sandcast
+version, and the browser or Node version.
 
-We aim to acknowledge reports within {{RESPONSE_DAYS}} days and to agree on a disclosure date
-with you once a fix is ready.
+We aim to acknowledge reports within 14 days and to agree on a disclosure date with you once a
+fix is ready.
 
 ## Supported versions
 
