@@ -1,4 +1,4 @@
-import { SandpipeError } from '../types.ts';
+import { SandcastError } from '../types.ts';
 import { closest } from '../values.ts';
 import { parse, type Command, type Pipeline } from './parse.ts';
 import { COMMANDS, UNSUPPORTED, type CmdResult } from './commands.ts';
@@ -40,7 +40,7 @@ export function runShell(src: string, env: ShellEnv, maxBytes: number): ShellRes
       let out = r.out;
       if (cmd.mergeErr) out += r.err;
       else if (!cmd.discardErr && r.err) stderr += r.err.endsWith('\n') ? r.err : r.err + '\n';
-      if (out.length > maxBytes) throw new SandpipeError(`shell: output of ${cmd.argv[0]} exceeds ${maxBytes} bytes`);
+      if (out.length > maxBytes) throw new SandcastError(`shell: output of ${cmd.argv[0]} exceeds ${maxBytes} bytes`);
       if (cmd.out) {
         const target = stripExt(cmd.out.name);
         const prev = cmd.out.append && env.exists(target) ? env.read(target) : '';
@@ -51,7 +51,7 @@ export function runShell(src: string, env: ShellEnv, maxBytes: number): ShellRes
       last = r.code;
       if (i === pl.length - 1) {
         stdout += out;
-        if (stdout.length > maxBytes) throw new SandpipeError(`shell: output exceeds ${maxBytes} bytes`);
+        if (stdout.length > maxBytes) throw new SandcastError(`shell: output exceeds ${maxBytes} bytes`);
       }
     }
     return last;
@@ -74,7 +74,7 @@ export function resolveHandle(env: ShellEnv, name: string): string {
   if (env.exists(stripExt(name))) return stripExt(name);
   {
     const near = closest(stripExt(name), env.names());
-    throw new SandpipeError(
+    throw new SandcastError(
       `${name}: no such handle`,
       (near ? `Did you mean ${near}? ` : '') + `Handles act as files; available: ${env.names().join(', ') || '(none)'}`,
     );
@@ -99,7 +99,7 @@ function runCommand(cmd: Command, stdin: string | null, env: ShellEnv): CmdResul
   try {
     return impl(args, stdin, env);
   } catch (e) {
-    if (e instanceof SandpipeError) {
+    if (e instanceof SandcastError) {
       const msg = e.message.startsWith(name + ':') ? e.message : `${name}: ${e.message}`;
       return { out: '', err: msg, code: 2, hint: e.hint };
     }

@@ -76,9 +76,9 @@ export const DEFAULT_LIMITS: Limits = {
 };
 
 /** An error whose message is meant to be shown to the agent verbatim. */
-export class SandpipeError extends Error {
+export class SandcastError extends Error {
   constructor(message: string, public hint?: string) {
     super(message);
-    this.name = 'SandpipeError';
+    this.name = 'SandcastError';
   }
 }

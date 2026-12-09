@@ -1,4 +1,4 @@
-# sandpipe
+# sandcast
 
 Sandboxed, in-browser data manipulation for agents. An agent gets one tool and three languages
 it already knows, all running over named datasets ("handles"):
@@ -14,22 +14,22 @@ agent-readable preview, so the agent chains steps by name instead of round-tripp
 through its context.
 
 ```ts
-import { Sandpipe, sandpipeTool, formatHandles } from 'sandpipe';
+import { Sandcast, sandcastTool, formatHandles } from 'sandcast';
 
-const sp = await Sandpipe.create({ timeoutMs: 10_000 });
+const sp = await Sandcast.create({ timeoutMs: 10_000 });
 await sp.load('orders', csvText);          // format sniffed: csv/tsv/json/jsonl/text
 await sp.load('users', [{ id: 'alice' }]);  // JS values load as JSON
 
-// Give the model `sandpipeTool` (Anthropic tool format) plus formatHandles(await sp.list())
+// Give the model `sandcastTool` (Anthropic tool format) plus formatHandles(await sp.list())
 // in the system prompt; then for each tool_use block:
 const text = await sp.callTool(block.input); // -> "ok: r1: table, 4 rows × 2 cols (...)\n| ... |"
 ```
 
-On a server, `sandpipe/node` runs the same engine in-process (no worker, so no timeouts; bring
+On a server, `sandcast/node` runs the same engine in-process (no worker, so no timeouts; bring
 your own isolation):
 
 ```ts
-import { createNodeEngine } from 'sandpipe/node';
+import { createNodeEngine } from 'sandcast/node';
 
 const engine = await createNodeEngine();
 engine.load('orders', csvText);
@@ -41,28 +41,28 @@ const result = engine.run({ lang: 'sql', program: 'SELECT count(*) FROM orders' 
 The package is self-contained: DuckDB, jq, Arrow and RE2 are bundled into `dist/` along with
 their wasm files, so it has **no runtime dependencies** and never fetches anything at runtime
 (DuckDB extension downloads are disabled). The tarball is ~18 MB (~81 MB unpacked, mostly the
-two DuckDB wasm builds). Requires Node ≥ 20 for `sandpipe/node`; ES2022 browsers with module
+two DuckDB wasm builds). Requires Node ≥ 20 for `sandcast/node`; ES2022 browsers with module
 workers for the client.
 
 **Build the tarball** (on a machine with this repo and its dev dependencies):
 
 ```bash
-npm ci && npm pack     # runs the build via `prepack`; writes sandpipe-<version>.tgz
+npm ci && npm pack     # runs the build via `prepack`; writes sandcast-<version>.tgz
 ```
 
 **Airgapped install.** Copy the `.tgz` across and install it directly. Because it has no
 dependencies, npm needs no registry and no cache:
 
 ```bash
-npm install ./sandpipe-0.0.1.tgz --offline
+npm install ./sandcast-0.0.1.tgz --offline
 ```
 
 **Private npm mirror** (Verdaccio, Artifactory, Nexus, …). Publish the tarball once, then
 install by name as usual:
 
 ```bash
-npm publish ./sandpipe-0.0.1.tgz --registry https://npm.internal.example/
-npm install sandpipe --registry https://npm.internal.example/
+npm publish ./sandcast-0.0.1.tgz --registry https://npm.internal.example/
+npm install sandcast --registry https://npm.internal.example/
 ```
 
 Publishing the prebuilt tarball doesn't run any scripts, so the publishing machine doesn't need
@@ -77,14 +77,14 @@ and the worker finds its wasm the same way, so:
 - **Vite:** nothing to configure; the worker and the three `.wasm` files are emitted as assets
   (tested with `vite build` and the dev server). webpack 5 recognises the same pattern but
   hasn't been tested. With Vite you can add
-  `optimizeDeps: { exclude: ['sandpipe'] }` if the dev server's dependency pre-bundling ever
+  `optimizeDeps: { exclude: ['sandcast'] }` if the dev server's dependency pre-bundling ever
   breaks those relative URLs (it didn't with Vite 8 in our tests).
 - **No bundler, or one that doesn't handle `new URL(…, import.meta.url)`:** serve
-  `node_modules/sandpipe/dist/` as static files (it has no bare imports, so browsers load it
+  `node_modules/sandcast/dist/` as static files (it has no bare imports, so browsers load it
   as-is), and either import `index.js` from there or point the client at it:
 
   ```ts
-  const sp = await Sandpipe.create({ assetBaseUrl: '/static/sandpipe/' }); // worker.js + *.wasm
+  const sp = await Sandcast.create({ assetBaseUrl: '/static/sandcast/' }); // worker.js + *.wasm
   ```
 
   The directory must be same-origin (browsers only start same-origin workers), and the server
@@ -129,7 +129,7 @@ injection; label tool results as data in your agent loop.
 - `src/tool.ts` – the tool definition and result formatting the model sees
 - `src/worker.ts`, `src/client.ts`, `src/protocol.ts` – browser worker and main-thread client
   with timeouts
-- `src/node.ts` – in-process engine for Node (`sandpipe/node`; no timeout enforcement)
+- `src/node.ts` – in-process engine for Node (`sandcast/node`; no timeout enforcement)
 - `src/assets.ts`, `src/node-assets.ts` – where the wasm files are when running from source;
   the build swaps in `build/*.ts`, which point next to the bundled files
 - `scripts/build.mjs` – builds `dist/` (esbuild bundles, wasm, `.d.ts`, licenses)

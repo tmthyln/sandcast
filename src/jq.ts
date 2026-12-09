@@ -1,7 +1,7 @@
 // jq (jq 1.8 compiled to WASM). jq-wasm runs against an isolated in-memory filesystem, but we
 // still allowlist CLI flags so programs can't name files or tweak the runtime.
 import type { Jq } from 'jq-wasm';
-import { SandpipeError } from './types.ts';
+import { SandcastError } from './types.ts';
 
 /** Flags that only change parsing/printing. */
 const NOARG_FLAGS = new Set([
@@ -39,11 +39,11 @@ export function checkFlags(flags: string[]): void {
     const f = flags[i];
     if (NOARG_FLAGS.has(f)) continue;
     if (ARG_FLAGS.has(f)) {
-      if (flags[i + 2] === undefined) throw new SandpipeError(`jq: ${f} needs NAME and VALUE`);
+      if (flags[i + 2] === undefined) throw new SandcastError(`jq: ${f} needs NAME and VALUE`);
       i += 2;
       continue;
     }
-    throw new SandpipeError(
+    throw new SandcastError(
       `jq: flag ${f} is not supported`,
       'Supported: -r -j -c -s -n -R -S -e -a --tab --arg NAME VALUE --argjson NAME JSON. Reference other handles as $name.',
     );
@@ -53,7 +53,7 @@ export function checkFlags(flags: string[]): void {
 export function runJq(jq: Jq, input: string | null, program: string, flags: string[], vars: JqVar[]): JqOutput {
   checkFlags(flags);
   if (/(^|[^\w.$])(import|include)\s*"/.test(program)) {
-    throw new SandpipeError('jq: modules (import/include) are not available');
+    throw new SandcastError('jq: modules (import/include) are not available');
   }
   const all = [...flags];
   if (input === null && !all.includes('-n') && !all.includes('--null-input')) all.push('-n');
@@ -62,7 +62,7 @@ export function runJq(jq: Jq, input: string | null, program: string, flags: stri
   if (!raw) all.push('-c');
   const res = jq.raw(input ?? 'null', program, all);
   if (res.exitCode !== 0 && res.stderr) {
-    throw new SandpipeError(res.stderr.replace(/\n+$/, '').replace(/^jq: error \(at [^)]*\): /, 'jq: '));
+    throw new SandcastError(res.stderr.replace(/\n+$/, '').replace(/^jq: error \(at [^)]*\): /, 'jq: '));
   }
   if (raw) {
     // jq-wasm trims the final newline; restore it unless output is joined (-j).

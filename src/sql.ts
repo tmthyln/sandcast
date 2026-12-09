@@ -3,7 +3,7 @@ import {
   Bool, Field, Float64, Int32, List, Struct, Table, Utf8, tableToIPC, vectorFromArray, type DataType, type Vector,
 } from 'apache-arrow';
 import type { DuckDBBindings, DuckDBConnection } from '@duckdb/duckdb-wasm/blocking';
-import { SandpipeError, type Column, type Limits } from './types.ts';
+import { SandcastError, type Column, type Limits } from './types.ts';
 import { arrowToRows } from './values.ts';
 
 /** The only directory DuckDB may read from once locked; it holds data we registered ourselves. */
@@ -39,7 +39,7 @@ export class Sql {
     try {
       return this.conn.query(sql);
     } catch (e) {
-      throw toSandpipeError(e);
+      throw toSandcastError(e);
     }
   }
 
@@ -58,14 +58,14 @@ export class Sql {
 
   createFromRows(table: string, rows: Record<string, unknown>[]): void {
     this.drop(table);
-    if (rows.length === 0) throw new SandpipeError('cannot make a table from an empty array');
+    if (rows.length === 0) throw new SandcastError('cannot make a table from an empty array');
     const arrowTable = rowsToArrow(rows);
     try {
       // Go through IPC bytes rather than insertArrowTable: DuckDB may hold a different copy of
       // apache-arrow (CJS vs ESM), and a foreign Table instance is silently ignored.
       this.conn.insertArrowFromIPCStream(tableToIPC(arrowTable, 'stream'), { name: table, create: true });
     } catch (e) {
-      throw toSandpipeError(e);
+      throw toSandcastError(e);
     }
   }
 
@@ -89,7 +89,7 @@ export class Sql {
     }
     for (const i of significant) {
       if (toks.types[i] === TOKEN.OPERATOR && texts[i].includes(';')) {
-        throw new SandpipeError(
+        throw new SandcastError(
           'only one SQL statement per call',
           'Run statements separately; each result is saved as a handle you can query next.',
         );
@@ -99,7 +99,7 @@ export class Sql {
     const firstWord = first === undefined ? '' : texts[first].toLowerCase().replace(/^\((.*)$/, '(');
     const head = firstWord.startsWith('(') ? '(' : firstWord.split(/\s/)[0];
     if (!QUERY_STARTS.has(head)) {
-      throw new SandpipeError(
+      throw new SandcastError(
         `only queries are allowed (got ${JSON.stringify(head.toUpperCase() || 'empty program')})`,
         'Use SELECT / WITH / FROM. Results are saved as new handles, so CREATE, INSERT, COPY etc. are not needed.',
       );
@@ -217,14 +217,14 @@ function rowsToArrow(rows: Record<string, unknown>[]): Table {
   return new Table(cols);
 }
 
-function toSandpipeError(e: unknown): SandpipeError {
+function toSandcastError(e: unknown): SandcastError {
   let msg = e instanceof Error ? e.message : String(e);
   try {
     const parsed = JSON.parse(msg);
     if (parsed.exception_message) msg = `${parsed.exception_type} Error: ${parsed.exception_message}`;
   } catch {}
   if (/file system operations are disabled|external extensions is disabled/.test(msg)) {
-    return new SandpipeError(msg.split('\n')[0], 'SQL can only read sandpipe handles; files, URLs and extensions are not available.');
+    return new SandcastError(msg.split('\n')[0], 'SQL can only read sandcast handles; files, URLs and extensions are not available.');
   }
-  return new SandpipeError(msg.trim());
+  return new SandcastError(msg.trim());
 }

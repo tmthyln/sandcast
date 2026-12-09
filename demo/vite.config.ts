@@ -8,7 +8,7 @@ export default defineConfig({
   resolve: {
     alias: {
       // The synchronous browser build isn't in @duckdb/duckdb-wasm's exports map.
-      'sandpipe-duckdb-blocking': nm('@duckdb/duckdb-wasm/dist/duckdb-browser-blocking.mjs'),
+      'sandcast-duckdb-blocking': nm('@duckdb/duckdb-wasm/dist/duckdb-browser-blocking.mjs'),
     },
   },
   worker: { format: 'es' },

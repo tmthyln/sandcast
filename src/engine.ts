@@ -7,7 +7,7 @@ import { Sql } from './sql.ts';
 import { runJq, type JqVar } from './jq.ts';
 import { runShell, type ShellEnv } from './shell/run.ts';
 import {
-  DEFAULT_LIMITS, SandpipeError,
+  DEFAULT_LIMITS, SandcastError,
   type ExportFormat, type HandleInfo, type Kind, type Limits, type LoadOptions, type RunRequest, type RunResult,
 } from './types.ts';
 import { summaryLine } from './summary.ts';
@@ -36,7 +36,7 @@ export class Engine {
   private sql: Sql;
   readonly limits: Limits;
 
-  /** @internal Use `createNodeEngine()` (Node) or the `Sandpipe` client (browser). */
+  /** @internal Use `createNodeEngine()` (Node) or the `Sandcast` client (browser). */
   constructor(db: DuckDBBindings, private jq: Jq, limits: Partial<Limits> = {}) {
     this.limits = { ...DEFAULT_LIMITS, ...limits };
     this.sql = new Sql(db, this.limits);
@@ -50,7 +50,7 @@ export class Engine {
       const format = opts.format ?? 'auto';
       const source = `load(${format})`;
       if (typeof data !== 'string') {
-        if (format !== 'auto' && format !== 'json') throw new SandpipeError(`format ${format} needs string data`);
+        if (format !== 'auto' && format !== 'json') throw new SandcastError(`format ${format} needs string data`);
         this.put({ name, kind: 'json', source, table: false, values: [structuredClone(data)] });
       } else if (format === 'json') {
         this.put({ name, kind: 'json', source, table: false, values: [parseJson(data)] });
@@ -88,7 +88,7 @@ export class Engine {
         case 'sh': {
           const res = runShell(req.program, this.shellEnv(notes), this.limits.maxTextBytes);
           if (res.exitCode !== 0 && res.stderr) {
-            throw new SandpipeError(res.stderr.trim(), res.hint);
+            throw new SandcastError(res.stderr.trim(), res.hint);
           }
           this.put({ name: out, kind: 'text', source: 'sh', table: false, text: res.stdout });
           if (res.stderr) notes.push(`stderr: ${res.stderr.trim()}`);
@@ -96,7 +96,7 @@ export class Engine {
           break;
         }
         default:
-          throw new SandpipeError(`unknown lang ${JSON.stringify((req as RunRequest).lang)}`, 'Use "sql", "jq" or "sh".');
+          throw new SandcastError(`unknown lang ${JSON.stringify((req as RunRequest).lang)}`, 'Use "sql", "jq" or "sh".');
       }
       return this.result(out, notes);
     });
@@ -220,12 +220,12 @@ export class Engine {
   }
 
   private explainSqlError(e: unknown): unknown {
-    if (!(e instanceof SandpipeError)) return e;
+    if (!(e instanceof SandcastError)) return e;
     const m = /Table with name (\S+) does not exist/.exec(e.message);
     if (m) {
       const missing = m[1].replace(/[!"]/g, '');
       const near = closest(missing, [...this.handles.keys()]);
-      return new SandpipeError(
+      return new SandcastError(
         e.message.split('\n')[0],
         (near ? `Did you mean ${near}? ` : '') + `Available handles: ${[...this.handles.keys()].join(', ') || '(none)'}`,
       );
@@ -328,7 +328,7 @@ export class Engine {
       if (r.ok) r.ms = Math.round(performance.now() - t0);
       return r;
     } catch (e) {
-      if (e instanceof SandpipeError) return { ok: false, error: e.message, ...(e.hint ? { hint: e.hint } : {}) };
+      if (e instanceof SandcastError) return { ok: false, error: e.message, ...(e.hint ? { hint: e.hint } : {}) };
       return { ok: false, error: `internal error: ${e instanceof Error ? e.message : String(e)}` };
     }
   }
@@ -337,7 +337,7 @@ export class Engine {
     const h = this.handles.get(name);
     if (!h) {
       const near = closest(name, [...this.handles.keys()]);
-      throw new SandpipeError(
+      throw new SandcastError(
         `no handle named ${JSON.stringify(name)}`,
         (near ? `Did you mean ${near}? ` : '') + `Available: ${[...this.handles.keys()].join(', ') || '(none)'}`,
       );
@@ -358,7 +358,7 @@ export class Engine {
 
   private checkName(name: string): void {
     if (!NAME_RE.test(name) || RESERVED.has(name) || name.startsWith('__sp_')) {
-      throw new SandpipeError(
+      throw new SandcastError(
         `invalid handle name ${JSON.stringify(name)}`,
         'Names are letters, digits and underscores, starting with a letter or underscore (e.g. orders, top_10).',
       );
@@ -377,7 +377,7 @@ function parseJson(text: string): unknown {
   try {
     return JSON.parse(text);
   } catch (e) {
-    throw new SandpipeError(`invalid JSON: ${(e as Error).message}`);
+    throw new SandcastError(`invalid JSON: ${(e as Error).message}`);
   }
 }
 
@@ -395,7 +395,7 @@ function parseJsonLines(text: string): unknown[] {
     try {
       out.push(JSON.parse(line));
     } catch (e) {
-      throw new SandpipeError(`invalid JSON on line ${n}: ${(e as Error).message}`);
+      throw new SandcastError(`invalid JSON on line ${n}: ${(e as Error).message}`);
     }
   }
   return out;

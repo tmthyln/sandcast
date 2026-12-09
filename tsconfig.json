@@ -20,7 +20,7 @@
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "paths": {
-      "sandpipe-duckdb-blocking": [
+      "sandcast-duckdb-blocking": [
         "./node_modules/@duckdb/duckdb-wasm/dist/duckdb-browser-blocking.d.ts"
       ]
     }

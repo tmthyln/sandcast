@@ -5,7 +5,7 @@
 //
 // Wasm locations come from the client (`assetBaseUrl`) or from ./assets.ts, which the package
 // build replaces so the files resolve next to dist/worker.js.
-import * as duckdb from 'sandpipe-duckdb-blocking';
+import * as duckdb from 'sandcast-duckdb-blocking';
 import { loadJq } from 'jq-wasm';
 import { defaultWasmUrls, type WasmUrls } from './assets.ts';
 import { Engine } from './engine.ts';
@@ -44,7 +44,7 @@ self.onmessage = async (ev: MessageEvent<WorkerRequest>) => {
       await init(args[0]);
       return reply({ ok: true, value: null });
     }
-    if (!engine) throw new Error('sandpipe worker is not initialised');
+    if (!engine) throw new Error('sandcast worker is not initialised');
     const fn = (engine as any)[method] as (...a: unknown[]) => unknown;
     reply({ ok: true, value: fn.apply(engine, args) });
   } catch (e) {

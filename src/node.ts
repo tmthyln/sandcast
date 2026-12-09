@@ -1,4 +1,4 @@
-// Node entry (`sandpipe/node`): an in-process engine (no worker, so no timeout enforcement).
+// Node entry (`sandcast/node`): an in-process engine (no worker, so no timeout enforcement).
 // Used by tests and for server-side use where the caller provides its own isolation.
 import { readFileSync } from 'node:fs';
 import * as duckdb from '@duckdb/duckdb-wasm/blocking';

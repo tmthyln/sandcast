@@ -1,4 +1,4 @@
-import { Sandpipe, formatResult, sandpipeTool, type Lang, type RunRequest } from '../src/index.ts';
+import { Sandcast, formatResult, sandcastTool, type Lang, type RunRequest } from '../src/index.ts';
 import { EVENTS_JSONL, LOG_TEXT, ORDERS_CSV, USERS } from '../test/fixtures.ts';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -42,7 +42,7 @@ function show(text: string, isError: boolean) {
   output.classList.toggle('err', isError);
 }
 
-async function refreshHandles(sp: Sandpipe) {
+async function refreshHandles(sp: Sandcast) {
   const list = await sp.list();
   const ul = $('handles');
   ul.replaceChildren(...list.map((h) => {
@@ -64,10 +64,10 @@ async function refreshHandles(sp: Sandpipe) {
 }
 
 async function main() {
-  $('tooldef').textContent = JSON.stringify(sandpipeTool, null, 2);
+  $('tooldef').textContent = JSON.stringify(sandcastTool, null, 2);
   program.value = drafts.sql;
   const t0 = performance.now();
-  const sp = await Sandpipe.create({ timeoutMs: 3000 });
+  const sp = await Sandcast.create({ timeoutMs: 3000 });
   await sp.load('orders', ORDERS_CSV);
   await sp.load('users', USERS);
   await sp.load('events', EVENTS_JSONL);

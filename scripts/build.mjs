@@ -2,9 +2,9 @@
 // files sit next to them, so the published package has no runtime dependencies and dist/ can
 // be served as-is.
 //
-//   dist/index.js      browser entry (`sandpipe`): client + tool helpers, no dependencies
+//   dist/index.js      browser entry (`sandcast`): client + tool helpers, no dependencies
 //   dist/worker.js     Web Worker: DuckDB (synchronous build), jq, engine
-//   dist/node.js       Node entry (`sandpipe/node`): in-process engine
+//   dist/node.js       Node entry (`sandcast/node`): in-process engine
 //   dist/*.wasm        duckdb-mvp, duckdb-eh, jq
 //   dist/types/        .d.ts files
 //   dist/THIRD_PARTY_LICENSES.txt
@@ -59,7 +59,7 @@ const results = await Promise.all([
     outdir: dist,
     platform: 'browser',
     // The synchronous browser build isn't in @duckdb/duckdb-wasm's exports map.
-    alias: { 'sandpipe-duckdb-blocking': nm('@duckdb/duckdb-wasm/dist/duckdb-browser-blocking.mjs') },
+    alias: { 'sandcast-duckdb-blocking': nm('@duckdb/duckdb-wasm/dist/duckdb-browser-blocking.mjs') },
   }),
   build({
     ...common,
@@ -70,12 +70,12 @@ const results = await Promise.all([
     // DuckDB's Node build is CommonJS and requires Node built-ins.
     banner: {
       js: [
-        "import { createRequire as __sandpipeCreateRequire } from 'node:module';",
-        "import { dirname as __sandpipeDirname } from 'node:path';",
-        "import { fileURLToPath as __sandpipeFileURLToPath } from 'node:url';",
-        'const require = __sandpipeCreateRequire(import.meta.url);',
-        'const __filename = __sandpipeFileURLToPath(import.meta.url);',
-        'const __dirname = __sandpipeDirname(__filename);',
+        "import { createRequire as __sandcastCreateRequire } from 'node:module';",
+        "import { dirname as __sandcastDirname } from 'node:path';",
+        "import { fileURLToPath as __sandcastFileURLToPath } from 'node:url';",
+        'const require = __sandcastCreateRequire(import.meta.url);',
+        'const __filename = __sandcastFileURLToPath(import.meta.url);',
+        'const __dirname = __sandcastDirname(__filename);',
       ].join('\n'),
     },
   }),
@@ -130,7 +130,7 @@ for (const r of results) {
     if (m) bundled.add(m[1]);
   }
 }
-let licenses = 'sandpipe bundles the following third-party software.\n';
+let licenses = 'sandcast bundles the following third-party software.\n';
 for (const name of [...bundled].sort()) {
   const dir = nm(name);
   const pkg = JSON.parse(readFileSync(path.join(dir, 'package.json'), 'utf8'));

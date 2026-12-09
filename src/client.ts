@@ -6,7 +6,7 @@ import type { WorkerRequest, WorkerResponse } from './protocol.ts';
 import { formatResult, parseToolInput } from './tool.ts';
 import type { ExportFormat, HandleInfo, Limits, LoadOptions, RunRequest, RunResult } from './types.ts';
 
-export interface SandpipeOptions {
+export interface SandcastOptions {
   /** Per-call time limit. Default 10 s. */
   timeoutMs?: number;
   /** Time limit for starting a worker and replaying state after a restart. Default 60 s. */
@@ -32,7 +32,7 @@ class Timeout extends Error {}
 
 // Keep this a literal `new Worker(new URL('./worker.ts', import.meta.url), …)`: bundlers detect the
 // pattern, and the package build rewrites the path to './worker.js'.
-const defaultWorker = () => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module', name: 'sandpipe' });
+const defaultWorker = () => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module', name: 'sandcast' });
 
 /** Directory URL with a trailing slash, resolved against the page. */
 const dirUrl = (u: string | URL) => {
@@ -40,7 +40,7 @@ const dirUrl = (u: string | URL) => {
   return s.endsWith('/') ? s : s + '/';
 };
 
-export class Sandpipe {
+export class Sandcast {
   private worker!: Worker;
   private nextId = 1;
   private pending = new Map<number, { resolve: (v: unknown) => void; reject: (e: Error) => void }>();
@@ -52,13 +52,13 @@ export class Sandpipe {
   /** Number of times the worker has been restarted after a timeout. */
   restarts = 0;
 
-  private constructor(private opts: SandpipeOptions) {
+  private constructor(private opts: SandcastOptions) {
     this.timeoutMs = opts.timeoutMs ?? 10_000;
     this.startupTimeoutMs = opts.startupTimeoutMs ?? 60_000;
   }
 
-  static async create(opts: SandpipeOptions = {}): Promise<Sandpipe> {
-    const sp = new Sandpipe(opts);
+  static async create(opts: SandcastOptions = {}): Promise<Sandcast> {
+    const sp = new Sandcast(opts);
     await sp.start();
     return sp;
   }
@@ -101,7 +101,7 @@ export class Sandpipe {
 
   dispose(): void {
     this.worker.terminate();
-    for (const p of this.pending.values()) p.reject(new Error('sandpipe disposed'));
+    for (const p of this.pending.values()) p.reject(new Error('sandcast disposed'));
     this.pending.clear();
   }
 
@@ -140,7 +140,7 @@ export class Sandpipe {
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
         this.pending.delete(id);
-        reject(new Timeout(`sandpipe: ${method} timed out`));
+        reject(new Timeout(`sandcast: ${method} timed out`));
       }, timeoutMs);
       this.pending.set(id, {
         resolve: (v) => { clearTimeout(timer); resolve(v); },
@@ -155,7 +155,7 @@ export class Sandpipe {
     this.worker = this.opts.createWorker
       ? this.opts.createWorker()
       : base
-        ? new Worker(new URL('worker.js', base), { type: 'module', name: 'sandpipe' })
+        ? new Worker(new URL('worker.js', base), { type: 'module', name: 'sandcast' })
         : defaultWorker();
     this.worker.onmessage = (ev: MessageEvent<WorkerResponse>) => {
       const p = this.pending.get(ev.data.id);
@@ -165,7 +165,7 @@ export class Sandpipe {
       else p.reject(new Error(ev.data.error));
     };
     this.worker.onerror = (ev) => {
-      for (const p of this.pending.values()) p.reject(new Error(`sandpipe worker error: ${ev.message}`));
+      for (const p of this.pending.values()) p.reject(new Error(`sandcast worker error: ${ev.message}`));
       this.pending.clear();
     };
     await this.call('init', [{ limits: this.opts.limits ?? {}, assetBaseUrl: base }], this.startupTimeoutMs);
@@ -174,7 +174,7 @@ export class Sandpipe {
   private async restart(): Promise<void> {
     this.restarts++;
     this.worker.terminate();
-    for (const p of this.pending.values()) p.reject(new Error('sandpipe worker restarted'));
+    for (const p of this.pending.values()) p.reject(new Error('sandcast worker restarted'));
     this.pending.clear();
     await this.start();
     for (const op of this.log) {

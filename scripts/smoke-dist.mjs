@@ -1,9 +1,9 @@
-// Smoke test for the built package: loads dist/node.js (or the installed `sandpipe/node` when run
-// with SANDPIPE_IMPORT=sandpipe/node) and exercises all three languages plus the lockdown.
+// Smoke test for the built package: loads dist/node.js (or the installed `sandcast/node` when run
+// with SANDCAST_IMPORT=sandcast/node) and exercises all three languages plus the lockdown.
 import assert from 'node:assert/strict';
 
-const spec = process.env.SANDPIPE_IMPORT ?? new URL('../dist/node.js', import.meta.url).href;
-const { createNodeEngine, sandpipeTool } = await import(spec);
+const spec = process.env.SANDCAST_IMPORT ?? new URL('../dist/node.js', import.meta.url).href;
+const { createNodeEngine, sandcastTool } = await import(spec);
 
 const e = await createNodeEngine();
 const must = (r) => { if (!r.ok) throw new Error(`${r.error}${r.hint ? ` (${r.hint})` : ''}`); return r; };
@@ -23,5 +23,5 @@ assert.equal(String(e.export(sh.handle.name, 'text')).trim(), '2');
 const blocked = e.run({ lang: 'sql', program: "SELECT * FROM read_csv('https://example.com/x.csv')" });
 assert.equal(blocked.ok, false, 'external access must be blocked');
 
-assert.equal(sandpipeTool.name.length > 0, true);
+assert.equal(sandcastTool.name.length > 0, true);
 console.log(`dist smoke test passed (${spec})`);

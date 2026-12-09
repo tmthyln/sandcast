@@ -1,10 +1,10 @@
 // The agent-facing surface: one tool definition plus text formatting of results.
-// The description is the main lever on how fluently a model uses sandpipe; keep it short,
+// The description is the main lever on how fluently a model uses sandcast; keep it short,
 // concrete, and in terms of tools the model already knows.
 import type { HandleInfo, RunRequest, RunResult } from './types.ts';
 import { summaryLine } from './summary.ts';
 
-export const TOOL_NAME = 'sandpipe';
+export const TOOL_NAME = 'sandcast';
 
 export const TOOL_DESCRIPTION = `Run a data program in a sandbox over named datasets ("handles"). Pick a language:
 
@@ -29,8 +29,8 @@ export const TOOL_INPUT_SCHEMA = {
   additionalProperties: false,
 } as const;
 
-/** Tool definition in the shape the Anthropic Messages API expects (`tools: [sandpipeTool]`). */
-export const sandpipeTool = {
+/** Tool definition in the shape the Anthropic Messages API expects (`tools: [sandcastTool]`). */
+export const sandcastTool = {
   name: TOOL_NAME,
   description: TOOL_DESCRIPTION,
   input_schema: TOOL_INPUT_SCHEMA,
@@ -50,7 +50,7 @@ export function formatResult(r: RunResult): string {
 /** A short inventory of handles, suitable for a system prompt. */
 export function formatHandles(handles: HandleInfo[]): string {
   if (!handles.length) return 'No datasets are loaded.';
-  return 'Datasets available to the sandpipe tool:\n' + handles.map((h) => `- ${summaryLine(h)}`).join('\n');
+  return 'Datasets available to the sandcast tool:\n' + handles.map((h) => `- ${summaryLine(h)}`).join('\n');
 }
 
 /** Coerce untrusted tool-call input into a RunRequest, reporting problems as tool errors. */

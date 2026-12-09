@@ -2,7 +2,7 @@
 // redirections to/from handles. There is no expansion of any kind: no variables, globs,
 // command substitution or subshells. Anything that would need them is rejected with a
 // clear message rather than silently misread.
-import { SandpipeError } from '../types.ts';
+import { SandcastError } from '../types.ts';
 
 export interface Command {
   argv: string[];
@@ -28,7 +28,7 @@ export type Script = AndOr[];
 type Tok = { t: 'word'; v: string } | { t: 'op'; v: string };
 
 const unsupported = (what: string, hint?: string) =>
-  new SandpipeError(`shell: ${what} is not supported`, hint ?? 'sandpipe runs a fixed set of built-in commands with no expansion; quote arguments literally.');
+  new SandcastError(`shell: ${what} is not supported`, hint ?? 'sandcast runs a fixed set of built-in commands with no expansion; quote arguments literally.');
 
 export function tokenize(src: string): Tok[] {
   const toks: Tok[] = [];
@@ -56,14 +56,14 @@ export function tokenize(src: string): Tok[] {
       while (i < src.length && src[i] !== '\n') i++;
     } else if (c === "'") {
       const end = src.indexOf("'", i + 1);
-      if (end < 0) throw new SandpipeError('shell: unterminated single quote');
+      if (end < 0) throw new SandcastError('shell: unterminated single quote');
       word = (word ?? '') + src.slice(i + 1, end);
       i = end + 1;
     } else if (c === '"') {
       let s = '';
       i++;
       for (;;) {
-        if (i >= src.length) throw new SandpipeError('shell: unterminated double quote');
+        if (i >= src.length) throw new SandcastError('shell: unterminated double quote');
         const d = src[i];
         if (d === '"') break;
         if (d === '\\' && i + 1 < src.length && '"\\$`\n'.includes(src[i + 1])) {
@@ -87,7 +87,7 @@ export function tokenize(src: string): Tok[] {
       i += 2;
       const esc: Record<string, string> = { n: '\n', t: '\t', r: '\r', '\\': '\\', "'": "'", '"': '"', '0': '\0' };
       for (;;) {
-        if (i >= src.length) throw new SandpipeError("shell: unterminated $'...' quote");
+        if (i >= src.length) throw new SandcastError("shell: unterminated $'...' quote");
         if (src[i] === "'") break;
         if (src[i] === '\\' && esc[src[i + 1]] !== undefined) {
           s += esc[src[i + 1]];
@@ -145,7 +145,7 @@ export function parse(src: string): Script {
       if (tk.v === '>' || tk.v === '>>' || tk.v === '<' || tk.v === '2>') {
         p++;
         const target = toks[p];
-        if (!target || target.t !== 'word') throw new SandpipeError(`shell: ${tk.v} needs a handle name`);
+        if (!target || target.t !== 'word') throw new SandcastError(`shell: ${tk.v} needs a handle name`);
         p++;
         if (tk.v === '2>') {
           if (target.v !== '/dev/null') throw unsupported('redirecting stderr to a handle', 'Use 2>/dev/null or 2>&1.');
@@ -162,7 +162,7 @@ export function parse(src: string): Script {
       }
       break;
     }
-    if (cmd.argv.length === 0) throw new SandpipeError('shell: syntax error: expected a command');
+    if (cmd.argv.length === 0) throw new SandcastError('shell: syntax error: expected a command');
     return cmd;
   };
 
@@ -186,7 +186,7 @@ export function parse(src: string): Script {
       ao.rest.push({ op, pipeline: pipeline() });
     }
     const next = peek();
-    if (next && !(next.t === 'op' && next.v === ';')) throw new SandpipeError(`shell: syntax error near ${JSON.stringify(next.v)}`);
+    if (next && !(next.t === 'op' && next.v === ';')) throw new SandcastError(`shell: syntax error near ${JSON.stringify(next.v)}`);
     script.push(ao);
   }
   return script;

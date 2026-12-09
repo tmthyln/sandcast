@@ -1,7 +1,7 @@
 // Built-in commands. Each is a pure function of (args, stdin, env) -> (stdout, stderr, status).
 // Regexes go through RE2 (re2js), which matches in linear time, so patterns can't cause ReDoS.
 import { RE2JS } from 're2js';
-import { SandpipeError } from '../types.ts';
+import { SandcastError } from '../types.ts';
 import { expandFlags } from '../jq.ts';
 import { readHandle, resolveHandle, stripExt, type ShellEnv } from './run.ts';
 
@@ -14,7 +14,7 @@ export interface CmdResult {
 type Cmd = (args: string[], stdin: string | null, env: ShellEnv) => CmdResult;
 
 const ok = (out: string, code = 0): CmdResult => ({ out, err: '', code });
-const usage = (msg: string, hint?: string) => new SandpipeError(msg, hint);
+const usage = (msg: string, hint?: string) => new SandcastError(msg, hint);
 
 // ---------------------------------------------------------------- helpers
 
@@ -810,7 +810,7 @@ export const COMMANDS: Record<string, Cmd> = {
   false: () => ok('', 1),
 };
 
-const NO_PROGRAMS = 'Programs and interpreters cannot run in sandpipe. Use sql (aggregation, joins), jq (JSON) or the built-in text commands.';
+const NO_PROGRAMS = 'Programs and interpreters cannot run in sandcast. Use sql (aggregation, joins), jq (JSON) or the built-in text commands.';
 export const UNSUPPORTED: Record<string, [string, string]> = {
   awk: ['awk is not available', 'Use cut -d/-f for columns, sql for filtering/aggregation, or jq. Piped text is the table stdin in sql, e.g. cat x | sql "select a, sum(b) from stdin group by a".'],
   gawk: ['awk is not available', 'Use cut, sql or jq instead.'],
@@ -820,8 +820,8 @@ export const UNSUPPORTED: Record<string, [string, string]> = {
   sh: ['not available', NO_PROGRAMS], zsh: ['not available', NO_PROGRAMS], eval: ['not available', NO_PROGRAMS],
   exec: ['not available', NO_PROGRAMS], source: ['not available', NO_PROGRAMS], xargs: ['not available', NO_PROGRAMS],
   find: ['not available', 'There is no filesystem; use ls to list handles.'],
-  curl: ['no network access', 'sandpipe can only work with data that has been loaded into it.'],
-  wget: ['no network access', 'sandpipe can only work with data that has been loaded into it.'],
+  curl: ['no network access', 'sandcast can only work with data that has been loaded into it.'],
+  wget: ['no network access', 'sandcast can only work with data that has been loaded into it.'],
   rm: ['no filesystem', 'Handles are created with `> name`; overwrite a name to replace it.'],
   mv: ['no filesystem', 'Handles are created with `> name`.'], cp: ['no filesystem', 'Use cat a > b.'],
   touch: ['no filesystem', 'Handles are created with `> name`.'], mkdir: ['no filesystem', 'Handles are flat names.'],
