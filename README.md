@@ -44,6 +44,12 @@ their wasm files, so it has **no runtime dependencies** and never fetches anythi
 two DuckDB wasm builds). Requires Node ≥ 20 for `sandcast/node`; ES2022 browsers with module
 workers for the client.
 
+**From npm:**
+
+```bash
+npm install sandcast
+```
+
 **Build the tarball** (on a machine with this repo and its dev dependencies):
 
 ```bash
@@ -66,8 +72,10 @@ npm install sandcast --registry https://npm.internal.example/
 ```
 
 Publishing the prebuilt tarball doesn't run any scripts, so the publishing machine doesn't need
-the dev dependencies. npm uploads the tarball base64-encoded in one request (~24 MB), which is
-over some registries' default upload limit; on Verdaccio set `max_body_size: 100mb`.
+the dev dependencies. (That also skips the pre-publish checks, so publish to the public registry
+from the repo with plain `npm publish` instead.) npm uploads the tarball base64-encoded in one
+request (~24 MB), which is over some registries' default upload limit; on Verdaccio set
+`max_body_size: 100mb`.
 
 ## Deploying in a web app
 
@@ -147,3 +155,9 @@ npm run test:dist   # smoke test of the built dist/node.js
 Running from source relies on Vite: the worker uses `?url` imports for the wasm files and an
 alias for DuckDB's synchronous browser build (not in its exports map); see
 `demo/vite.config.ts`. The built package has neither requirement.
+
+## Security and license
+
+Report vulnerabilities privately; see [SECURITY.md](SECURITY.md). sandcast is released under
+the [MIT license](LICENSE); bundled third-party licenses ship in
+`dist/THIRD_PARTY_LICENSES.txt`. Release notes are in [CHANGELOG.md](CHANGELOG.md).

@@ -4,6 +4,28 @@
   "description": "Sandboxed in-browser data manipulation for agents: SQL, jq and a shell-style pipeline over CSV/JSON, with no arbitrary code execution.",
   "type": "module",
   "license": "MIT",
+  "author": "{{AUTHOR}}",
+  "homepage": "{{REPO_URL}}#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+{{REPO_URL}}.git"
+  },
+  "bugs": {
+    "url": "{{REPO_URL}}/issues"
+  },
+  "keywords": [
+    "agent",
+    "llm",
+    "tool-use",
+    "sandbox",
+    "duckdb",
+    "sql",
+    "jq",
+    "csv",
+    "json",
+    "wasm",
+    "web-worker"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/types/index.d.ts",
   "exports": {
@@ -19,7 +41,9 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md",
+    "SECURITY.md"
   ],
   "sideEffects": [
     "./dist/worker.js"
@@ -33,7 +57,8 @@
     "prepack": "npm run build",
     "test": "vitest run",
     "test:dist": "node scripts/smoke-dist.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "node scripts/check-publish.mjs"
   },
   "devDependencies": {
     "@duckdb/duckdb-wasm": "^1.32.0",
