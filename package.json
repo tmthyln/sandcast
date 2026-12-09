@@ -1,0 +1,25 @@
+{
+  "name": "sandpipe",
+  "version": "0.0.1",
+  "description": "Sandboxed in-browser data manipulation for agents: SQL, jq and a shell-style pipeline over CSV/JSON, with no arbitrary code execution.",
+  "type": "module",
+  "license": "MIT",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "vite --config demo/vite.config.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@duckdb/duckdb-wasm": "^1.32.0",
+    "apache-arrow": "^17.0.0",
+    "jq-wasm": "^3.0.0-jq-1.8.2",
+    "re2js": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.7",
+    "vitest": "^5.1.0"
+  }
+}

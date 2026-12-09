@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>sandpipe playground</title>
+  <style>
+    :root {
+      --bg: #f7f6f3; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6a66; --line: #e3e1db;
+      --accent: #1f6f5c; --accent-ink: #ffffff; --err: #a3341f; --code-bg: #fbfaf8;
+      --mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #161615; --panel: #1f1f1d; --ink: #ecebe7; --muted: #9c9a94; --line: #34332f;
+        --accent: #5cc4a7; --accent-ink: #0d1f1a; --err: #f08a72; --code-bg: #1a1a18;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--sans); }
+    header { display: flex; align-items: baseline; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+    header h1 { margin: 0; font: 600 18px var(--mono); letter-spacing: -0.02em; }
+    header p { margin: 0; color: var(--muted); }
+    header .status { margin-left: auto; font: 12px var(--mono); color: var(--muted); }
+    main { display: grid; grid-template-columns: 290px 1fr; gap: 16px; padding: 16px 20px; max-width: 1400px; }
+    @media (max-width: 860px) { main { grid-template-columns: 1fr; padding: 12px 16px; } }
+    section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; min-width: 0; }
+    h2 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+    .stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    ul.handles { list-style: none; margin: 0; padding: 0; }
+    ul.handles li { padding: 6px 8px; border-radius: 6px; cursor: pointer; display: flex; gap: 8px; align-items: baseline; }
+    ul.handles li:hover { background: var(--code-bg); }
+    ul.handles .name { font: 600 13px var(--mono); }
+    ul.handles .meta { color: var(--muted); font-size: 12px; margin-left: auto; white-space: nowrap; }
+    .kind { font: 11px var(--mono); padding: 0 5px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); }
+    textarea, input, select, button { font: inherit; color: inherit; }
+    textarea, input[type=text], select {
+      width: 100%; background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px;
+    }
+    textarea { font: 13px/1.5 var(--mono); resize: vertical; }
+    #program { min-height: 110px; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .row > label { font-size: 12px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+    .row input[type=text] { width: 140px; }
+    .tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+    .tabs button { border: 0; background: transparent; padding: 5px 12px; font: 13px var(--mono); cursor: pointer; }
+    .tabs button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); }
+    button.primary { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 6px; padding: 6px 14px; font-weight: 600; cursor: pointer; }
+    button.ghost { background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+    .spacer { flex: 1; }
+    pre { margin: 0; font: 12.5px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; overflow-x: auto; }
+    #output { background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px; min-height: 120px; }
+    #output.err { color: var(--err); }
+    .examples { display: flex; flex-wrap: wrap; gap: 6px; }
+    .examples button { font: 12px var(--mono); background: var(--code-bg); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+    .examples button:hover { border-color: var(--accent); }
+    .hint { color: var(--muted); font-size: 12px; }
+    details summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+    kbd { font: 11px var(--mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>sandpipe</h1>
+    <p>sql · jq · sh over named handles, sandboxed in a worker</p>
+    <span class="status" id="status">starting…</span>
+  </header>
+  <main>
+    <div class="stack">
+      <section>
+        <h2>Handles</h2>
+        <ul class="handles" id="handles"></ul>
+        <p class="hint">Click a handle to describe it.</p>
+      </section>
+      <section>
+        <h2>Load data</h2>
+        <div class="stack" style="gap:8px">
+          <textarea id="load-data" rows="5" placeholder="Paste CSV, JSON, JSON lines or text"></textarea>
+          <div class="row">
+            <input type="text" id="load-name" placeholder="name" />
+            <select id="load-format" style="width:auto">
+              <option value="auto">auto</option><option>csv</option><option>tsv</option>
+              <option>json</option><option>jsonl</option><option>text</option>
+            </select>
+            <button class="ghost" id="load-btn">Load</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="stack">
+      <section>
+        <div class="row" style="margin-bottom:10px">
+          <div class="tabs" id="lang-tabs" role="group" aria-label="Language">
+            <button data-lang="sql" aria-pressed="true">sql</button>
+            <button data-lang="jq" aria-pressed="false">jq</button>
+            <button data-lang="sh" aria-pressed="false">sh</button>
+          </div>
+          <label id="input-wrap" hidden>input <select id="jq-input" style="width:auto"></select></label>
+          <label id="flags-wrap" hidden>flags <input type="text" id="jq-flags" placeholder="-r" /></label>
+          <label>as <input type="text" id="as" placeholder="auto (r1, r2…)" /></label>
+          <span class="spacer"></span>
+          <span class="hint"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span>
+          <button class="primary" id="run">Run</button>
+        </div>
+        <textarea id="program" spellcheck="false"></textarea>
+        <div class="examples" id="examples" style="margin-top:10px"></div>
+      </section>
+      <section>
+        <h2>Tool result <span style="text-transform:none;letter-spacing:0">(exactly what the agent sees)</span></h2>
+        <pre id="output">Run a program to see its result.</pre>
+      </section>
+      <section>
+        <details>
+          <summary>Tool definition given to the model</summary>
+          <pre id="tooldef" style="margin-top:8px"></pre>
+        </details>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
