@@ -251,3 +251,26 @@ describe('tool formatting', () => {
     expect(r.handle.size).toBe(1000);
   });
 });
+
+describe('playground-driven fixes', () => {
+  it('reads non-CSV text handles in sql as a table of lines', () => {
+    const r = ok({ lang: 'sql', program: 'SELECT count(*) AS n, min(line) AS first FROM log' });
+    const lines = (e.export('log', 'text') as string).split('\n').filter(Boolean);
+    expect(e.export(r.handle.name, 'rows')).toEqual([{ n: lines.length, first: [...lines].sort()[0] }]);
+  });
+  it('still parses CSV-shaped text output as CSV', () => {
+    ok({ lang: 'sh', program: 'head -3 orders > top', as: 'top_run' });
+    expect(e.list().find((h) => h.name === 'top')!.kind).toBe('text');
+    const r = ok({ lang: 'sql', program: 'SELECT * FROM top' });
+    expect(r.handle.columns!.map((c) => c.name)).toEqual(['id', 'customer', 'region', 'amount', 'placed_on']);
+  });
+  it('summarises map-like objects by their value shape', () => {
+    const keyed = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [`k${i}`, { a: i, b: { [`${1990 + i}`]: 'x' } }]));
+    e.load('keyed', keyed);
+    expect(e.list().find((h) => h.name === 'keyed')!.shape).toBe('{20 keys like "k0", "k1", …: {a: number, b: {20 keys like "1990", "1991", …: string}}}');
+  });
+  it('truncates long column lists in summaries', () => {
+    e.load('wide', Array.from({ length: 40 }, (_, i) => `c${i}`).join(',') + '\n' + Array.from({ length: 40 }, () => '1').join(',') + '\n', { format: 'csv' });
+    expect(formatResult(ok({ lang: 'sql', program: 'FROM wide' })).split('\n')[0]).toMatch(/c15 BIGINT, …\+24 more\)/);
+  });
+});

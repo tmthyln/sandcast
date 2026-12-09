@@ -93,6 +93,25 @@ function observe(sh: Shape, v: unknown, depth: number): void {
   } else sh.prims.add(typeof v);
 }
 
+/** What kind of values a shape holds, for spotting map-like objects. */
+const kindOf = (sh: Shape) => [...sh.prims].filter((p) => p !== 'null').sort().join('|') + (sh.arr ? '|array' : '') + (sh.obj ? '|object' : '');
+
+function mergeShape(into: Shape, from: Shape): void {
+  for (const p of from.prims) into.prims.add(p);
+  if (from.arr) mergeShape((into.arr ??= newShape()), from.arr);
+  if (from.arrEmpty) into.arrEmpty = true;
+  if (from.obj) {
+    into.obj ??= new Map();
+    for (const [k, e] of from.obj) {
+      let t = into.obj.get(k);
+      if (!t) into.obj.set(k, (t = { s: newShape(), c: 0 }));
+      t.c += e.c;
+      mergeShape(t.s, e.s);
+    }
+  }
+  into.objCount += from.objCount;
+}
+
 function render(sh: Shape, depth: number): string {
   const parts: string[] = [...sh.prims].filter((p) => p !== 'null');
   if (sh.arr) {
@@ -103,6 +122,16 @@ function render(sh: Shape, depth: number): string {
     if (depth > 3) parts.push('{…}');
     else {
       const keys = [...sh.obj.entries()];
+      // Objects used as maps (many keys whose values share a shape, e.g. keyed by name or year)
+      // render as one entry: {63 keys like "Afghanistan", "Argentina", …: {...}}.
+      if (keys.length > 8 && new Set(keys.map(([, e]) => kindOf(e.s))).size === 1) {
+        const merged = newShape();
+        for (const [, e] of keys) mergeShape(merged, e.s);
+        const eg = keys.slice(0, 2).map(([k]) => JSON.stringify(k)).join(', ');
+        parts.push(`{${keys.length} keys like ${eg}, …: ${render(merged, depth + 1) || 'null'}}`);
+        if (sh.prims.has('null')) parts.push('null');
+        return parts.join(' | ');
+      }
       const shown = keys.slice(0, 15).map(([k, e]) => {
         const opt = e.c < sh.objCount ? '?' : '';
         const key = /^[A-Za-z_][\w]*$/.test(k) ? k : JSON.stringify(k);
@@ -149,7 +178,10 @@ export function compactJson(v: unknown, width = 100, indent = ''): string {
 }
 
 function cell(v: unknown, max = 48): string {
-  let s = v === null || v === undefined ? 'null' : typeof v === 'object' ? JSON.stringify(v) : String(v);
+  let s = v === null || v === undefined ? 'null' : typeof v === 'object' ? JSON.stringify(v)
+    // Floats print with up to 6 significant digits; the handle keeps full precision.
+    : typeof v === 'number' && !Number.isInteger(v) ? String(Number(v.toPrecision(6)))
+    : String(v);
   s = s.replace(/\r?\n/g, '⏎').replace(/\|/g, '\\|');
   return s.length > max ? s.slice(0, max - 1) + '…' : s;
 }
@@ -157,7 +189,9 @@ function cell(v: unknown, max = 48): string {
 export function tablePreview(columns: Column[], rows: Record<string, unknown>[], total: number): string {
   const head = `| ${columns.map((c) => c.name).join(' | ')} |`;
   const sep = `|${columns.map(() => '---').join('|')}|`;
-  const body = rows.map((r) => `| ${columns.map((c) => cell(r[c.name])).join(' | ')} |`);
+  // A single text column (e.g. log lines) gets room to show whole records.
+  const max = columns.length === 1 ? 240 : 48;
+  const body = rows.map((r) => `| ${columns.map((c) => cell(r[c.name], max)).join(' | ')} |`);
   const lines = [head, sep, ...body];
   if (total > rows.length) lines.push(`… ${total - rows.length} more rows`);
   return lines.join('\n');

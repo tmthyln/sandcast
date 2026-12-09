@@ -58,6 +58,25 @@
     .hint { color: var(--muted); font-size: 12px; }
     details summary { cursor: pointer; color: var(--muted); font-size: 12px; }
     kbd { font: 11px var(--mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; }
+    nav.views { display: flex; gap: 4px; padding: 10px 20px 0; border-bottom: 1px solid var(--line); }
+    nav.views button { border: 0; background: transparent; padding: 8px 14px; font: 600 13px var(--sans); color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; }
+    nav.views button[aria-selected=true] { color: var(--ink); border-bottom-color: var(--accent); }
+    [data-view][hidden] { display: none !important; }
+    .chart-box { background: #fcfcfb; border: 1px solid var(--line); border-radius: 6px; overflow: auto; }
+    .chart-box svg { display: block; max-width: 100%; height: auto; }
+    .chart-box:empty { display: none; }
+    #chart-input { min-height: 160px; }
+    .qlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+    .qlist li { padding: 7px 8px; border-radius: 6px; cursor: pointer; }
+    .qlist li:hover { background: var(--code-bg); }
+    .qlist li[aria-current=true] { background: var(--code-bg); outline: 1px solid var(--accent); }
+    .qlist .qid { font: 600 12px var(--mono); }
+    .qlist .qcharts { font-size: 11.5px; color: var(--muted); }
+    .q-text { font-size: 15px; margin: 0 0 6px; }
+    .step { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .step .label { font: 600 12px var(--mono); color: var(--muted); }
+    .step pre.prog { background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+    .chip { font: 11px var(--mono); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -66,12 +85,17 @@
     <p>sql · jq · sh over named handles, sandboxed in a worker</p>
     <span class="status" id="status">starting…</span>
   </header>
+  <nav class="views" role="tablist">
+    <button role="tab" data-target="run" aria-selected="true">sandcast</button>
+    <button role="tab" data-target="charts" aria-selected="false">Chart tools</button>
+    <button role="tab" data-target="questions" aria-selected="false">Questions</button>
+  </nav>
   <main>
     <div class="stack">
       <section>
         <h2>Handles</h2>
         <ul class="handles" id="handles"></ul>
-        <p class="hint">Click a handle to describe it.</p>
+        <p class="hint">Click a handle to describe it. The playground datasets are deliberately awkward: see the Questions tab.</p>
       </section>
       <section>
         <h2>Load data</h2>
@@ -88,7 +112,7 @@
         </div>
       </section>
     </div>
-    <div class="stack">
+    <div class="stack" data-view="run">
       <section>
         <div class="row" style="margin-bottom:10px">
           <div class="tabs" id="lang-tabs" role="group" aria-label="Language">
@@ -112,9 +136,43 @@
       </section>
       <section>
         <details>
-          <summary>Tool definition given to the model</summary>
+          <summary>Tool definitions given to the model (sandcast + 24 charts)</summary>
           <pre id="tooldef" style="margin-top:8px"></pre>
         </details>
+      </section>
+    </div>
+    <div class="stack" data-view="charts" hidden>
+      <section>
+        <div class="row" style="margin-bottom:10px">
+          <select id="chart-tool" style="width:auto"></select>
+          <a id="chart-gallery" class="hint" target="_blank" rel="noopener">d3 gallery</a>
+          <span class="spacer"></span>
+          <span class="hint"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span>
+          <button class="primary" id="chart-run">Draw</button>
+        </div>
+        <p class="hint" id="chart-desc" style="margin:0 0 8px"></p>
+        <textarea id="chart-input" spellcheck="false"></textarea>
+        <p class="hint" style="margin:6px 0 0">Tool input as JSON. Data comes from a handle: shape it on the sandcast tab first.</p>
+      </section>
+      <section>
+        <h2>Tool result</h2>
+        <pre id="chart-output">Draw a chart to see its result.</pre>
+        <div class="chart-box" id="chart-svg" style="margin-top:10px"></div>
+      </section>
+    </div>
+    <div class="stack" data-view="questions" hidden>
+      <section id="qdetail" hidden>
+        <p class="q-text" id="q-text"></p>
+        <div class="row" id="q-meta"></div>
+        <p class="hint" id="q-why"></p>
+        <div class="row"><button class="primary" id="q-run">Run reference solution</button><span class="hint" id="q-status"></span></div>
+        <div id="q-steps"></div>
+        <details style="margin-top:12px"><summary>Expected answer</summary><p id="q-answer"></p></details>
+      </section>
+      <section>
+        <h2>Example questions</h2>
+        <p class="hint" style="margin-top:0">Each needs both a transformation in sandcast and a chart to answer well. Pick one to see its reference solution.</p>
+        <ul class="qlist" id="qlist"></ul>
       </section>
     </div>
   </main>

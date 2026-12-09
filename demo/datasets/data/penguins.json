@@ -1,0 +1,2454 @@
+{
+ "study": "Palmer Station LTER, nesting observations 2007-2009",
+ "note": "bill is \"culmen length x culmen depth\"; n/a = not measured",
+ "islands": [
+  {
+   "island": "Torgersen",
+   "colonies": [
+    {
+     "species": "Adelie Penguin (Pygoscelis adeliae)",
+     "birds": [
+      {
+       "band": "TO-001",
+       "bill": "39.1 x 18.7 mm",
+       "flipper": "181 mm",
+       "mass": "3.75 kg",
+       "sex": "M"
+      },
+      {
+       "band": "TO-002",
+       "bill": "39.5 x 17.4 mm",
+       "flipper": "186 mm",
+       "mass": "3.8 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-003",
+       "bill": "40.3 x 18 mm",
+       "flipper": "195 mm",
+       "mass": "3.25 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-004",
+       "bill": "n/a",
+       "flipper": "n/a",
+       "mass": "n/a",
+       "sex": null
+      },
+      {
+       "band": "TO-005",
+       "bill": "36.7 x 19.3 mm",
+       "flipper": "193 mm",
+       "mass": "3.45 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-006",
+       "bill": "39.3 x 20.6 mm",
+       "flipper": "190 mm",
+       "mass": "3.65 kg",
+       "sex": "M"
+      },
+      {
+       "band": "TO-007",
+       "bill": "38.9 x 17.8 mm",
+       "flipper": "181 mm",
+       "mass": "3.625 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-008",
+       "bill": "39.2 x 19.6 mm",
+       "flipper": "195 mm",
+       "mass": "4.675 kg",
+       "sex": "M"
+      },
+      {
+       "band": "TO-009",
+       "bill": "34.1 x 18.1 mm",
+       "flipper": "193 mm",
+       "mass": "3.475 kg",
+       "sex": null
+      },
+      {
+       "band": "TO-010",
+       "bill": "42 x 20.2 mm",
+       "flipper": "190 mm",
+       "mass": "4.25 kg",
+       "sex": null
+      },
+      {
+       "band": "TO-011",
+       "bill": "37.8 x 17.1 mm",
+       "flipper": "186 mm",
+       "mass": "3.3 kg",
+       "sex": null
+      },
+      {
+       "band": "TO-012",
+       "bill": "37.8 x 17.3 mm",
+       "flipper": "180 mm",
+       "mass": "3.7 kg",
+       "sex": null
+      },
+      {
+       "band": "TO-013",
+       "bill": "41.1 x 17.6 mm",
+       "flipper": "182 mm",
+       "mass": "3.2 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-014",
+       "bill": "38.6 x 21.2 mm",
+       "flipper": "191 mm",
+       "mass": "3.8 kg",
+       "sex": "M"
+      },
+      {
+       "band": "TO-015",
+       "bill": "34.6 x 21.1 mm",
+       "flipper": "198 mm",
+       "mass": "4.4 kg",
+       "sex": "M"
+      },
+      {
+       "band": "TO-016",
+       "bill": "36.6 x 17.8 mm",
+       "flipper": "185 mm",
+       "mass": "3.7 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-017",
+       "bill": "38.7 x 19 mm",
+       "flipper": "195 mm",
+       "mass": "3.45 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-018",
+       "bill": "42.5 x 20.7 mm",
+       "flipper": "197 mm",
+       "mass": "4.5 kg",
+       "sex": "M"
+      },
+      {
+       "band": "TO-019",
+       "bill": "34.4 x 18.4 mm",
+       "flipper": "184 mm",
+       "mass": "3.325 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-020",
+       "bill": "46 x 21.5 mm",
+       "flipper": "194 mm",
+       "mass": "4.2 kg",
+       "sex": "M"
+      },
+      {
+       "band": "TO-069",
+       "bill": "35.9 x 16.6 mm",
+       "flipper": "190 mm",
+       "mass": "3.05 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-070",
+       "bill": "41.8 x 19.4 mm",
+       "flipper": "198 mm",
+       "mass": "4.45 kg",
+       "sex": "M"
+      },
+      {
+       "band": "TO-071",
+       "bill": "33.5 x 19 mm",
+       "flipper": "190 mm",
+       "mass": "3.6 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-072",
+       "bill": "39.7 x 18.4 mm",
+       "flipper": "190 mm",
+       "mass": "3.9 kg",
+       "sex": "M"
+      },
+      {
+       "band": "TO-073",
+       "bill": "39.6 x 17.2 mm",
+       "flipper": "196 mm",
+       "mass": "3.55 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-074",
+       "bill": "45.8 x 18.9 mm",
+       "flipper": "197 mm",
+       "mass": "4.15 kg",
+       "sex": "M"
+      },
+      {
+       "band": "TO-075",
+       "bill": "35.5 x 17.5 mm",
+       "flipper": "190 mm",
+       "mass": "3.7 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-076",
+       "bill": "42.8 x 18.5 mm",
+       "flipper": "195 mm",
+       "mass": "4.25 kg",
+       "sex": "M"
+      },
+      {
+       "band": "TO-077",
+       "bill": "40.9 x 16.8 mm",
+       "flipper": "191 mm",
+       "mass": "3.7 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-078",
+       "bill": "37.2 x 19.4 mm",
+       "flipper": "184 mm",
+       "mass": "3.9 kg",
+       "sex": "M"
+      },
+      {
+       "band": "TO-079",
+       "bill": "36.2 x 16.1 mm",
+       "flipper": "187 mm",
+       "mass": "3.55 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-080",
+       "bill": "42.1 x 19.1 mm",
+       "flipper": "195 mm",
+       "mass": "4 kg",
+       "sex": "M"
+      },
+      {
+       "band": "TO-081",
+       "bill": "34.6 x 17.2 mm",
+       "flipper": "189 mm",
+       "mass": "3.2 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-082",
+       "bill": "42.9 x 17.6 mm",
+       "flipper": "196 mm",
+       "mass": "4.7 kg",
+       "sex": "M"
+      },
+      {
+       "band": "TO-083",
+       "bill": "36.7 x 18.8 mm",
+       "flipper": "187 mm",
+       "mass": "3.8 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-084",
+       "bill": "35.1 x 19.4 mm",
+       "flipper": "193 mm",
+       "mass": "4.2 kg",
+       "sex": "M"
+      },
+      {
+       "band": "TO-117",
+       "bill": "38.6 x 17 mm",
+       "flipper": "188 mm",
+       "mass": "2.9 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-118",
+       "bill": "37.3 x 20.5 mm",
+       "flipper": "199 mm",
+       "mass": "3.775 kg",
+       "sex": "M"
+      },
+      {
+       "band": "TO-119",
+       "bill": "35.7 x 17 mm",
+       "flipper": "189 mm",
+       "mass": "3.35 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-120",
+       "bill": "41.1 x 18.6 mm",
+       "flipper": "189 mm",
+       "mass": "3.325 kg",
+       "sex": "M"
+      },
+      {
+       "band": "TO-121",
+       "bill": "36.2 x 17.2 mm",
+       "flipper": "187 mm",
+       "mass": "3.15 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-122",
+       "bill": "37.7 x 19.8 mm",
+       "flipper": "198 mm",
+       "mass": "3.5 kg",
+       "sex": "M"
+      },
+      {
+       "band": "TO-123",
+       "bill": "40.2 x 17 mm",
+       "flipper": "176 mm",
+       "mass": "3.45 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-124",
+       "bill": "41.4 x 18.5 mm",
+       "flipper": "202 mm",
+       "mass": "3.875 kg",
+       "sex": "M"
+      },
+      {
+       "band": "TO-125",
+       "bill": "35.2 x 15.9 mm",
+       "flipper": "186 mm",
+       "mass": "3.05 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-126",
+       "bill": "40.6 x 19 mm",
+       "flipper": "199 mm",
+       "mass": "4 kg",
+       "sex": "M"
+      },
+      {
+       "band": "TO-127",
+       "bill": "38.8 x 17.6 mm",
+       "flipper": "191 mm",
+       "mass": "3.275 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-128",
+       "bill": "41.5 x 18.3 mm",
+       "flipper": "195 mm",
+       "mass": "4.3 kg",
+       "sex": "M"
+      },
+      {
+       "band": "TO-129",
+       "bill": "39 x 17.1 mm",
+       "flipper": "191 mm",
+       "mass": "3.05 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-130",
+       "bill": "44.1 x 18 mm",
+       "flipper": "210 mm",
+       "mass": "4 kg",
+       "sex": "M"
+      },
+      {
+       "band": "TO-131",
+       "bill": "38.5 x 17.9 mm",
+       "flipper": "190 mm",
+       "mass": "3.325 kg",
+       "sex": "F"
+      },
+      {
+       "band": "TO-132",
+       "bill": "43.1 x 19.2 mm",
+       "flipper": "197 mm",
+       "mass": "3.5 kg",
+       "sex": "M"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "island": "Biscoe",
+   "colonies": [
+    {
+     "species": "Adelie Penguin (Pygoscelis adeliae)",
+     "birds": [
+      {
+       "band": "BI-021",
+       "bill": "37.8 x 18.3 mm",
+       "flipper": "174 mm",
+       "mass": "3.4 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-022",
+       "bill": "37.7 x 18.7 mm",
+       "flipper": "180 mm",
+       "mass": "3.6 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-023",
+       "bill": "35.9 x 19.2 mm",
+       "flipper": "189 mm",
+       "mass": "3.8 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-024",
+       "bill": "38.2 x 18.1 mm",
+       "flipper": "185 mm",
+       "mass": "3.95 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-025",
+       "bill": "38.8 x 17.2 mm",
+       "flipper": "180 mm",
+       "mass": "3.8 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-026",
+       "bill": "35.3 x 18.9 mm",
+       "flipper": "187 mm",
+       "mass": "3.8 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-027",
+       "bill": "40.6 x 18.6 mm",
+       "flipper": "183 mm",
+       "mass": "3.55 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-028",
+       "bill": "40.5 x 17.9 mm",
+       "flipper": "187 mm",
+       "mass": "3.2 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-029",
+       "bill": "37.9 x 18.6 mm",
+       "flipper": "172 mm",
+       "mass": "3.15 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-030",
+       "bill": "40.5 x 18.9 mm",
+       "flipper": "180 mm",
+       "mass": "3.95 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-051",
+       "bill": "39.6 x 17.7 mm",
+       "flipper": "186 mm",
+       "mass": "3.5 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-052",
+       "bill": "40.1 x 18.9 mm",
+       "flipper": "188 mm",
+       "mass": "4.3 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-053",
+       "bill": "35 x 17.9 mm",
+       "flipper": "190 mm",
+       "mass": "3.45 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-054",
+       "bill": "42 x 19.5 mm",
+       "flipper": "200 mm",
+       "mass": "4.05 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-055",
+       "bill": "34.5 x 18.1 mm",
+       "flipper": "187 mm",
+       "mass": "2.9 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-056",
+       "bill": "41.4 x 18.6 mm",
+       "flipper": "191 mm",
+       "mass": "3.7 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-057",
+       "bill": "39 x 17.5 mm",
+       "flipper": "186 mm",
+       "mass": "3.55 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-058",
+       "bill": "40.6 x 18.8 mm",
+       "flipper": "193 mm",
+       "mass": "3.8 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-059",
+       "bill": "36.5 x 16.6 mm",
+       "flipper": "181 mm",
+       "mass": "2.85 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-060",
+       "bill": "37.6 x 19.1 mm",
+       "flipper": "194 mm",
+       "mass": "3.75 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-061",
+       "bill": "35.7 x 16.9 mm",
+       "flipper": "185 mm",
+       "mass": "3.15 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-062",
+       "bill": "41.3 x 21.1 mm",
+       "flipper": "195 mm",
+       "mass": "4.4 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-063",
+       "bill": "37.6 x 17 mm",
+       "flipper": "185 mm",
+       "mass": "3.6 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-064",
+       "bill": "41.1 x 18.2 mm",
+       "flipper": "192 mm",
+       "mass": "4.05 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-065",
+       "bill": "36.4 x 17.1 mm",
+       "flipper": "184 mm",
+       "mass": "2.85 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-066",
+       "bill": "41.6 x 18 mm",
+       "flipper": "192 mm",
+       "mass": "3.95 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-067",
+       "bill": "35.5 x 16.2 mm",
+       "flipper": "195 mm",
+       "mass": "3.35 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-068",
+       "bill": "41.1 x 19.1 mm",
+       "flipper": "188 mm",
+       "mass": "4.1 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-101",
+       "bill": "35 x 17.9 mm",
+       "flipper": "192 mm",
+       "mass": "3.725 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-102",
+       "bill": "41 x 20 mm",
+       "flipper": "203 mm",
+       "mass": "4.725 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-103",
+       "bill": "37.7 x 16 mm",
+       "flipper": "183 mm",
+       "mass": "3.075 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-104",
+       "bill": "37.8 x 20 mm",
+       "flipper": "190 mm",
+       "mass": "4.25 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-105",
+       "bill": "37.9 x 18.6 mm",
+       "flipper": "193 mm",
+       "mass": "2.925 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-106",
+       "bill": "39.7 x 18.9 mm",
+       "flipper": "184 mm",
+       "mass": "3.55 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-107",
+       "bill": "38.6 x 17.2 mm",
+       "flipper": "199 mm",
+       "mass": "3.75 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-108",
+       "bill": "38.2 x 20 mm",
+       "flipper": "190 mm",
+       "mass": "3.9 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-109",
+       "bill": "38.1 x 17 mm",
+       "flipper": "181 mm",
+       "mass": "3.175 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-110",
+       "bill": "43.2 x 19 mm",
+       "flipper": "197 mm",
+       "mass": "4.775 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-111",
+       "bill": "38.1 x 16.5 mm",
+       "flipper": "198 mm",
+       "mass": "3.825 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-112",
+       "bill": "45.6 x 20.3 mm",
+       "flipper": "191 mm",
+       "mass": "4.6 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-113",
+       "bill": "39.7 x 17.7 mm",
+       "flipper": "193 mm",
+       "mass": "3.2 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-114",
+       "bill": "42.2 x 19.5 mm",
+       "flipper": "197 mm",
+       "mass": "4.275 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-115",
+       "bill": "39.6 x 20.7 mm",
+       "flipper": "191 mm",
+       "mass": "3.9 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-116",
+       "bill": "42.7 x 18.3 mm",
+       "flipper": "196 mm",
+       "mass": "4.075 kg",
+       "sex": "M"
+      }
+     ]
+    },
+    {
+     "species": "Gentoo penguin (Pygoscelis papua)",
+     "birds": [
+      {
+       "band": "BI-221",
+       "bill": "46.1 x 13.2 mm",
+       "flipper": "211 mm",
+       "mass": "4.5 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-222",
+       "bill": "50 x 16.3 mm",
+       "flipper": "230 mm",
+       "mass": "5.7 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-223",
+       "bill": "48.7 x 14.1 mm",
+       "flipper": "210 mm",
+       "mass": "4.45 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-224",
+       "bill": "50 x 15.2 mm",
+       "flipper": "218 mm",
+       "mass": "5.7 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-225",
+       "bill": "47.6 x 14.5 mm",
+       "flipper": "215 mm",
+       "mass": "5.4 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-226",
+       "bill": "46.5 x 13.5 mm",
+       "flipper": "210 mm",
+       "mass": "4.55 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-227",
+       "bill": "45.4 x 14.6 mm",
+       "flipper": "211 mm",
+       "mass": "4.8 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-228",
+       "bill": "46.7 x 15.3 mm",
+       "flipper": "219 mm",
+       "mass": "5.2 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-229",
+       "bill": "43.3 x 13.4 mm",
+       "flipper": "209 mm",
+       "mass": "4.4 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-230",
+       "bill": "46.8 x 15.4 mm",
+       "flipper": "215 mm",
+       "mass": "5.15 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-231",
+       "bill": "40.9 x 13.7 mm",
+       "flipper": "214 mm",
+       "mass": "4.65 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-232",
+       "bill": "49 x 16.1 mm",
+       "flipper": "216 mm",
+       "mass": "5.55 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-233",
+       "bill": "45.5 x 13.7 mm",
+       "flipper": "214 mm",
+       "mass": "4.65 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-234",
+       "bill": "48.4 x 14.6 mm",
+       "flipper": "213 mm",
+       "mass": "5.85 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-235",
+       "bill": "45.8 x 14.6 mm",
+       "flipper": "210 mm",
+       "mass": "4.2 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-236",
+       "bill": "49.3 x 15.7 mm",
+       "flipper": "217 mm",
+       "mass": "5.85 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-237",
+       "bill": "42 x 13.5 mm",
+       "flipper": "210 mm",
+       "mass": "4.15 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-238",
+       "bill": "49.2 x 15.2 mm",
+       "flipper": "221 mm",
+       "mass": "6.3 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-239",
+       "bill": "46.2 x 14.5 mm",
+       "flipper": "209 mm",
+       "mass": "4.8 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-240",
+       "bill": "48.7 x 15.1 mm",
+       "flipper": "222 mm",
+       "mass": "5.35 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-241",
+       "bill": "50.2 x 14.3 mm",
+       "flipper": "218 mm",
+       "mass": "5.7 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-242",
+       "bill": "45.1 x 14.5 mm",
+       "flipper": "215 mm",
+       "mass": "5 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-243",
+       "bill": "46.5 x 14.5 mm",
+       "flipper": "213 mm",
+       "mass": "4.4 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-244",
+       "bill": "46.3 x 15.8 mm",
+       "flipper": "215 mm",
+       "mass": "5.05 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-245",
+       "bill": "42.9 x 13.1 mm",
+       "flipper": "215 mm",
+       "mass": "5 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-246",
+       "bill": "46.1 x 15.1 mm",
+       "flipper": "215 mm",
+       "mass": "5.1 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-247",
+       "bill": "44.5 x 14.3 mm",
+       "flipper": "216 mm",
+       "mass": "4.1 kg",
+       "sex": null
+      },
+      {
+       "band": "BI-248",
+       "bill": "47.8 x 15 mm",
+       "flipper": "215 mm",
+       "mass": "5.65 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-249",
+       "bill": "48.2 x 14.3 mm",
+       "flipper": "210 mm",
+       "mass": "4.6 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-250",
+       "bill": "50 x 15.3 mm",
+       "flipper": "220 mm",
+       "mass": "5.55 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-251",
+       "bill": "47.3 x 15.3 mm",
+       "flipper": "222 mm",
+       "mass": "5.25 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-252",
+       "bill": "42.8 x 14.2 mm",
+       "flipper": "209 mm",
+       "mass": "4.7 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-253",
+       "bill": "45.1 x 14.5 mm",
+       "flipper": "207 mm",
+       "mass": "5.05 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-254",
+       "bill": "59.6 x 17 mm",
+       "flipper": "230 mm",
+       "mass": "6.05 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-255",
+       "bill": "49.1 x 14.8 mm",
+       "flipper": "220 mm",
+       "mass": "5.15 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-256",
+       "bill": "48.4 x 16.3 mm",
+       "flipper": "220 mm",
+       "mass": "5.4 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-257",
+       "bill": "42.6 x 13.7 mm",
+       "flipper": "213 mm",
+       "mass": "4.95 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-258",
+       "bill": "44.4 x 17.3 mm",
+       "flipper": "219 mm",
+       "mass": "5.25 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-259",
+       "bill": "44 x 13.6 mm",
+       "flipper": "208 mm",
+       "mass": "4.35 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-260",
+       "bill": "48.7 x 15.7 mm",
+       "flipper": "208 mm",
+       "mass": "5.35 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-261",
+       "bill": "42.7 x 13.7 mm",
+       "flipper": "208 mm",
+       "mass": "3.95 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-262",
+       "bill": "49.6 x 16 mm",
+       "flipper": "225 mm",
+       "mass": "5.7 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-263",
+       "bill": "45.3 x 13.7 mm",
+       "flipper": "210 mm",
+       "mass": "4.3 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-264",
+       "bill": "49.6 x 15 mm",
+       "flipper": "216 mm",
+       "mass": "4.75 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-265",
+       "bill": "50.5 x 15.9 mm",
+       "flipper": "222 mm",
+       "mass": "5.55 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-266",
+       "bill": "43.6 x 13.9 mm",
+       "flipper": "217 mm",
+       "mass": "4.9 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-267",
+       "bill": "45.5 x 13.9 mm",
+       "flipper": "210 mm",
+       "mass": "4.2 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-268",
+       "bill": "50.5 x 15.9 mm",
+       "flipper": "225 mm",
+       "mass": "5.4 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-269",
+       "bill": "44.9 x 13.3 mm",
+       "flipper": "213 mm",
+       "mass": "5.1 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-270",
+       "bill": "45.2 x 15.8 mm",
+       "flipper": "215 mm",
+       "mass": "5.3 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-271",
+       "bill": "46.6 x 14.2 mm",
+       "flipper": "210 mm",
+       "mass": "4.85 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-272",
+       "bill": "48.5 x 14.1 mm",
+       "flipper": "220 mm",
+       "mass": "5.3 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-273",
+       "bill": "45.1 x 14.4 mm",
+       "flipper": "210 mm",
+       "mass": "4.4 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-274",
+       "bill": "50.1 x 15 mm",
+       "flipper": "225 mm",
+       "mass": "5 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-275",
+       "bill": "46.5 x 14.4 mm",
+       "flipper": "217 mm",
+       "mass": "4.9 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-276",
+       "bill": "45 x 15.4 mm",
+       "flipper": "220 mm",
+       "mass": "5.05 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-277",
+       "bill": "43.8 x 13.9 mm",
+       "flipper": "208 mm",
+       "mass": "4.3 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-278",
+       "bill": "45.5 x 15 mm",
+       "flipper": "220 mm",
+       "mass": "5 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-279",
+       "bill": "43.2 x 14.5 mm",
+       "flipper": "208 mm",
+       "mass": "4.45 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-280",
+       "bill": "50.4 x 15.3 mm",
+       "flipper": "224 mm",
+       "mass": "5.55 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-281",
+       "bill": "45.3 x 13.8 mm",
+       "flipper": "208 mm",
+       "mass": "4.2 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-282",
+       "bill": "46.2 x 14.9 mm",
+       "flipper": "221 mm",
+       "mass": "5.3 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-283",
+       "bill": "45.7 x 13.9 mm",
+       "flipper": "214 mm",
+       "mass": "4.4 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-284",
+       "bill": "54.3 x 15.7 mm",
+       "flipper": "231 mm",
+       "mass": "5.65 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-285",
+       "bill": "45.8 x 14.2 mm",
+       "flipper": "219 mm",
+       "mass": "4.7 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-286",
+       "bill": "49.8 x 16.8 mm",
+       "flipper": "230 mm",
+       "mass": "5.7 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-287",
+       "bill": "46.2 x 14.4 mm",
+       "flipper": "214 mm",
+       "mass": "4.65 kg",
+       "sex": null
+      },
+      {
+       "band": "BI-288",
+       "bill": "49.5 x 16.2 mm",
+       "flipper": "229 mm",
+       "mass": "5.8 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-289",
+       "bill": "43.5 x 14.2 mm",
+       "flipper": "220 mm",
+       "mass": "4.7 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-290",
+       "bill": "50.7 x 15 mm",
+       "flipper": "223 mm",
+       "mass": "5.55 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-291",
+       "bill": "47.7 x 15 mm",
+       "flipper": "216 mm",
+       "mass": "4.75 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-292",
+       "bill": "46.4 x 15.6 mm",
+       "flipper": "221 mm",
+       "mass": "5 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-293",
+       "bill": "48.2 x 15.6 mm",
+       "flipper": "221 mm",
+       "mass": "5.1 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-294",
+       "bill": "46.5 x 14.8 mm",
+       "flipper": "217 mm",
+       "mass": "5.2 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-295",
+       "bill": "46.4 x 15 mm",
+       "flipper": "216 mm",
+       "mass": "4.7 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-296",
+       "bill": "48.6 x 16 mm",
+       "flipper": "230 mm",
+       "mass": "5.8 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-297",
+       "bill": "47.5 x 14.2 mm",
+       "flipper": "209 mm",
+       "mass": "4.6 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-298",
+       "bill": "51.1 x 16.3 mm",
+       "flipper": "220 mm",
+       "mass": "6 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-299",
+       "bill": "45.2 x 13.8 mm",
+       "flipper": "215 mm",
+       "mass": "4.75 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-300",
+       "bill": "45.2 x 16.4 mm",
+       "flipper": "223 mm",
+       "mass": "5.95 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-301",
+       "bill": "49.1 x 14.5 mm",
+       "flipper": "212 mm",
+       "mass": "4.625 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-302",
+       "bill": "52.5 x 15.6 mm",
+       "flipper": "221 mm",
+       "mass": "5.45 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-303",
+       "bill": "47.4 x 14.6 mm",
+       "flipper": "212 mm",
+       "mass": "4.725 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-304",
+       "bill": "50 x 15.9 mm",
+       "flipper": "224 mm",
+       "mass": "5.35 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-305",
+       "bill": "44.9 x 13.8 mm",
+       "flipper": "212 mm",
+       "mass": "4.75 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-306",
+       "bill": "50.8 x 17.3 mm",
+       "flipper": "228 mm",
+       "mass": "5.6 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-307",
+       "bill": "43.4 x 14.4 mm",
+       "flipper": "218 mm",
+       "mass": "4.6 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-308",
+       "bill": "51.3 x 14.2 mm",
+       "flipper": "218 mm",
+       "mass": "5.3 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-309",
+       "bill": "47.5 x 14 mm",
+       "flipper": "212 mm",
+       "mass": "4.875 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-310",
+       "bill": "52.1 x 17 mm",
+       "flipper": "230 mm",
+       "mass": "5.55 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-311",
+       "bill": "47.5 x 15 mm",
+       "flipper": "218 mm",
+       "mass": "4.95 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-312",
+       "bill": "52.2 x 17.1 mm",
+       "flipper": "228 mm",
+       "mass": "5.4 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-313",
+       "bill": "45.5 x 14.5 mm",
+       "flipper": "212 mm",
+       "mass": "4.75 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-314",
+       "bill": "49.5 x 16.1 mm",
+       "flipper": "224 mm",
+       "mass": "5.65 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-315",
+       "bill": "44.5 x 14.7 mm",
+       "flipper": "214 mm",
+       "mass": "4.85 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-316",
+       "bill": "50.8 x 15.7 mm",
+       "flipper": "226 mm",
+       "mass": "5.2 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-317",
+       "bill": "49.4 x 15.8 mm",
+       "flipper": "216 mm",
+       "mass": "4.925 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-318",
+       "bill": "46.9 x 14.6 mm",
+       "flipper": "222 mm",
+       "mass": "4.875 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-319",
+       "bill": "48.4 x 14.4 mm",
+       "flipper": "203 mm",
+       "mass": "4.625 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-320",
+       "bill": "51.1 x 16.5 mm",
+       "flipper": "225 mm",
+       "mass": "5.25 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-321",
+       "bill": "48.5 x 15 mm",
+       "flipper": "219 mm",
+       "mass": "4.85 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-322",
+       "bill": "55.9 x 17 mm",
+       "flipper": "228 mm",
+       "mass": "5.6 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-323",
+       "bill": "47.2 x 15.5 mm",
+       "flipper": "215 mm",
+       "mass": "4.975 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-324",
+       "bill": "49.1 x 15 mm",
+       "flipper": "228 mm",
+       "mass": "5.5 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-325",
+       "bill": "47.3 x 13.8 mm",
+       "flipper": "216 mm",
+       "mass": "4.725 kg",
+       "sex": null
+      },
+      {
+       "band": "BI-326",
+       "bill": "46.8 x 16.1 mm",
+       "flipper": "215 mm",
+       "mass": "5.5 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-327",
+       "bill": "41.7 x 14.7 mm",
+       "flipper": "210 mm",
+       "mass": "4.7 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-328",
+       "bill": "53.4 x 15.8 mm",
+       "flipper": "219 mm",
+       "mass": "5.5 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-329",
+       "bill": "43.3 x 14 mm",
+       "flipper": "208 mm",
+       "mass": "4.575 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-330",
+       "bill": "48.1 x 15.1 mm",
+       "flipper": "209 mm",
+       "mass": "5.5 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-331",
+       "bill": "50.5 x 15.2 mm",
+       "flipper": "216 mm",
+       "mass": "5 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-332",
+       "bill": "49.8 x 15.9 mm",
+       "flipper": "229 mm",
+       "mass": "5.95 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-333",
+       "bill": "43.5 x 15.2 mm",
+       "flipper": "213 mm",
+       "mass": "4.65 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-334",
+       "bill": "51.5 x 16.3 mm",
+       "flipper": "230 mm",
+       "mass": "5.5 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-335",
+       "bill": "46.2 x 14.1 mm",
+       "flipper": "217 mm",
+       "mass": "4.375 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-336",
+       "bill": "55.1 x 16 mm",
+       "flipper": "230 mm",
+       "mass": "5.85 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-337",
+       "bill": "44.5 x 15.7 mm",
+       "flipper": "217 mm",
+       "mass": "4.875 kg",
+       "sex": null
+      },
+      {
+       "band": "BI-338",
+       "bill": "48.8 x 16.2 mm",
+       "flipper": "222 mm",
+       "mass": "6 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-339",
+       "bill": "47.2 x 13.7 mm",
+       "flipper": "214 mm",
+       "mass": "4.925 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-340",
+       "bill": "n/a",
+       "flipper": "n/a",
+       "mass": "n/a",
+       "sex": null
+      },
+      {
+       "band": "BI-341",
+       "bill": "46.8 x 14.3 mm",
+       "flipper": "215 mm",
+       "mass": "4.85 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-342",
+       "bill": "50.4 x 15.7 mm",
+       "flipper": "222 mm",
+       "mass": "5.75 kg",
+       "sex": "M"
+      },
+      {
+       "band": "BI-343",
+       "bill": "45.2 x 14.8 mm",
+       "flipper": "212 mm",
+       "mass": "5.2 kg",
+       "sex": "F"
+      },
+      {
+       "band": "BI-344",
+       "bill": "49.9 x 16.1 mm",
+       "flipper": "213 mm",
+       "mass": "5.4 kg",
+       "sex": "M"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "island": "Dream",
+   "colonies": [
+    {
+     "species": "Adelie Penguin (Pygoscelis adeliae)",
+     "birds": [
+      {
+       "band": "DR-031",
+       "bill": "39.5 x 16.7 mm",
+       "flipper": "178 mm",
+       "mass": "3.25 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-032",
+       "bill": "37.2 x 18.1 mm",
+       "flipper": "178 mm",
+       "mass": "3.9 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-033",
+       "bill": "39.5 x 17.8 mm",
+       "flipper": "188 mm",
+       "mass": "3.3 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-034",
+       "bill": "40.9 x 18.9 mm",
+       "flipper": "184 mm",
+       "mass": "3.9 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-035",
+       "bill": "36.4 x 17 mm",
+       "flipper": "195 mm",
+       "mass": "3.325 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-036",
+       "bill": "39.2 x 21.1 mm",
+       "flipper": "196 mm",
+       "mass": "4.15 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-037",
+       "bill": "38.8 x 20 mm",
+       "flipper": "190 mm",
+       "mass": "3.95 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-038",
+       "bill": "42.2 x 18.5 mm",
+       "flipper": "180 mm",
+       "mass": "3.55 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-039",
+       "bill": "37.6 x 19.3 mm",
+       "flipper": "181 mm",
+       "mass": "3.3 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-040",
+       "bill": "39.8 x 19.1 mm",
+       "flipper": "184 mm",
+       "mass": "4.65 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-041",
+       "bill": "36.5 x 18 mm",
+       "flipper": "182 mm",
+       "mass": "3.15 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-042",
+       "bill": "40.8 x 18.4 mm",
+       "flipper": "195 mm",
+       "mass": "3.9 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-043",
+       "bill": "36 x 18.5 mm",
+       "flipper": "186 mm",
+       "mass": "3.1 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-044",
+       "bill": "44.1 x 19.7 mm",
+       "flipper": "196 mm",
+       "mass": "4.4 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-045",
+       "bill": "37 x 16.9 mm",
+       "flipper": "185 mm",
+       "mass": "3 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-046",
+       "bill": "39.6 x 18.8 mm",
+       "flipper": "190 mm",
+       "mass": "4.6 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-047",
+       "bill": "41.1 x 19 mm",
+       "flipper": "182 mm",
+       "mass": "3.425 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-048",
+       "bill": "37.5 x 18.9 mm",
+       "flipper": "179 mm",
+       "mass": "2.975 kg",
+       "sex": null
+      },
+      {
+       "band": "DR-049",
+       "bill": "36 x 17.9 mm",
+       "flipper": "190 mm",
+       "mass": "3.45 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-050",
+       "bill": "42.3 x 21.2 mm",
+       "flipper": "191 mm",
+       "mass": "4.15 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-085",
+       "bill": "37.3 x 17.8 mm",
+       "flipper": "191 mm",
+       "mass": "3.35 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-086",
+       "bill": "41.3 x 20.3 mm",
+       "flipper": "194 mm",
+       "mass": "3.55 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-087",
+       "bill": "36.3 x 19.5 mm",
+       "flipper": "190 mm",
+       "mass": "3.8 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-088",
+       "bill": "36.9 x 18.6 mm",
+       "flipper": "189 mm",
+       "mass": "3.5 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-089",
+       "bill": "38.3 x 19.2 mm",
+       "flipper": "189 mm",
+       "mass": "3.95 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-090",
+       "bill": "38.9 x 18.8 mm",
+       "flipper": "190 mm",
+       "mass": "3.6 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-091",
+       "bill": "35.7 x 18 mm",
+       "flipper": "202 mm",
+       "mass": "3.55 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-092",
+       "bill": "41.1 x 18.1 mm",
+       "flipper": "205 mm",
+       "mass": "4.3 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-093",
+       "bill": "34 x 17.1 mm",
+       "flipper": "185 mm",
+       "mass": "3.4 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-094",
+       "bill": "39.6 x 18.1 mm",
+       "flipper": "186 mm",
+       "mass": "4.45 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-095",
+       "bill": "36.2 x 17.3 mm",
+       "flipper": "187 mm",
+       "mass": "3.3 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-096",
+       "bill": "40.8 x 18.9 mm",
+       "flipper": "208 mm",
+       "mass": "4.3 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-097",
+       "bill": "38.1 x 18.6 mm",
+       "flipper": "190 mm",
+       "mass": "3.7 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-098",
+       "bill": "40.3 x 18.5 mm",
+       "flipper": "196 mm",
+       "mass": "4.35 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-099",
+       "bill": "33.1 x 16.1 mm",
+       "flipper": "178 mm",
+       "mass": "2.9 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-100",
+       "bill": "43.2 x 18.5 mm",
+       "flipper": "192 mm",
+       "mass": "4.1 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-133",
+       "bill": "36.8 x 18.5 mm",
+       "flipper": "193 mm",
+       "mass": "3.5 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-134",
+       "bill": "37.5 x 18.5 mm",
+       "flipper": "199 mm",
+       "mass": "4.475 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-135",
+       "bill": "38.1 x 17.6 mm",
+       "flipper": "187 mm",
+       "mass": "3.425 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-136",
+       "bill": "41.1 x 17.5 mm",
+       "flipper": "190 mm",
+       "mass": "3.9 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-137",
+       "bill": "35.6 x 17.5 mm",
+       "flipper": "191 mm",
+       "mass": "3.175 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-138",
+       "bill": "40.2 x 20.1 mm",
+       "flipper": "200 mm",
+       "mass": "3.975 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-139",
+       "bill": "37 x 16.5 mm",
+       "flipper": "185 mm",
+       "mass": "3.4 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-140",
+       "bill": "39.7 x 17.9 mm",
+       "flipper": "193 mm",
+       "mass": "4.25 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-141",
+       "bill": "40.2 x 17.1 mm",
+       "flipper": "193 mm",
+       "mass": "3.4 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-142",
+       "bill": "40.6 x 17.2 mm",
+       "flipper": "187 mm",
+       "mass": "3.475 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-143",
+       "bill": "32.1 x 15.5 mm",
+       "flipper": "188 mm",
+       "mass": "3.05 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-144",
+       "bill": "40.7 x 17 mm",
+       "flipper": "190 mm",
+       "mass": "3.725 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-145",
+       "bill": "37.3 x 16.8 mm",
+       "flipper": "192 mm",
+       "mass": "3 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-146",
+       "bill": "39 x 18.7 mm",
+       "flipper": "185 mm",
+       "mass": "3.65 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-147",
+       "bill": "39.2 x 18.6 mm",
+       "flipper": "190 mm",
+       "mass": "4.25 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-148",
+       "bill": "36.6 x 18.4 mm",
+       "flipper": "184 mm",
+       "mass": "3.475 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-149",
+       "bill": "36 x 17.8 mm",
+       "flipper": "195 mm",
+       "mass": "3.45 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-150",
+       "bill": "37.8 x 18.1 mm",
+       "flipper": "193 mm",
+       "mass": "3.75 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-151",
+       "bill": "36 x 17.1 mm",
+       "flipper": "187 mm",
+       "mass": "3.7 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-152",
+       "bill": "41.5 x 18.5 mm",
+       "flipper": "201 mm",
+       "mass": "4 kg",
+       "sex": "M"
+      }
+     ]
+    },
+    {
+     "species": "Chinstrap penguin (Pygoscelis antarctica)",
+     "birds": [
+      {
+       "band": "DR-153",
+       "bill": "46.5 x 17.9 mm",
+       "flipper": "192 mm",
+       "mass": "3.5 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-154",
+       "bill": "50 x 19.5 mm",
+       "flipper": "196 mm",
+       "mass": "3.9 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-155",
+       "bill": "51.3 x 19.2 mm",
+       "flipper": "193 mm",
+       "mass": "3.65 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-156",
+       "bill": "45.4 x 18.7 mm",
+       "flipper": "188 mm",
+       "mass": "3.525 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-157",
+       "bill": "52.7 x 19.8 mm",
+       "flipper": "197 mm",
+       "mass": "3.725 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-158",
+       "bill": "45.2 x 17.8 mm",
+       "flipper": "198 mm",
+       "mass": "3.95 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-159",
+       "bill": "46.1 x 18.2 mm",
+       "flipper": "178 mm",
+       "mass": "3.25 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-160",
+       "bill": "51.3 x 18.2 mm",
+       "flipper": "197 mm",
+       "mass": "3.75 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-161",
+       "bill": "46 x 18.9 mm",
+       "flipper": "195 mm",
+       "mass": "4.15 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-162",
+       "bill": "51.3 x 19.9 mm",
+       "flipper": "198 mm",
+       "mass": "3.7 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-163",
+       "bill": "46.6 x 17.8 mm",
+       "flipper": "193 mm",
+       "mass": "3.8 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-164",
+       "bill": "51.7 x 20.3 mm",
+       "flipper": "194 mm",
+       "mass": "3.775 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-165",
+       "bill": "47 x 17.3 mm",
+       "flipper": "185 mm",
+       "mass": "3.7 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-166",
+       "bill": "52 x 18.1 mm",
+       "flipper": "201 mm",
+       "mass": "4.05 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-167",
+       "bill": "45.9 x 17.1 mm",
+       "flipper": "190 mm",
+       "mass": "3.575 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-168",
+       "bill": "50.5 x 19.6 mm",
+       "flipper": "201 mm",
+       "mass": "4.05 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-169",
+       "bill": "50.3 x 20 mm",
+       "flipper": "197 mm",
+       "mass": "3.3 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-170",
+       "bill": "58 x 17.8 mm",
+       "flipper": "181 mm",
+       "mass": "3.7 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-171",
+       "bill": "46.4 x 18.6 mm",
+       "flipper": "190 mm",
+       "mass": "3.45 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-172",
+       "bill": "49.2 x 18.2 mm",
+       "flipper": "195 mm",
+       "mass": "4.4 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-173",
+       "bill": "42.4 x 17.3 mm",
+       "flipper": "181 mm",
+       "mass": "3.6 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-174",
+       "bill": "48.5 x 17.5 mm",
+       "flipper": "191 mm",
+       "mass": "3.4 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-175",
+       "bill": "43.2 x 16.6 mm",
+       "flipper": "187 mm",
+       "mass": "2.9 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-176",
+       "bill": "50.6 x 19.4 mm",
+       "flipper": "193 mm",
+       "mass": "3.8 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-177",
+       "bill": "46.7 x 17.9 mm",
+       "flipper": "195 mm",
+       "mass": "3.3 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-178",
+       "bill": "52 x 19 mm",
+       "flipper": "197 mm",
+       "mass": "4.15 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-179",
+       "bill": "50.5 x 18.4 mm",
+       "flipper": "200 mm",
+       "mass": "3.4 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-180",
+       "bill": "49.5 x 19 mm",
+       "flipper": "200 mm",
+       "mass": "3.8 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-181",
+       "bill": "46.4 x 17.8 mm",
+       "flipper": "191 mm",
+       "mass": "3.7 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-182",
+       "bill": "52.8 x 20 mm",
+       "flipper": "205 mm",
+       "mass": "4.55 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-183",
+       "bill": "40.9 x 16.6 mm",
+       "flipper": "187 mm",
+       "mass": "3.2 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-184",
+       "bill": "54.2 x 20.8 mm",
+       "flipper": "201 mm",
+       "mass": "4.3 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-185",
+       "bill": "42.5 x 16.7 mm",
+       "flipper": "187 mm",
+       "mass": "3.35 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-186",
+       "bill": "51 x 18.8 mm",
+       "flipper": "203 mm",
+       "mass": "4.1 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-187",
+       "bill": "49.7 x 18.6 mm",
+       "flipper": "195 mm",
+       "mass": "3.6 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-188",
+       "bill": "47.5 x 16.8 mm",
+       "flipper": "199 mm",
+       "mass": "3.9 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-189",
+       "bill": "47.6 x 18.3 mm",
+       "flipper": "195 mm",
+       "mass": "3.85 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-190",
+       "bill": "52 x 20.7 mm",
+       "flipper": "210 mm",
+       "mass": "4.8 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-191",
+       "bill": "46.9 x 16.6 mm",
+       "flipper": "192 mm",
+       "mass": "2.7 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-192",
+       "bill": "53.5 x 19.9 mm",
+       "flipper": "205 mm",
+       "mass": "4.5 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-193",
+       "bill": "49 x 19.5 mm",
+       "flipper": "210 mm",
+       "mass": "3.95 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-194",
+       "bill": "46.2 x 17.5 mm",
+       "flipper": "187 mm",
+       "mass": "3.65 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-195",
+       "bill": "50.9 x 19.1 mm",
+       "flipper": "196 mm",
+       "mass": "3.55 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-196",
+       "bill": "45.5 x 17 mm",
+       "flipper": "196 mm",
+       "mass": "3.5 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-197",
+       "bill": "50.9 x 17.9 mm",
+       "flipper": "196 mm",
+       "mass": "3.675 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-198",
+       "bill": "50.8 x 18.5 mm",
+       "flipper": "201 mm",
+       "mass": "4.45 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-199",
+       "bill": "50.1 x 17.9 mm",
+       "flipper": "190 mm",
+       "mass": "3.4 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-200",
+       "bill": "49 x 19.6 mm",
+       "flipper": "212 mm",
+       "mass": "4.3 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-201",
+       "bill": "51.5 x 18.7 mm",
+       "flipper": "187 mm",
+       "mass": "3.25 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-202",
+       "bill": "49.8 x 17.3 mm",
+       "flipper": "198 mm",
+       "mass": "3.675 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-203",
+       "bill": "48.1 x 16.4 mm",
+       "flipper": "199 mm",
+       "mass": "3.325 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-204",
+       "bill": "51.4 x 19 mm",
+       "flipper": "201 mm",
+       "mass": "3.95 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-205",
+       "bill": "45.7 x 17.3 mm",
+       "flipper": "193 mm",
+       "mass": "3.6 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-206",
+       "bill": "50.7 x 19.7 mm",
+       "flipper": "203 mm",
+       "mass": "4.05 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-207",
+       "bill": "42.5 x 17.3 mm",
+       "flipper": "187 mm",
+       "mass": "3.35 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-208",
+       "bill": "52.2 x 18.8 mm",
+       "flipper": "197 mm",
+       "mass": "3.45 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-209",
+       "bill": "45.2 x 16.6 mm",
+       "flipper": "191 mm",
+       "mass": "3.25 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-210",
+       "bill": "49.3 x 19.9 mm",
+       "flipper": "203 mm",
+       "mass": "4.05 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-211",
+       "bill": "50.2 x 18.8 mm",
+       "flipper": "202 mm",
+       "mass": "3.8 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-212",
+       "bill": "45.6 x 19.4 mm",
+       "flipper": "194 mm",
+       "mass": "3.525 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-213",
+       "bill": "51.9 x 19.5 mm",
+       "flipper": "206 mm",
+       "mass": "3.95 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-214",
+       "bill": "46.8 x 16.5 mm",
+       "flipper": "189 mm",
+       "mass": "3.65 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-215",
+       "bill": "45.7 x 17 mm",
+       "flipper": "195 mm",
+       "mass": "3.65 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-216",
+       "bill": "55.8 x 19.8 mm",
+       "flipper": "207 mm",
+       "mass": "4 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-217",
+       "bill": "43.5 x 18.1 mm",
+       "flipper": "202 mm",
+       "mass": "3.4 kg",
+       "sex": "F"
+      },
+      {
+       "band": "DR-218",
+       "bill": "49.6 x 18.2 mm",
+       "flipper": "193 mm",
+       "mass": "3.775 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-219",
+       "bill": "50.8 x 19 mm",
+       "flipper": "210 mm",
+       "mass": "4.1 kg",
+       "sex": "M"
+      },
+      {
+       "band": "DR-220",
+       "bill": "50.2 x 18.7 mm",
+       "flipper": "198 mm",
+       "mass": "3.775 kg",
+       "sex": "F"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

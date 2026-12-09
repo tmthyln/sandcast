@@ -1,28 +1,31 @@
 import { Sandcast, formatResult, sandcastTool, type Lang, type RunRequest } from '../src/index.ts';
-import { EVENTS_JSONL, LOG_TEXT, ORDERS_CSV, USERS } from '../test/fixtures.ts';
+import { CHARTS, chartToolDefs, runChart } from './charts/index.ts';
+import { DATASETS } from './datasets/index.ts';
+import { QUESTIONS, type Question } from './questions.ts';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const status = $('status');
 const output = $<HTMLPreElement>('output');
 const program = $<HTMLTextAreaElement>('program');
 
+// Dataset files, bundled as text so the playground works offline.
+const files = import.meta.glob('./datasets/data/*', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
+
 let lang: Lang = 'sql';
 const drafts: Record<Lang, string> = {
-  sql: 'SELECT region, count(*) AS orders, round(sum(amount), 2) AS total\nFROM orders\nGROUP BY ALL\nORDER BY total DESC',
-  jq: '[.[] | {id, city: .address.city, vip: (.tags | index("vip") != null)}]',
-  sh: "grep ERROR log | cut -d' ' -f4- | sort | uniq -c | sort -rn",
+  sql: "SELECT region, segment, count(*) AS orders, any_value(amount) AS example_amount\nFROM orders\nGROUP BY ALL\nORDER BY region, orders DESC",
+  jq: 'to_entries | map({country: .key, region: .value.region, pop_2005: .value.population["2005"]}) | .[:10]',
+  sh: "grep -o '\" [0-9][0-9][0-9] ' access_log | sort | uniq -c | sort -rn",
 };
 
 const EXAMPLES: (RunRequest & { label: string })[] = [
-  { label: 'join csv × json', lang: 'sql', program: 'SELECT u.name, u.address.city AS city, sum(o.amount) AS spent\nFROM orders o JOIN users u ON u.id = o.customer\nGROUP BY ALL ORDER BY spent DESC' },
-  { label: 'monthly totals', lang: 'sql', program: "SELECT strftime(placed_on, '%Y-%m') AS month, sum(amount) AS total\nFROM orders GROUP BY ALL ORDER BY month" },
-  { label: 'unnest tags', lang: 'sql', program: 'SELECT tag, count(*) AS n FROM (SELECT unnest(tags) AS tag FROM users) GROUP BY ALL ORDER BY n DESC' },
-  { label: 'jq: errors', lang: 'jq', input: 'events', program: 'select(.type == "error") | {user, code: .detail.code}' },
-  { label: 'jq: $orders', lang: 'jq', input: 'users', program: 'map(. as $u | {name, orders: [$orders[] | select(.customer == $u.id) | .id]})' },
-  { label: 'sh: slow requests', lang: 'sh', program: "grep -o 'path=[^ ]* ms=[0-9]*' log | sed 's/path=//; s/ ms=/,/' | sort -t, -k2,2nr" },
-  { label: 'sh: save + sql', lang: 'sh', program: 'grep -v north orders > not_north && sql --table "select region, count(*) n from not_north group by all"' },
+  { label: 'unpivot wide months', lang: 'sql', program: "SELECT Industry, month, cell\nFROM (UNPIVOT industry_unemployment ON COLUMNS(* EXCLUDE Industry) INTO NAME month VALUE cell)\nLIMIT 20" },
+  { label: 'parse log lines', lang: 'sql', program: "SELECT regexp_extract(line, '\\[([^ \\]]+)', 1) AS time,\n  regexp_extract(line, '\"[A-Z]+ ([^ ?]+)', 1) AS path,\n  regexp_extract(line, 'rt=([\\d.]+)', 1)::DOUBLE AS rt_s\nFROM access_log LIMIT 20" },
+  { label: 'jq: flatten penguins', lang: 'jq', input: 'penguins', program: '.islands[] | .island as $i | .colonies[] | .species as $s | .birds[:2][] | {island: $i, species: $s, bill, mass}' },
+  { label: 'jq: adjacency → edges', lang: 'jq', input: 'miserables', program: 'to_entries[] | .key as $a | .value.appears_with | to_entries[] | select($a < .key) | {source: $a, target: .key, chapters: .value}' },
+  { label: 'sh: slow searches', lang: 'sh', program: "grep 'GET /search' access_log | grep -E 'rt=[1-9]' | head -5" },
+  { label: 'describe', lang: 'sql', program: 'SUMMARIZE trades' },
   { label: 'blocked: file read', lang: 'sql', program: "SELECT * FROM read_text('/etc/passwd')" },
-  { label: 'blocked: awk', lang: 'sh', program: "awk -F, '{s+=$4} END {print s}' orders" },
   { label: 'runaway (timeout)', lang: 'jq', program: 'def loop: loop; loop' },
 ];
 
@@ -42,6 +45,11 @@ function show(text: string, isError: boolean) {
   output.classList.toggle('err', isError);
 }
 
+function setView(v: string) {
+  for (const b of document.querySelectorAll<HTMLButtonElement>('nav.views button')) b.setAttribute('aria-selected', String(b.dataset.target === v));
+  for (const el of document.querySelectorAll<HTMLElement>('[data-view]')) el.hidden = el.dataset.view !== v;
+}
+
 async function refreshHandles(sp: Sandcast) {
   const list = await sp.list();
   const ul = $('handles');
@@ -50,8 +58,8 @@ async function refreshHandles(sp: Sandcast) {
     const size = h.kind === 'table' ? `${h.size} rows` : h.kind === 'json' ? `${h.size} items` : `${h.size} lines`;
     li.innerHTML = `<span class="name"></span><span class="kind">${h.kind}</span><span class="meta">${size}</span>`;
     li.querySelector('.name')!.textContent = h.name;
-    li.title = h.shape ?? h.columns?.map((c) => `${c.name} ${c.type}`).join(', ') ?? '';
-    li.onclick = async () => show(await sp.describe(h.name), false);
+    li.title = DATASETS.find((d) => d.handle === h.name)?.description ?? h.shape ?? h.columns?.map((c) => `${c.name} ${c.type}`).join(', ') ?? '';
+    li.onclick = async () => { setView('run'); show(await sp.describe(h.name), false); };
     return li;
   }));
   const sel = $<HTMLSelectElement>('jq-input');
@@ -59,21 +67,118 @@ async function refreshHandles(sp: Sandcast) {
   sel.replaceChildren(new Option('(none: -n)', ''), ...list.map((h) => new Option(h.name, h.name)));
   if (!sel.dataset.ready) {
     sel.dataset.ready = '1';
-    sel.value = 'users';
+    sel.value = 'gapminder';
   } else sel.value = list.some((h) => h.name === cur) ? cur : '';
 }
 
+const fetchRows = (sp: Sandcast) => async (h: string) => (await sp.export(h, 'rows')) as Record<string, unknown>[];
+
+/** Run a chart tool and put its SVG in `box`; returns the tool-result text. */
+async function drawChart(sp: Sandcast, name: string, input: unknown, box: HTMLElement): Promise<{ ok: boolean; text: string }> {
+  const r = await runChart(name, input, fetchRows(sp), document);
+  box.innerHTML = r.ok ? r.svg : '';
+  return r;
+}
+
+function setupCharts(sp: Sandcast) {
+  const sel = $<HTMLSelectElement>('chart-tool');
+  const input = $<HTMLTextAreaElement>('chart-input');
+  // Prefill each chart with the input a reference solution uses, if any.
+  const example = new Map<string, Record<string, unknown>>();
+  for (const q of QUESTIONS) for (const s of q.steps) if (s.tool !== 'sandcast' && !example.has(s.tool)) example.set(s.tool, s.input as Record<string, unknown>);
+  sel.replaceChildren(...CHARTS.map((c) => new Option(`${c.title} (${c.name})`, c.name)));
+  const pick = () => {
+    const c = CHARTS.find((x) => x.name === sel.value)!;
+    $('chart-desc').textContent = c.description;
+    $<HTMLAnchorElement>('chart-gallery').href = c.gallery;
+    const ex = example.get(c.name);
+    input.value = JSON.stringify(ex ?? Object.fromEntries(c.required.map((k) => [k, ''])), null, 2);
+  };
+  sel.onchange = pick;
+  pick();
+  const draw = async () => {
+    let parsed: unknown;
+    try { parsed = JSON.parse(input.value); } catch (e) { $('chart-output').textContent = `error: invalid JSON: ${(e as Error).message}`; return; }
+    $('chart-output').textContent = 'drawing…';
+    const r = await drawChart(sp, sel.value, parsed, $('chart-svg'));
+    $('chart-output').textContent = r.text;
+    $('chart-output').classList.toggle('err', !r.ok);
+  };
+  $('chart-run').onclick = draw;
+  input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); draw(); } });
+}
+
+function setupQuestions(sp: Sandcast) {
+  let current: Question | undefined;
+  const ul = $('qlist');
+  const select = (q: Question) => {
+    current = q;
+    for (const li of ul.children) li.setAttribute('aria-current', String((li as HTMLElement).dataset.id === q.id));
+    $('qdetail').hidden = false;
+    $('q-text').textContent = q.question;
+    $('q-meta').replaceChildren(...[...q.datasets.map((d) => `data: ${d}`), ...q.charts].map((t) => Object.assign(document.createElement('span'), { className: 'chip', textContent: t })));
+    $('q-why').textContent = q.why;
+    $('q-answer').textContent = q.answer;
+    $('q-steps').replaceChildren();
+    $('q-status').textContent = '';
+    $('qdetail').scrollIntoView({ block: 'start' });
+  };
+  ul.replaceChildren(...QUESTIONS.map((q) => {
+    const li = document.createElement('li');
+    li.dataset.id = q.id;
+    li.innerHTML = '<div class="qid"></div><div></div><div class="qcharts"></div>';
+    li.children[0].textContent = q.id;
+    li.children[1].textContent = q.question;
+    li.children[2].textContent = `${q.datasets.join(', ')} → ${q.charts.join(', ')}`;
+    li.onclick = () => select(q);
+    return li;
+  }));
+  $('q-run').onclick = async () => {
+    if (!current) return;
+    const q = current;
+    const steps = $('q-steps');
+    steps.replaceChildren();
+    $('q-status').textContent = 'running…';
+    for (const [i, s] of q.steps.entries()) {
+      const div = document.createElement('div');
+      div.className = 'step';
+      const label = Object.assign(document.createElement('div'), { className: 'label', textContent: `${i + 1}. ${s.tool === 'sandcast' ? `sandcast ${(s.input as RunRequest).lang}${(s.input as RunRequest).input ? ` (input ${(s.input as RunRequest).input})` : ''} → ${(s.input as RunRequest).as}` : s.tool}` });
+      const prog = Object.assign(document.createElement('pre'), { className: 'prog', textContent: s.tool === 'sandcast' ? (s.input as RunRequest).program : JSON.stringify(s.input, null, 2) });
+      const out = document.createElement('pre');
+      div.append(label, prog, out);
+      steps.append(div);
+      if (s.tool === 'sandcast') {
+        const r = await sp.run(s.input as RunRequest);
+        out.textContent = formatResult(r).split('\n').slice(0, 8).join('\n');
+        if (!r.ok) { out.classList.add('err'); break; }
+      } else {
+        const box = Object.assign(document.createElement('div'), { className: 'chart-box' });
+        div.append(box);
+        const r = await drawChart(sp, s.tool, s.input, box);
+        out.textContent = r.text;
+        if (!r.ok) { out.classList.add('err'); break; }
+      }
+    }
+    $('q-status').textContent = 'done';
+    await refreshHandles(sp);
+  };
+}
+
 async function main() {
-  $('tooldef').textContent = JSON.stringify(sandcastTool, null, 2);
+  $('tooldef').textContent = JSON.stringify([sandcastTool, ...chartToolDefs], null, 2);
   program.value = drafts.sql;
+  for (const b of document.querySelectorAll<HTMLButtonElement>('nav.views button')) b.onclick = () => setView(b.dataset.target!);
   const t0 = performance.now();
-  const sp = await Sandcast.create({ timeoutMs: 3000 });
-  await sp.load('orders', ORDERS_CSV);
-  await sp.load('users', USERS);
-  await sp.load('events', EVENTS_JSONL);
-  await sp.load('log', LOG_TEXT);
+  const sp = await Sandcast.create({ timeoutMs: 5000 });
+  for (const d of DATASETS) {
+    const text = await files[`./datasets/data/${d.file}`]();
+    const r = await sp.load(d.handle, d.format === 'json' ? JSON.parse(text) : text, { format: d.format });
+    if (!r.ok) throw new Error(`loading ${d.handle}: ${r.error}`);
+  }
   status.textContent = `ready in ${Math.round(performance.now() - t0)} ms`;
   await refreshHandles(sp);
+  setupCharts(sp);
+  setupQuestions(sp);
 
   const run = async () => {
     const flags = $<HTMLInputElement>('jq-flags').value.trim();

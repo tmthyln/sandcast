@@ -150,7 +150,12 @@ export class Engine {
         const rows = vals.map((v) => (v !== null && typeof v === 'object' && !Array.isArray(v) ? v : { value: v }));
         this.sql.createFromRows(h.name, rows as Record<string, unknown>[]);
       } else {
-        this.sql.createFromCsv(h.name, h.text ?? '');
+        // Text that looks like CSV/TSV parses as such; anything else (logs, records, lists) is
+        // a table of lines, so no line is mistaken for a header.
+        const text = h.text ?? '';
+        const fmt = guessFormat(text);
+        if (fmt === 'csv' || fmt === 'tsv') this.sql.createFromCsv(h.name, text, fmt === 'tsv' ? '\t' : undefined);
+        else this.sql.createFromLines(h.name, text.split(/\r?\n/).filter((l, i, all) => l !== '' || i < all.length - 1));
       }
       h.table = true;
     }

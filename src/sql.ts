@@ -64,6 +64,15 @@ export class Sql {
     }
   }
 
+  /** A one-column table (line VARCHAR) with a row per line of text. */
+  createFromLines(table: string, lines: string[]): void {
+    if (lines.length) this.createFromRows(table, lines.map((line) => ({ line })));
+    else {
+      this.drop(table);
+      this.q(`CREATE TABLE ${quoteIdent(table)} (line VARCHAR)`);
+    }
+  }
+
   createFromRows(table: string, rows: Record<string, unknown>[]): void {
     this.drop(table);
     if (rows.length === 0) throw new SandcastError('cannot make a table from an empty array');

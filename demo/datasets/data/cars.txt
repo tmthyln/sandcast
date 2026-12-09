@@ -1,0 +1,406 @@
+[1970] chevrolet chevelle malibu (USA) -- mpg=18 cyl=8 disp=307 hp=130 lbs=3504 0-60=12.0s
+[1970] buick skylark 320 (USA) -- mpg=15 cyl=8 disp=350 hp=165 lbs=3693 0-60=11.5s
+[1970] plymouth satellite (USA) -- mpg=18 cyl=8 disp=318 hp=150 lbs=3436 0-60=11.0s
+[1970] amc rebel sst (USA) -- mpg=16 cyl=8 disp=304 hp=150 lbs=3433 0-60=12.0s
+[1970] ford torino (USA) -- mpg=17 cyl=8 disp=302 hp=140 lbs=3449 0-60=10.5s
+[1970] ford galaxie 500 (USA) -- mpg=15 cyl=8 disp=429 hp=198 lbs=4341 0-60=10.0s
+[1970] chevrolet impala (USA) -- mpg=14 cyl=8 disp=454 hp=220 lbs=4354 0-60=9.0s
+[1970] plymouth fury iii (USA) -- mpg=14 cyl=8 disp=440 hp=215 lbs=4312 0-60=8.5s
+[1970] pontiac catalina (USA) -- mpg=14 cyl=8 disp=455 hp=225 lbs=4425 0-60=10.0s
+[1970] amc ambassador dpl (USA) -- mpg=15 cyl=8 disp=390 hp=190 lbs=3850 0-60=8.5s
+[1970] citroen ds-21 pallas (Europe) -- mpg=? cyl=4 disp=133 hp=115 lbs=3090 0-60=17.5s
+[1970] chevrolet chevelle concours (sw) (USA) -- mpg=? cyl=8 disp=350 hp=165 lbs=4142 0-60=11.5s
+[1970] ford torino (sw) (USA) -- mpg=? cyl=8 disp=351 hp=153 lbs=4034 0-60=11.0s
+[1970] plymouth satellite (sw) (USA) -- mpg=? cyl=8 disp=383 hp=175 lbs=4166 0-60=10.5s
+[1970] amc rebel sst (sw) (USA) -- mpg=? cyl=8 disp=360 hp=175 lbs=3850 0-60=11.0s
+[1970] dodge challenger se (USA) -- mpg=15 cyl=8 disp=383 hp=170 lbs=3563 0-60=10.0s
+[1970] plymouth 'cuda 340 (USA) -- mpg=14 cyl=8 disp=340 hp=160 lbs=3609 0-60=8.0s
+[1970] ford mustang boss 302 (USA) -- mpg=? cyl=8 disp=302 hp=140 lbs=3353 0-60=8.0s
+[1970] chevrolet monte carlo (USA) -- mpg=15 cyl=8 disp=400 hp=150 lbs=3761 0-60=9.5s
+[1970] buick estate wagon (sw) (USA) -- mpg=14 cyl=8 disp=455 hp=225 lbs=3086 0-60=10.0s
+[1970] toyota corona mark ii (Japan) -- mpg=24 cyl=4 disp=113 hp=95 lbs=2372 0-60=15.0s
+[1970] plymouth duster (USA) -- mpg=22 cyl=6 disp=198 hp=95 lbs=2833 0-60=15.5s
+[1970] amc hornet (USA) -- mpg=18 cyl=6 disp=199 hp=97 lbs=2774 0-60=15.5s
+[1970] ford maverick (USA) -- mpg=21 cyl=6 disp=200 hp=85 lbs=2587 0-60=16.0s
+[1970] datsun pl510 (Japan) -- mpg=27 cyl=4 disp=97 hp=88 lbs=2130 0-60=14.5s
+[1970] volkswagen 1131 deluxe sedan (Europe) -- mpg=26 cyl=4 disp=97 hp=46 lbs=1835 0-60=20.5s
+[1970] peugeot 504 (Europe) -- mpg=25 cyl=4 disp=110 hp=87 lbs=2672 0-60=17.5s
+[1970] audi 100 ls (Europe) -- mpg=24 cyl=4 disp=107 hp=90 lbs=2430 0-60=14.5s
+[1970] saab 99e (Europe) -- mpg=25 cyl=4 disp=104 hp=95 lbs=2375 0-60=17.5s
+[1970] bmw 2002 (Europe) -- mpg=26 cyl=4 disp=121 hp=113 lbs=2234 0-60=12.5s
+[1970] amc gremlin (USA) -- mpg=21 cyl=6 disp=199 hp=90 lbs=2648 0-60=15.0s
+[1970] ford f250 (USA) -- mpg=10 cyl=8 disp=360 hp=215 lbs=4615 0-60=14.0s
+[1970] chevy c20 (USA) -- mpg=10 cyl=8 disp=307 hp=200 lbs=4376 0-60=15.0s
+[1970] dodge d200 (USA) -- mpg=11 cyl=8 disp=318 hp=210 lbs=4382 0-60=13.5s
+[1970] hi 1200d (USA) -- mpg=9 cyl=8 disp=304 hp=193 lbs=4732 0-60=18.5s
+[1971] datsun pl510 (Japan) -- mpg=27 cyl=4 disp=97 hp=88 lbs=2130 0-60=14.5s
+[1971] chevrolet vega 2300 (USA) -- mpg=28 cyl=4 disp=140 hp=90 lbs=2264 0-60=15.5s
+[1971] toyota corona (Japan) -- mpg=25 cyl=4 disp=113 hp=95 lbs=2228 0-60=14.0s
+[1971] ford pinto (USA) -- mpg=25 cyl=4 disp=98 hp=? lbs=2046 0-60=19.0s
+[1971] volkswagen super beetle 117 (Europe) -- mpg=? cyl=4 disp=97 hp=48 lbs=1978 0-60=20.0s
+[1971] amc gremlin (USA) -- mpg=19 cyl=6 disp=232 hp=100 lbs=2634 0-60=13.0s
+[1971] plymouth satellite custom (USA) -- mpg=16 cyl=6 disp=225 hp=105 lbs=3439 0-60=15.5s
+[1971] chevrolet chevelle malibu (USA) -- mpg=17 cyl=6 disp=250 hp=100 lbs=3329 0-60=15.5s
+[1971] ford torino 500 (USA) -- mpg=19 cyl=6 disp=250 hp=88 lbs=3302 0-60=15.5s
+[1971] amc matador (USA) -- mpg=18 cyl=6 disp=232 hp=100 lbs=3288 0-60=15.5s
+[1971] chevrolet impala (USA) -- mpg=14 cyl=8 disp=350 hp=165 lbs=4209 0-60=12.0s
+[1971] pontiac catalina brougham (USA) -- mpg=14 cyl=8 disp=400 hp=175 lbs=4464 0-60=11.5s
+[1971] ford galaxie 500 (USA) -- mpg=14 cyl=8 disp=351 hp=153 lbs=4154 0-60=13.5s
+[1971] plymouth fury iii (USA) -- mpg=14 cyl=8 disp=318 hp=150 lbs=4096 0-60=13.0s
+[1971] dodge monaco (sw) (USA) -- mpg=12 cyl=8 disp=383 hp=180 lbs=4955 0-60=11.5s
+[1971] ford country squire (sw) (USA) -- mpg=13 cyl=8 disp=400 hp=170 lbs=4746 0-60=12.0s
+[1971] pontiac safari (sw) (USA) -- mpg=13 cyl=8 disp=400 hp=175 lbs=5140 0-60=12.0s
+[1971] amc hornet sportabout (sw) (USA) -- mpg=18 cyl=6 disp=258 hp=110 lbs=2962 0-60=13.5s
+[1971] chevrolet vega (sw) (USA) -- mpg=22 cyl=4 disp=140 hp=72 lbs=2408 0-60=19.0s
+[1971] pontiac firebird (USA) -- mpg=19 cyl=6 disp=250 hp=100 lbs=3282 0-60=15.0s
+[1971] ford mustang (USA) -- mpg=18 cyl=6 disp=250 hp=88 lbs=3139 0-60=14.5s
+[1971] mercury capri 2000 (USA) -- mpg=23 cyl=4 disp=122 hp=86 lbs=2220 0-60=14.0s
+[1971] opel 1900 (Europe) -- mpg=28 cyl=4 disp=116 hp=90 lbs=2123 0-60=14.0s
+[1971] peugeot 304 (Europe) -- mpg=30 cyl=4 disp=79 hp=70 lbs=2074 0-60=19.5s
+[1971] fiat 124b (Europe) -- mpg=30 cyl=4 disp=88 hp=76 lbs=2065 0-60=14.5s
+[1971] toyota corolla 1200 (Japan) -- mpg=31 cyl=4 disp=71 hp=65 lbs=1773 0-60=19.0s
+[1971] datsun 1200 (Japan) -- mpg=35 cyl=4 disp=72 hp=69 lbs=1613 0-60=18.0s
+[1971] volkswagen model 111 (Europe) -- mpg=27 cyl=4 disp=97 hp=60 lbs=1834 0-60=19.0s
+[1971] plymouth cricket (USA) -- mpg=26 cyl=4 disp=91 hp=70 lbs=1955 0-60=20.5s
+[1972] toyota corona hardtop (Japan) -- mpg=24 cyl=4 disp=113 hp=95 lbs=2278 0-60=15.5s
+[1972] dodge colt hardtop (USA) -- mpg=25 cyl=4 disp=98 hp=80 lbs=2126 0-60=17.0s
+[1972] volkswagen type 3 (Europe) -- mpg=23 cyl=4 disp=97 hp=54 lbs=2254 0-60=23.5s
+[1972] chevrolet vega (USA) -- mpg=20 cyl=4 disp=140 hp=90 lbs=2408 0-60=19.5s
+[1972] ford pinto runabout (USA) -- mpg=21 cyl=4 disp=122 hp=86 lbs=2226 0-60=16.5s
+[1972] chevrolet impala (USA) -- mpg=13 cyl=8 disp=350 hp=165 lbs=4274 0-60=12.0s
+[1972] pontiac catalina (USA) -- mpg=14 cyl=8 disp=400 hp=175 lbs=4385 0-60=12.0s
+[1972] plymouth fury iii (USA) -- mpg=15 cyl=8 disp=318 hp=150 lbs=4135 0-60=13.5s
+[1972] ford galaxie 500 (USA) -- mpg=14 cyl=8 disp=351 hp=153 lbs=4129 0-60=13.0s
+[1972] amc ambassador sst (USA) -- mpg=17 cyl=8 disp=304 hp=150 lbs=3672 0-60=11.5s
+[1972] mercury marquis (USA) -- mpg=11 cyl=8 disp=429 hp=208 lbs=4633 0-60=11.0s
+[1972] buick lesabre custom (USA) -- mpg=13 cyl=8 disp=350 hp=155 lbs=4502 0-60=13.5s
+[1972] oldsmobile delta 88 royale (USA) -- mpg=12 cyl=8 disp=350 hp=160 lbs=4456 0-60=13.5s
+[1972] chrysler newport royal (USA) -- mpg=13 cyl=8 disp=400 hp=190 lbs=4422 0-60=12.5s
+[1972] mazda rx2 coupe (Japan) -- mpg=19 cyl=3 disp=70 hp=97 lbs=2330 0-60=13.5s
+[1972] amc matador (sw) (USA) -- mpg=15 cyl=8 disp=304 hp=150 lbs=3892 0-60=12.5s
+[1972] chevrolet chevelle concours (sw) (USA) -- mpg=13 cyl=8 disp=307 hp=130 lbs=4098 0-60=14.0s
+[1972] ford gran torino (sw) (USA) -- mpg=13 cyl=8 disp=302 hp=140 lbs=4294 0-60=16.0s
+[1972] plymouth satellite custom (sw) (USA) -- mpg=14 cyl=8 disp=318 hp=150 lbs=4077 0-60=14.0s
+[1972] volvo 145e (sw) (Europe) -- mpg=18 cyl=4 disp=121 hp=112 lbs=2933 0-60=14.5s
+[1972] volkswagen 411 (sw) (Europe) -- mpg=22 cyl=4 disp=121 hp=76 lbs=2511 0-60=18.0s
+[1972] peugeot 504 (sw) (Europe) -- mpg=21 cyl=4 disp=120 hp=87 lbs=2979 0-60=19.5s
+[1972] renault 12 (sw) (Europe) -- mpg=26 cyl=4 disp=96 hp=69 lbs=2189 0-60=18.0s
+[1972] ford pinto (sw) (USA) -- mpg=22 cyl=4 disp=122 hp=86 lbs=2395 0-60=16.0s
+[1972] datsun 510 (sw) (Japan) -- mpg=28 cyl=4 disp=97 hp=92 lbs=2288 0-60=17.0s
+[1972] toyouta corona mark ii (sw) (Japan) -- mpg=23 cyl=4 disp=120 hp=97 lbs=2506 0-60=14.5s
+[1972] dodge colt (sw) (USA) -- mpg=28 cyl=4 disp=98 hp=80 lbs=2164 0-60=15.0s
+[1972] toyota corolla 1600 (sw) (Japan) -- mpg=27 cyl=4 disp=97 hp=88 lbs=2100 0-60=16.5s
+[1973] buick century 350 (USA) -- mpg=13 cyl=8 disp=350 hp=175 lbs=4100 0-60=13.0s
+[1973] amc matador (USA) -- mpg=14 cyl=8 disp=304 hp=150 lbs=3672 0-60=11.5s
+[1973] chevrolet malibu (USA) -- mpg=13 cyl=8 disp=350 hp=145 lbs=3988 0-60=13.0s
+[1973] ford gran torino (USA) -- mpg=14 cyl=8 disp=302 hp=137 lbs=4042 0-60=14.5s
+[1973] dodge coronet custom (USA) -- mpg=15 cyl=8 disp=318 hp=150 lbs=3777 0-60=12.5s
+[1973] mercury marquis brougham (USA) -- mpg=12 cyl=8 disp=429 hp=198 lbs=4952 0-60=11.5s
+[1973] chevrolet caprice classic (USA) -- mpg=13 cyl=8 disp=400 hp=150 lbs=4464 0-60=12.0s
+[1973] ford ltd (USA) -- mpg=13 cyl=8 disp=351 hp=158 lbs=4363 0-60=13.0s
+[1973] plymouth fury gran sedan (USA) -- mpg=14 cyl=8 disp=318 hp=150 lbs=4237 0-60=14.5s
+[1973] chrysler new yorker brougham (USA) -- mpg=13 cyl=8 disp=440 hp=215 lbs=4735 0-60=11.0s
+[1973] buick electra 225 custom (USA) -- mpg=12 cyl=8 disp=455 hp=225 lbs=4951 0-60=11.0s
+[1973] amc ambassador brougham (USA) -- mpg=13 cyl=8 disp=360 hp=175 lbs=3821 0-60=11.0s
+[1973] plymouth valiant (USA) -- mpg=18 cyl=6 disp=225 hp=105 lbs=3121 0-60=16.5s
+[1973] chevrolet nova custom (USA) -- mpg=16 cyl=6 disp=250 hp=100 lbs=3278 0-60=18.0s
+[1973] amc hornet (USA) -- mpg=18 cyl=6 disp=232 hp=100 lbs=2945 0-60=16.0s
+[1973] ford maverick (USA) -- mpg=18 cyl=6 disp=250 hp=88 lbs=3021 0-60=16.5s
+[1973] plymouth duster (USA) -- mpg=23 cyl=6 disp=198 hp=95 lbs=2904 0-60=16.0s
+[1973] volkswagen super beetle (Europe) -- mpg=26 cyl=4 disp=97 hp=46 lbs=1950 0-60=21.0s
+[1973] chevrolet impala (USA) -- mpg=11 cyl=8 disp=400 hp=150 lbs=4997 0-60=14.0s
+[1973] ford country (USA) -- mpg=12 cyl=8 disp=400 hp=167 lbs=4906 0-60=12.5s
+[1973] plymouth custom suburb (USA) -- mpg=13 cyl=8 disp=360 hp=170 lbs=4654 0-60=13.0s
+[1973] oldsmobile vista cruiser (USA) -- mpg=12 cyl=8 disp=350 hp=180 lbs=4499 0-60=12.5s
+[1973] amc gremlin (USA) -- mpg=18 cyl=6 disp=232 hp=100 lbs=2789 0-60=15.0s
+[1973] toyota carina (Japan) -- mpg=20 cyl=4 disp=97 hp=88 lbs=2279 0-60=19.0s
+[1973] chevrolet vega (USA) -- mpg=21 cyl=4 disp=140 hp=72 lbs=2401 0-60=19.5s
+[1973] datsun 610 (Japan) -- mpg=22 cyl=4 disp=108 hp=94 lbs=2379 0-60=16.5s
+[1973] maxda rx3 (Japan) -- mpg=18 cyl=3 disp=70 hp=90 lbs=2124 0-60=13.5s
+[1973] ford pinto (USA) -- mpg=19 cyl=4 disp=122 hp=85 lbs=2310 0-60=18.5s
+[1973] mercury capri v6 (USA) -- mpg=21 cyl=6 disp=155 hp=107 lbs=2472 0-60=14.0s
+[1973] fiat 124 sport coupe (Europe) -- mpg=26 cyl=4 disp=98 hp=90 lbs=2265 0-60=15.5s
+[1973] chevrolet monte carlo s (USA) -- mpg=15 cyl=8 disp=350 hp=145 lbs=4082 0-60=13.0s
+[1973] pontiac grand prix (USA) -- mpg=16 cyl=8 disp=400 hp=230 lbs=4278 0-60=9.5s
+[1973] fiat 128 (Europe) -- mpg=29 cyl=4 disp=68 hp=49 lbs=1867 0-60=19.5s
+[1973] opel manta (Europe) -- mpg=24 cyl=4 disp=116 hp=75 lbs=2158 0-60=15.5s
+[1973] audi 100ls (Europe) -- mpg=20 cyl=4 disp=114 hp=91 lbs=2582 0-60=14.0s
+[1973] volvo 144ea (Europe) -- mpg=19 cyl=4 disp=121 hp=112 lbs=2868 0-60=15.5s
+[1973] dodge dart custom (USA) -- mpg=15 cyl=8 disp=318 hp=150 lbs=3399 0-60=11.0s
+[1973] saab 99le (Europe) -- mpg=24 cyl=4 disp=121 hp=110 lbs=2660 0-60=14.0s
+[1973] toyota mark ii (Japan) -- mpg=20 cyl=6 disp=156 hp=122 lbs=2807 0-60=13.5s
+[1973] oldsmobile omega (USA) -- mpg=11 cyl=8 disp=350 hp=180 lbs=3664 0-60=11.0s
+[1974] plymouth duster (USA) -- mpg=20 cyl=6 disp=198 hp=95 lbs=3102 0-60=16.5s
+[1974] ford maverick (USA) -- mpg=21 cyl=6 disp=200 hp=? lbs=2875 0-60=17.0s
+[1974] amc hornet (USA) -- mpg=19 cyl=6 disp=232 hp=100 lbs=2901 0-60=16.0s
+[1974] chevrolet nova (USA) -- mpg=15 cyl=6 disp=250 hp=100 lbs=3336 0-60=17.0s
+[1974] datsun b210 (Japan) -- mpg=31 cyl=4 disp=79 hp=67 lbs=1950 0-60=19.0s
+[1974] ford pinto (USA) -- mpg=26 cyl=4 disp=122 hp=80 lbs=2451 0-60=16.5s
+[1974] toyota corolla 1200 (Japan) -- mpg=32 cyl=4 disp=71 hp=65 lbs=1836 0-60=21.0s
+[1974] chevrolet vega (USA) -- mpg=25 cyl=4 disp=140 hp=75 lbs=2542 0-60=17.0s
+[1974] chevrolet chevelle malibu classic (USA) -- mpg=16 cyl=6 disp=250 hp=100 lbs=3781 0-60=17.0s
+[1974] amc matador (USA) -- mpg=16 cyl=6 disp=258 hp=110 lbs=3632 0-60=18.0s
+[1974] plymouth satellite sebring (USA) -- mpg=18 cyl=6 disp=225 hp=105 lbs=3613 0-60=16.5s
+[1974] ford gran torino (USA) -- mpg=16 cyl=8 disp=302 hp=140 lbs=4141 0-60=14.0s
+[1974] buick century luxus (sw) (USA) -- mpg=13 cyl=8 disp=350 hp=150 lbs=4699 0-60=14.5s
+[1974] dodge coronet custom (sw) (USA) -- mpg=14 cyl=8 disp=318 hp=150 lbs=4457 0-60=13.5s
+[1974] ford gran torino (sw) (USA) -- mpg=14 cyl=8 disp=302 hp=140 lbs=4638 0-60=16.0s
+[1974] amc matador (sw) (USA) -- mpg=14 cyl=8 disp=304 hp=150 lbs=4257 0-60=15.5s
+[1974] audi fox (Europe) -- mpg=29 cyl=4 disp=98 hp=83 lbs=2219 0-60=16.5s
+[1974] volkswagen dasher (Europe) -- mpg=26 cyl=4 disp=79 hp=67 lbs=1963 0-60=15.5s
+[1974] opel manta (Europe) -- mpg=26 cyl=4 disp=97 hp=78 lbs=2300 0-60=14.5s
+[1974] toyota corona (Japan) -- mpg=31 cyl=4 disp=76 hp=52 lbs=1649 0-60=16.5s
+[1974] datsun 710 (Japan) -- mpg=32 cyl=4 disp=83 hp=61 lbs=2003 0-60=19.0s
+[1974] dodge colt (USA) -- mpg=28 cyl=4 disp=90 hp=75 lbs=2125 0-60=14.5s
+[1974] fiat 128 (Europe) -- mpg=24 cyl=4 disp=90 hp=75 lbs=2108 0-60=15.5s
+[1974] fiat 124 tc (Europe) -- mpg=26 cyl=4 disp=116 hp=75 lbs=2246 0-60=14.0s
+[1974] honda civic (Japan) -- mpg=24 cyl=4 disp=120 hp=97 lbs=2489 0-60=15.0s
+[1974] subaru (Japan) -- mpg=26 cyl=4 disp=108 hp=93 lbs=2391 0-60=15.5s
+[1974] fiat x1.9 (Europe) -- mpg=31 cyl=4 disp=79 hp=67 lbs=2000 0-60=16.0s
+[1975] plymouth valiant custom (USA) -- mpg=19 cyl=6 disp=225 hp=95 lbs=3264 0-60=16.0s
+[1975] chevrolet nova (USA) -- mpg=18 cyl=6 disp=250 hp=105 lbs=3459 0-60=16.0s
+[1975] mercury monarch (USA) -- mpg=15 cyl=6 disp=250 hp=72 lbs=3432 0-60=21.0s
+[1975] ford maverick (USA) -- mpg=15 cyl=6 disp=250 hp=72 lbs=3158 0-60=19.5s
+[1975] pontiac catalina (USA) -- mpg=16 cyl=8 disp=400 hp=170 lbs=4668 0-60=11.5s
+[1975] chevrolet bel air (USA) -- mpg=15 cyl=8 disp=350 hp=145 lbs=4440 0-60=14.0s
+[1975] plymouth grand fury (USA) -- mpg=16 cyl=8 disp=318 hp=150 lbs=4498 0-60=14.5s
+[1975] ford ltd (USA) -- mpg=14 cyl=8 disp=351 hp=148 lbs=4657 0-60=13.5s
+[1975] buick century (USA) -- mpg=17 cyl=6 disp=231 hp=110 lbs=3907 0-60=21.0s
+[1975] chevroelt chevelle malibu (USA) -- mpg=16 cyl=6 disp=250 hp=105 lbs=3897 0-60=18.5s
+[1975] amc matador (USA) -- mpg=15 cyl=6 disp=258 hp=110 lbs=3730 0-60=19.0s
+[1975] plymouth fury (USA) -- mpg=18 cyl=6 disp=225 hp=95 lbs=3785 0-60=19.0s
+[1975] buick skyhawk (USA) -- mpg=21 cyl=6 disp=231 hp=110 lbs=3039 0-60=15.0s
+[1975] chevrolet monza 2+2 (USA) -- mpg=20 cyl=8 disp=262 hp=110 lbs=3221 0-60=13.5s
+[1975] ford mustang ii (USA) -- mpg=13 cyl=8 disp=302 hp=129 lbs=3169 0-60=12.0s
+[1975] toyota corolla (Japan) -- mpg=29 cyl=4 disp=97 hp=75 lbs=2171 0-60=16.0s
+[1975] ford pinto (USA) -- mpg=23 cyl=4 disp=140 hp=83 lbs=2639 0-60=17.0s
+[1975] amc gremlin (USA) -- mpg=20 cyl=6 disp=232 hp=100 lbs=2914 0-60=16.0s
+[1975] pontiac astro (USA) -- mpg=23 cyl=4 disp=140 hp=78 lbs=2592 0-60=18.5s
+[1975] toyota corona (Japan) -- mpg=24 cyl=4 disp=134 hp=96 lbs=2702 0-60=13.5s
+[1975] volkswagen dasher (Europe) -- mpg=25 cyl=4 disp=90 hp=71 lbs=2223 0-60=16.5s
+[1975] datsun 710 (Japan) -- mpg=24 cyl=4 disp=119 hp=97 lbs=2545 0-60=17.0s
+[1975] ford pinto (USA) -- mpg=18 cyl=6 disp=171 hp=97 lbs=2984 0-60=14.5s
+[1975] volkswagen rabbit (Europe) -- mpg=29 cyl=4 disp=90 hp=70 lbs=1937 0-60=14.0s
+[1975] amc pacer (USA) -- mpg=19 cyl=6 disp=232 hp=90 lbs=3211 0-60=17.0s
+[1975] audi 100ls (Europe) -- mpg=23 cyl=4 disp=115 hp=95 lbs=2694 0-60=15.0s
+[1975] peugeot 504 (Europe) -- mpg=23 cyl=4 disp=120 hp=88 lbs=2957 0-60=17.0s
+[1975] volvo 244dl (Europe) -- mpg=22 cyl=4 disp=121 hp=98 lbs=2945 0-60=14.5s
+[1975] saab 99le (Europe) -- mpg=25 cyl=4 disp=121 hp=115 lbs=2671 0-60=13.5s
+[1975] honda civic cvcc (Japan) -- mpg=33 cyl=4 disp=91 hp=53 lbs=1795 0-60=17.5s
+[1976] fiat 131 (Europe) -- mpg=28 cyl=4 disp=107 hp=86 lbs=2464 0-60=15.5s
+[1976] opel 1900 (Europe) -- mpg=25 cyl=4 disp=116 hp=81 lbs=2220 0-60=16.9s
+[1976] capri ii (USA) -- mpg=25 cyl=4 disp=140 hp=92 lbs=2572 0-60=14.9s
+[1976] dodge colt (USA) -- mpg=26 cyl=4 disp=98 hp=79 lbs=2255 0-60=17.7s
+[1976] renault 12tl (Europe) -- mpg=27 cyl=4 disp=101 hp=83 lbs=2202 0-60=15.3s
+[1976] chevrolet chevelle malibu classic (USA) -- mpg=17.5 cyl=8 disp=305 hp=140 lbs=4215 0-60=13.0s
+[1976] dodge coronet brougham (USA) -- mpg=16 cyl=8 disp=318 hp=150 lbs=4190 0-60=13.0s
+[1976] amc matador (USA) -- mpg=15.5 cyl=8 disp=304 hp=120 lbs=3962 0-60=13.9s
+[1976] ford gran torino (USA) -- mpg=14.5 cyl=8 disp=351 hp=152 lbs=4215 0-60=12.8s
+[1976] plymouth valiant (USA) -- mpg=22 cyl=6 disp=225 hp=100 lbs=3233 0-60=15.4s
+[1976] chevrolet nova (USA) -- mpg=22 cyl=6 disp=250 hp=105 lbs=3353 0-60=14.5s
+[1976] ford maverick (USA) -- mpg=24 cyl=6 disp=200 hp=81 lbs=3012 0-60=17.6s
+[1976] amc hornet (USA) -- mpg=22.5 cyl=6 disp=232 hp=90 lbs=3085 0-60=17.6s
+[1976] chevrolet chevette (USA) -- mpg=29 cyl=4 disp=85 hp=52 lbs=2035 0-60=22.2s
+[1976] chevrolet woody (USA) -- mpg=24.5 cyl=4 disp=98 hp=60 lbs=2164 0-60=22.1s
+[1976] vw rabbit (Europe) -- mpg=29 cyl=4 disp=90 hp=70 lbs=1937 0-60=14.2s
+[1976] honda civic (Japan) -- mpg=33 cyl=4 disp=91 hp=53 lbs=1795 0-60=17.4s
+[1976] dodge aspen se (USA) -- mpg=20 cyl=6 disp=225 hp=100 lbs=3651 0-60=17.7s
+[1976] ford granada ghia (USA) -- mpg=18 cyl=6 disp=250 hp=78 lbs=3574 0-60=21.0s
+[1976] pontiac ventura sj (USA) -- mpg=18.5 cyl=6 disp=250 hp=110 lbs=3645 0-60=16.2s
+[1976] amc pacer d/l (USA) -- mpg=17.5 cyl=6 disp=258 hp=95 lbs=3193 0-60=17.8s
+[1976] volkswagen rabbit (Europe) -- mpg=29.5 cyl=4 disp=97 hp=71 lbs=1825 0-60=12.2s
+[1976] datsun b-210 (Japan) -- mpg=32 cyl=4 disp=85 hp=70 lbs=1990 0-60=17.0s
+[1976] toyota corolla (Japan) -- mpg=28 cyl=4 disp=97 hp=75 lbs=2155 0-60=16.4s
+[1976] ford pinto (USA) -- mpg=26.5 cyl=4 disp=140 hp=72 lbs=2565 0-60=13.6s
+[1976] volvo 245 (Europe) -- mpg=20 cyl=4 disp=130 hp=102 lbs=3150 0-60=15.7s
+[1976] plymouth volare premier v8 (USA) -- mpg=13 cyl=8 disp=318 hp=150 lbs=3940 0-60=13.2s
+[1976] peugeot 504 (Europe) -- mpg=19 cyl=4 disp=120 hp=88 lbs=3270 0-60=21.9s
+[1976] toyota mark ii (Japan) -- mpg=19 cyl=6 disp=156 hp=108 lbs=2930 0-60=15.5s
+[1976] mercedes-benz 280s (Europe) -- mpg=16.5 cyl=6 disp=168 hp=120 lbs=3820 0-60=16.7s
+[1976] cadillac seville (USA) -- mpg=16.5 cyl=8 disp=350 hp=180 lbs=4380 0-60=12.1s
+[1976] chevy c10 (USA) -- mpg=13 cyl=8 disp=350 hp=145 lbs=4055 0-60=12.0s
+[1976] ford f108 (USA) -- mpg=13 cyl=8 disp=302 hp=130 lbs=3870 0-60=15.0s
+[1976] dodge d100 (USA) -- mpg=13 cyl=8 disp=318 hp=150 lbs=3755 0-60=14.0s
+[1977] honda Accelerationord cvcc (Japan) -- mpg=31.5 cyl=4 disp=98 hp=68 lbs=2045 0-60=18.5s
+[1977] buick opel isuzu deluxe (USA) -- mpg=30 cyl=4 disp=111 hp=80 lbs=2155 0-60=14.8s
+[1977] renault 5 gtl (Europe) -- mpg=36 cyl=4 disp=79 hp=58 lbs=1825 0-60=18.6s
+[1977] plymouth arrow gs (USA) -- mpg=25.5 cyl=4 disp=122 hp=96 lbs=2300 0-60=15.5s
+[1977] datsun f-10 hatchback (Japan) -- mpg=33.5 cyl=4 disp=85 hp=70 lbs=1945 0-60=16.8s
+[1977] chevrolet caprice classic (USA) -- mpg=17.5 cyl=8 disp=305 hp=145 lbs=3880 0-60=12.5s
+[1977] oldsmobile cutlass supreme (USA) -- mpg=17 cyl=8 disp=260 hp=110 lbs=4060 0-60=19.0s
+[1977] dodge monaco brougham (USA) -- mpg=15.5 cyl=8 disp=318 hp=145 lbs=4140 0-60=13.7s
+[1977] mercury cougar brougham (USA) -- mpg=15 cyl=8 disp=302 hp=130 lbs=4295 0-60=14.9s
+[1977] chevrolet concours (USA) -- mpg=17.5 cyl=6 disp=250 hp=110 lbs=3520 0-60=16.4s
+[1977] buick skylark (USA) -- mpg=20.5 cyl=6 disp=231 hp=105 lbs=3425 0-60=16.9s
+[1977] plymouth volare custom (USA) -- mpg=19 cyl=6 disp=225 hp=100 lbs=3630 0-60=17.7s
+[1977] ford granada (USA) -- mpg=18.5 cyl=6 disp=250 hp=98 lbs=3525 0-60=19.0s
+[1977] pontiac grand prix lj (USA) -- mpg=16 cyl=8 disp=400 hp=180 lbs=4220 0-60=11.1s
+[1977] chevrolet monte carlo landau (USA) -- mpg=15.5 cyl=8 disp=350 hp=170 lbs=4165 0-60=11.4s
+[1977] chrysler cordoba (USA) -- mpg=15.5 cyl=8 disp=400 hp=190 lbs=4325 0-60=12.2s
+[1977] ford thunderbird (USA) -- mpg=16 cyl=8 disp=351 hp=149 lbs=4335 0-60=14.5s
+[1977] volkswagen rabbit custom (Europe) -- mpg=29 cyl=4 disp=97 hp=78 lbs=1940 0-60=14.5s
+[1977] pontiac sunbird coupe (USA) -- mpg=24.5 cyl=4 disp=151 hp=88 lbs=2740 0-60=16.0s
+[1977] toyota corolla liftback (Japan) -- mpg=26 cyl=4 disp=97 hp=75 lbs=2265 0-60=18.2s
+[1977] ford mustang ii 2+2 (USA) -- mpg=25.5 cyl=4 disp=140 hp=89 lbs=2755 0-60=15.8s
+[1977] chevrolet chevette (USA) -- mpg=30.5 cyl=4 disp=98 hp=63 lbs=2051 0-60=17.0s
+[1977] dodge colt m/m (USA) -- mpg=33.5 cyl=4 disp=98 hp=83 lbs=2075 0-60=15.9s
+[1977] subaru dl (Japan) -- mpg=30 cyl=4 disp=97 hp=67 lbs=1985 0-60=16.4s
+[1977] volkswagen dasher (Europe) -- mpg=30.5 cyl=4 disp=97 hp=78 lbs=2190 0-60=14.1s
+[1977] datsun 810 (Japan) -- mpg=22 cyl=6 disp=146 hp=97 lbs=2815 0-60=14.5s
+[1977] bmw 320i (Europe) -- mpg=21.5 cyl=4 disp=121 hp=110 lbs=2600 0-60=12.8s
+[1977] mazda rx-4 (Japan) -- mpg=21.5 cyl=3 disp=80 hp=110 lbs=2720 0-60=13.5s
+[1978] volkswagen rabbit custom diesel (Europe) -- mpg=43.1 cyl=4 disp=90 hp=48 lbs=1985 0-60=21.5s
+[1978] ford fiesta (USA) -- mpg=36.1 cyl=4 disp=98 hp=66 lbs=1800 0-60=14.4s
+[1978] mazda glc deluxe (Japan) -- mpg=32.8 cyl=4 disp=78 hp=52 lbs=1985 0-60=19.4s
+[1978] datsun b210 gx (Japan) -- mpg=39.4 cyl=4 disp=85 hp=70 lbs=2070 0-60=18.6s
+[1978] honda civic cvcc (Japan) -- mpg=36.1 cyl=4 disp=91 hp=60 lbs=1800 0-60=16.4s
+[1978] oldsmobile cutlass salon brougham (USA) -- mpg=19.9 cyl=8 disp=260 hp=110 lbs=3365 0-60=15.5s
+[1978] dodge diplomat (USA) -- mpg=19.4 cyl=8 disp=318 hp=140 lbs=3735 0-60=13.2s
+[1978] mercury monarch ghia (USA) -- mpg=20.2 cyl=8 disp=302 hp=139 lbs=3570 0-60=12.8s
+[1978] pontiac phoenix lj (USA) -- mpg=19.2 cyl=6 disp=231 hp=105 lbs=3535 0-60=19.2s
+[1978] chevrolet malibu (USA) -- mpg=20.5 cyl=6 disp=200 hp=95 lbs=3155 0-60=18.2s
+[1978] ford fairmont (auto) (USA) -- mpg=20.2 cyl=6 disp=200 hp=85 lbs=2965 0-60=15.8s
+[1978] ford fairmont (man) (USA) -- mpg=25.1 cyl=4 disp=140 hp=88 lbs=2720 0-60=15.4s
+[1978] plymouth volare (USA) -- mpg=20.5 cyl=6 disp=225 hp=100 lbs=3430 0-60=17.2s
+[1978] amc concord (USA) -- mpg=19.4 cyl=6 disp=232 hp=90 lbs=3210 0-60=17.2s
+[1978] buick century special (USA) -- mpg=20.6 cyl=6 disp=231 hp=105 lbs=3380 0-60=15.8s
+[1978] mercury zephyr (USA) -- mpg=20.8 cyl=6 disp=200 hp=85 lbs=3070 0-60=16.7s
+[1978] dodge aspen (USA) -- mpg=18.6 cyl=6 disp=225 hp=110 lbs=3620 0-60=18.7s
+[1978] amc concord d/l (USA) -- mpg=18.1 cyl=6 disp=258 hp=120 lbs=3410 0-60=15.1s
+[1978] chevrolet monte carlo landau (USA) -- mpg=19.2 cyl=8 disp=305 hp=145 lbs=3425 0-60=13.2s
+[1978] buick regal sport coupe (turbo) (USA) -- mpg=17.7 cyl=6 disp=231 hp=165 lbs=3445 0-60=13.4s
+[1978] ford futura (USA) -- mpg=18.1 cyl=8 disp=302 hp=139 lbs=3205 0-60=11.2s
+[1978] dodge magnum xe (USA) -- mpg=17.5 cyl=8 disp=318 hp=140 lbs=4080 0-60=13.7s
+[1978] chevrolet chevette (USA) -- mpg=30 cyl=4 disp=98 hp=68 lbs=2155 0-60=16.5s
+[1978] toyota corona (Japan) -- mpg=27.5 cyl=4 disp=134 hp=95 lbs=2560 0-60=14.2s
+[1978] datsun 510 (Japan) -- mpg=27.2 cyl=4 disp=119 hp=97 lbs=2300 0-60=14.7s
+[1978] dodge omni (USA) -- mpg=30.9 cyl=4 disp=105 hp=75 lbs=2230 0-60=14.5s
+[1978] toyota celica gt liftback (Japan) -- mpg=21.1 cyl=4 disp=134 hp=95 lbs=2515 0-60=14.8s
+[1978] plymouth sapporo (USA) -- mpg=23.2 cyl=4 disp=156 hp=105 lbs=2745 0-60=16.7s
+[1978] oldsmobile starfire sx (USA) -- mpg=23.8 cyl=4 disp=151 hp=85 lbs=2855 0-60=17.6s
+[1978] datsun 200-sx (Japan) -- mpg=23.9 cyl=4 disp=119 hp=97 lbs=2405 0-60=14.9s
+[1978] audi 5000 (Europe) -- mpg=20.3 cyl=5 disp=131 hp=103 lbs=2830 0-60=15.9s
+[1978] volvo 264gl (Europe) -- mpg=17 cyl=6 disp=163 hp=125 lbs=3140 0-60=13.6s
+[1978] saab 99gle (Europe) -- mpg=21.6 cyl=4 disp=121 hp=115 lbs=2795 0-60=15.7s
+[1978] peugeot 604sl (Europe) -- mpg=16.2 cyl=6 disp=163 hp=133 lbs=3410 0-60=15.8s
+[1978] volkswagen scirocco (Europe) -- mpg=31.5 cyl=4 disp=89 hp=71 lbs=1990 0-60=14.9s
+[1978] honda Accelerationord lx (Japan) -- mpg=29.5 cyl=4 disp=98 hp=68 lbs=2135 0-60=16.6s
+[1979] pontiac lemans v6 (USA) -- mpg=21.5 cyl=6 disp=231 hp=115 lbs=3245 0-60=15.4s
+[1979] mercury zephyr 6 (USA) -- mpg=19.8 cyl=6 disp=200 hp=85 lbs=2990 0-60=18.2s
+[1979] ford fairmont 4 (USA) -- mpg=22.3 cyl=4 disp=140 hp=88 lbs=2890 0-60=17.3s
+[1979] amc concord dl 6 (USA) -- mpg=20.2 cyl=6 disp=232 hp=90 lbs=3265 0-60=18.2s
+[1979] dodge aspen 6 (USA) -- mpg=20.6 cyl=6 disp=225 hp=110 lbs=3360 0-60=16.6s
+[1979] chevrolet caprice classic (USA) -- mpg=17 cyl=8 disp=305 hp=130 lbs=3840 0-60=15.4s
+[1979] ford ltd landau (USA) -- mpg=17.6 cyl=8 disp=302 hp=129 lbs=3725 0-60=13.4s
+[1979] mercury grand marquis (USA) -- mpg=16.5 cyl=8 disp=351 hp=138 lbs=3955 0-60=13.2s
+[1979] dodge st. regis (USA) -- mpg=18.2 cyl=8 disp=318 hp=135 lbs=3830 0-60=15.2s
+[1979] buick estate wagon (sw) (USA) -- mpg=16.9 cyl=8 disp=350 hp=155 lbs=4360 0-60=14.9s
+[1979] ford country squire (sw) (USA) -- mpg=15.5 cyl=8 disp=351 hp=142 lbs=4054 0-60=14.3s
+[1979] chevrolet malibu classic (sw) (USA) -- mpg=19.2 cyl=8 disp=267 hp=125 lbs=3605 0-60=15.0s
+[1979] chrysler lebaron town @ country (sw) (USA) -- mpg=18.5 cyl=8 disp=360 hp=150 lbs=3940 0-60=13.0s
+[1979] vw rabbit custom (Europe) -- mpg=31.9 cyl=4 disp=89 hp=71 lbs=1925 0-60=14.0s
+[1979] maxda glc deluxe (Japan) -- mpg=34.1 cyl=4 disp=86 hp=65 lbs=1975 0-60=15.2s
+[1979] dodge colt hatchback custom (USA) -- mpg=35.7 cyl=4 disp=98 hp=80 lbs=1915 0-60=14.4s
+[1979] amc spirit dl (USA) -- mpg=27.4 cyl=4 disp=121 hp=80 lbs=2670 0-60=15.0s
+[1979] mercedes benz 300d (Europe) -- mpg=25.4 cyl=5 disp=183 hp=77 lbs=3530 0-60=20.1s
+[1979] cadillac eldorado (USA) -- mpg=23 cyl=8 disp=350 hp=125 lbs=3900 0-60=17.4s
+[1979] peugeot 504 (Europe) -- mpg=27.2 cyl=4 disp=141 hp=71 lbs=3190 0-60=24.8s
+[1979] oldsmobile cutlass salon brougham (USA) -- mpg=23.9 cyl=8 disp=260 hp=90 lbs=3420 0-60=22.2s
+[1979] plymouth horizon (USA) -- mpg=34.2 cyl=4 disp=105 hp=70 lbs=2200 0-60=13.2s
+[1979] plymouth horizon tc3 (USA) -- mpg=34.5 cyl=4 disp=105 hp=70 lbs=2150 0-60=14.9s
+[1979] datsun 210 (Japan) -- mpg=31.8 cyl=4 disp=85 hp=65 lbs=2020 0-60=19.2s
+[1979] fiat strada custom (Europe) -- mpg=37.3 cyl=4 disp=91 hp=69 lbs=2130 0-60=14.7s
+[1979] buick skylark limited (USA) -- mpg=28.4 cyl=4 disp=151 hp=90 lbs=2670 0-60=16.0s
+[1979] chevrolet citation (USA) -- mpg=28.8 cyl=6 disp=173 hp=115 lbs=2595 0-60=11.3s
+[1979] oldsmobile omega brougham (USA) -- mpg=26.8 cyl=6 disp=173 hp=115 lbs=2700 0-60=12.9s
+[1979] pontiac phoenix (USA) -- mpg=33.5 cyl=4 disp=151 hp=90 lbs=2556 0-60=13.2s
+[1980] vw rabbit (Europe) -- mpg=41.5 cyl=4 disp=98 hp=76 lbs=2144 0-60=14.7s
+[1980] toyota corolla tercel (Japan) -- mpg=38.1 cyl=4 disp=89 hp=60 lbs=1968 0-60=18.8s
+[1980] chevrolet chevette (USA) -- mpg=32.1 cyl=4 disp=98 hp=70 lbs=2120 0-60=15.5s
+[1980] datsun 310 (Japan) -- mpg=37.2 cyl=4 disp=86 hp=65 lbs=2019 0-60=16.4s
+[1980] chevrolet citation (USA) -- mpg=28 cyl=4 disp=151 hp=90 lbs=2678 0-60=16.5s
+[1980] ford fairmont (USA) -- mpg=26.4 cyl=4 disp=140 hp=88 lbs=2870 0-60=18.1s
+[1980] amc concord (USA) -- mpg=24.3 cyl=4 disp=151 hp=90 lbs=3003 0-60=20.1s
+[1980] dodge aspen (USA) -- mpg=19.1 cyl=6 disp=225 hp=90 lbs=3381 0-60=18.7s
+[1980] audi 4000 (Europe) -- mpg=34.3 cyl=4 disp=97 hp=78 lbs=2188 0-60=15.8s
+[1980] toyota corona liftback (Japan) -- mpg=29.8 cyl=4 disp=134 hp=90 lbs=2711 0-60=15.5s
+[1980] mazda 626 (Japan) -- mpg=31.3 cyl=4 disp=120 hp=75 lbs=2542 0-60=17.5s
+[1980] datsun 510 hatchback (Japan) -- mpg=37 cyl=4 disp=119 hp=92 lbs=2434 0-60=15.0s
+[1980] toyota corolla (Japan) -- mpg=32.2 cyl=4 disp=108 hp=75 lbs=2265 0-60=15.2s
+[1980] mazda glc (Japan) -- mpg=46.6 cyl=4 disp=86 hp=65 lbs=2110 0-60=17.9s
+[1980] dodge colt (USA) -- mpg=27.9 cyl=4 disp=156 hp=105 lbs=2800 0-60=14.4s
+[1980] datsun 210 (Japan) -- mpg=40.8 cyl=4 disp=85 hp=65 lbs=2110 0-60=19.2s
+[1980] vw rabbit c (diesel) (Europe) -- mpg=44.3 cyl=4 disp=90 hp=48 lbs=2085 0-60=21.7s
+[1980] vw dasher (diesel) (Europe) -- mpg=43.4 cyl=4 disp=90 hp=48 lbs=2335 0-60=23.7s
+[1980] audi 5000s (diesel) (Europe) -- mpg=36.4 cyl=5 disp=121 hp=67 lbs=2950 0-60=19.9s
+[1980] mercedes-benz 240d (Europe) -- mpg=30 cyl=4 disp=146 hp=67 lbs=3250 0-60=21.8s
+[1980] honda civic 1500 gl (Japan) -- mpg=44.6 cyl=4 disp=91 hp=67 lbs=1850 0-60=13.8s
+[1980] renault lecar deluxe (Europe) -- mpg=40.9 cyl=4 disp=85 hp=? lbs=1835 0-60=17.3s
+[1980] subaru dl (Japan) -- mpg=33.8 cyl=4 disp=97 hp=67 lbs=2145 0-60=18.0s
+[1980] vokswagen rabbit (Europe) -- mpg=29.8 cyl=4 disp=89 hp=62 lbs=1845 0-60=15.3s
+[1980] datsun 280-zx (Japan) -- mpg=32.7 cyl=6 disp=168 hp=132 lbs=2910 0-60=11.4s
+[1980] mazda rx-7 gs (Japan) -- mpg=23.7 cyl=3 disp=70 hp=100 lbs=2420 0-60=12.5s
+[1980] triumph tr7 coupe (Europe) -- mpg=35 cyl=4 disp=122 hp=88 lbs=2500 0-60=15.1s
+[1980] ford mustang cobra (USA) -- mpg=23.6 cyl=4 disp=140 hp=? lbs=2905 0-60=14.3s
+[1980] honda Accelerationord (Japan) -- mpg=32.4 cyl=4 disp=107 hp=72 lbs=2290 0-60=17.0s
+[1982] plymouth reliant (USA) -- mpg=27.2 cyl=4 disp=135 hp=84 lbs=2490 0-60=15.7s
+[1982] buick skylark (USA) -- mpg=26.6 cyl=4 disp=151 hp=84 lbs=2635 0-60=16.4s
+[1982] dodge aries wagon (sw) (USA) -- mpg=25.8 cyl=4 disp=156 hp=92 lbs=2620 0-60=14.4s
+[1982] chevrolet citation (USA) -- mpg=23.5 cyl=6 disp=173 hp=110 lbs=2725 0-60=12.6s
+[1982] plymouth reliant (USA) -- mpg=30 cyl=4 disp=135 hp=84 lbs=2385 0-60=12.9s
+[1982] toyota starlet (Japan) -- mpg=39.1 cyl=4 disp=79 hp=58 lbs=1755 0-60=16.9s
+[1982] plymouth champ (USA) -- mpg=39 cyl=4 disp=86 hp=64 lbs=1875 0-60=16.4s
+[1982] honda civic 1300 (Japan) -- mpg=35.1 cyl=4 disp=81 hp=60 lbs=1760 0-60=16.1s
+[1982] subaru (Japan) -- mpg=32.3 cyl=4 disp=97 hp=67 lbs=2065 0-60=17.8s
+[1982] datsun 210 (Japan) -- mpg=37 cyl=4 disp=85 hp=65 lbs=1975 0-60=19.4s
+[1982] toyota tercel (Japan) -- mpg=37.7 cyl=4 disp=89 hp=62 lbs=2050 0-60=17.3s
+[1982] mazda glc 4 (Japan) -- mpg=34.1 cyl=4 disp=91 hp=68 lbs=1985 0-60=16.0s
+[1982] plymouth horizon 4 (USA) -- mpg=34.7 cyl=4 disp=105 hp=63 lbs=2215 0-60=14.9s
+[1982] ford escort 4w (USA) -- mpg=34.4 cyl=4 disp=98 hp=65 lbs=2045 0-60=16.2s
+[1982] ford escort 2h (USA) -- mpg=29.9 cyl=4 disp=98 hp=65 lbs=2380 0-60=20.7s
+[1982] volkswagen jetta (Europe) -- mpg=33 cyl=4 disp=105 hp=74 lbs=2190 0-60=14.2s
+[1982] renault 18i (Europe) -- mpg=34.5 cyl=4 disp=100 hp=? lbs=2320 0-60=15.8s
+[1982] honda prelude (Japan) -- mpg=33.7 cyl=4 disp=107 hp=75 lbs=2210 0-60=14.4s
+[1982] toyota corolla (Japan) -- mpg=32.4 cyl=4 disp=108 hp=75 lbs=2350 0-60=16.8s
+[1982] datsun 200sx (Japan) -- mpg=32.9 cyl=4 disp=119 hp=100 lbs=2615 0-60=14.8s
+[1982] mazda 626 (Japan) -- mpg=31.6 cyl=4 disp=120 hp=74 lbs=2635 0-60=18.3s
+[1982] peugeot 505s turbo diesel (Europe) -- mpg=28.1 cyl=4 disp=141 hp=80 lbs=3230 0-60=20.4s
+[1982] saab 900s (Europe) -- mpg=? cyl=4 disp=121 hp=110 lbs=2800 0-60=15.4s
+[1982] volvo diesel (Europe) -- mpg=30.7 cyl=6 disp=145 hp=76 lbs=3160 0-60=19.6s
+[1982] toyota cressida (Japan) -- mpg=25.4 cyl=6 disp=168 hp=116 lbs=2900 0-60=12.6s
+[1982] datsun 810 maxima (Japan) -- mpg=24.2 cyl=6 disp=146 hp=120 lbs=2930 0-60=13.8s
+[1982] buick century (USA) -- mpg=22.4 cyl=6 disp=231 hp=110 lbs=3415 0-60=15.8s
+[1982] oldsmobile cutlass ls (USA) -- mpg=26.6 cyl=8 disp=350 hp=105 lbs=3725 0-60=19.0s
+[1982] ford granada gl (USA) -- mpg=20.2 cyl=6 disp=200 hp=88 lbs=3060 0-60=17.1s
+[1982] chrysler lebaron salon (USA) -- mpg=17.6 cyl=6 disp=225 hp=85 lbs=3465 0-60=16.6s
+[1982] chevrolet cavalier (USA) -- mpg=28 cyl=4 disp=112 hp=88 lbs=2605 0-60=19.6s
+[1982] chevrolet cavalier wagon (USA) -- mpg=27 cyl=4 disp=112 hp=88 lbs=2640 0-60=18.6s
+[1982] chevrolet cavalier 2-door (USA) -- mpg=34 cyl=4 disp=112 hp=88 lbs=2395 0-60=18.0s
+[1982] pontiac j2000 se hatchback (USA) -- mpg=31 cyl=4 disp=112 hp=85 lbs=2575 0-60=16.2s
+[1982] dodge aries se (USA) -- mpg=29 cyl=4 disp=135 hp=84 lbs=2525 0-60=16.0s
+[1982] pontiac phoenix (USA) -- mpg=27 cyl=4 disp=151 hp=90 lbs=2735 0-60=18.0s
+[1982] ford fairmont futura (USA) -- mpg=24 cyl=4 disp=140 hp=92 lbs=2865 0-60=16.4s
+[1982] amc concord dl (USA) -- mpg=23 cyl=4 disp=151 hp=? lbs=3035 0-60=20.5s
+[1982] volkswagen rabbit l (Europe) -- mpg=36 cyl=4 disp=105 hp=74 lbs=1980 0-60=15.3s
+[1982] mazda glc custom l (Japan) -- mpg=37 cyl=4 disp=91 hp=68 lbs=2025 0-60=18.2s
+[1982] mazda glc custom (Japan) -- mpg=31 cyl=4 disp=91 hp=68 lbs=1970 0-60=17.6s
+[1982] plymouth horizon miser (USA) -- mpg=38 cyl=4 disp=105 hp=63 lbs=2125 0-60=14.7s
+[1982] mercury lynx l (USA) -- mpg=36 cyl=4 disp=98 hp=70 lbs=2125 0-60=17.3s
+[1982] nissan stanza xe (Japan) -- mpg=36 cyl=4 disp=120 hp=88 lbs=2160 0-60=14.5s
+[1982] honda Accelerationord (Japan) -- mpg=36 cyl=4 disp=107 hp=75 lbs=2205 0-60=14.5s
+[1982] toyota corolla (Japan) -- mpg=34 cyl=4 disp=108 hp=70 lbs=2245 0-60=16.9s
+[1982] honda civic (Japan) -- mpg=38 cyl=4 disp=91 hp=67 lbs=1965 0-60=15.0s
+[1982] honda civic (auto) (Japan) -- mpg=32 cyl=4 disp=91 hp=67 lbs=1965 0-60=15.7s
+[1982] datsun 310 gx (Japan) -- mpg=38 cyl=4 disp=91 hp=67 lbs=1995 0-60=16.2s
+[1982] buick century limited (USA) -- mpg=25 cyl=6 disp=181 hp=110 lbs=2945 0-60=16.4s
+[1982] oldsmobile cutlass ciera (diesel) (USA) -- mpg=38 cyl=6 disp=262 hp=85 lbs=3015 0-60=17.0s
+[1982] chrysler lebaron medallion (USA) -- mpg=26 cyl=4 disp=156 hp=92 lbs=2585 0-60=14.5s
+[1982] ford granada l (USA) -- mpg=22 cyl=6 disp=232 hp=112 lbs=2835 0-60=14.7s
+[1982] toyota celica gt (Japan) -- mpg=32 cyl=4 disp=144 hp=96 lbs=2665 0-60=13.9s
+[1982] dodge charger 2.2 (USA) -- mpg=36 cyl=4 disp=135 hp=84 lbs=2370 0-60=13.0s
+[1982] chevrolet camaro (USA) -- mpg=27 cyl=4 disp=151 hp=90 lbs=2950 0-60=17.3s
+[1982] ford mustang gl (USA) -- mpg=27 cyl=4 disp=140 hp=86 lbs=2790 0-60=15.6s
+[1982] vw pickup (Europe) -- mpg=44 cyl=4 disp=97 hp=52 lbs=2130 0-60=24.6s
+[1982] dodge rampage (USA) -- mpg=32 cyl=4 disp=135 hp=84 lbs=2295 0-60=11.6s
+[1982] ford ranger (USA) -- mpg=28 cyl=4 disp=120 hp=79 lbs=2625 0-60=18.6s
+[1982] chevy s-10 (USA) -- mpg=31 cyl=4 disp=119 hp=82 lbs=2720 0-60=19.4s

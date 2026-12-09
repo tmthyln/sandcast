@@ -12,6 +12,17 @@ contain breaking changes.
 - `sql` accepts the read-only `DESCRIBE`, `SUMMARIZE` and `SHOW` of a handle or a query, for
   column types and per-column statistics (min, max, approximate distinct count, quartiles,
   null percentage). Catalog listings such as `SHOW TABLES` are rejected with a hint to use `ls`.
+- Playground: 24 chart tools modeled on the d3 gallery, 15 deliberately awkward datasets, and
+  20 example questions with reference solutions, plus a Node harness for driving them as an
+  agent. None of this ships in the package.
+
+### Changed
+
+- Text handles that aren't CSV/TSV (logs, free-text records) read in `sql` as a table with one
+  column, `line`. Previously the first line was taken as a CSV header and lost.
+- JSON shapes collapse objects used as maps (many keys with same-shaped values) to one entry,
+  e.g. `{62 keys like "Afghanistan", "Argentina", …: {...}}`.
+- Handle summaries list at most 16 columns of very wide tables.
 
 ## [0.0.1] - 2026-12-08
 

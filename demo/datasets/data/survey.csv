@@ -1,0 +1,571 @@
+respondent,department,tenure,Q1: I understand how my work supports our goals,Q2: My workload is manageable,Q3: I get useful feedback on my work,Q4: I would recommend this company as a place to work,Q5: I have the tools I need to do my job well,Q6: Decisions are communicated clearly,Q7: My manager supports my growth,Q8: I see myself working here in two years
+R1218,Support,1-3y,neutral,DISAGREE, Neutral,disagree,Strongly agree ,DISAGREE,Strongly agree,Strongly agree
+R1446,Sales,<1y, Neutral,Neutral,NEUTRAL,neutral,Agree, Strongly agree, Disagree,Neutral
+R1483,Marketing,<1y,Strongly agree,Neutral,Strongly disagree,agree,Neutral,disagree,Strongly agree,Strongly disagree
+R1087,ENGINEERING ,<1y,Agree ,Agree,DISAGREE,Disagree ,agree,DISAGREE, Agree,Strongly agree
+R1358,Sales ,1-3y,STRONGLY AGREE,Agree, Neutral,Neutral, Agree,,Strongly agree , Disagree
+R1046,ENGINEERING ,1-3y,Strongly agree,Agree , Disagree,Disagree,disagree,NEUTRAL,agree,Neutral
+R1240,Customer Support,5y+,Strongly agree,Agree,neutral,Strongly disagree ,Strongly agree,Neutral,agree,Agree 
+R1191,support,<1y,Strongly agree,Disagree,AGREE,n/a,Neutral,Disagree,Agree,Strongly disagree 
+R1517,Mktg,<1y,Agree,Strongly agree,Neutral,Neutral,Strongly agree,Strongly agree,Disagree ,NEUTRAL
+R1045,Eng,5y+,AGREE,agree,Disagree,Agree,STRONGLY DISAGREE,agree,AGREE,Agree
+R1260,support,3-5y,NEUTRAL, Strongly disagree, Disagree,Disagree, Neutral,Neutral,Strongly agree, Neutral
+R1435,sales,3-5y,strongly agree,Strongly agree,Agree,Agree,Agree,N/A,Agree,NEUTRAL
+R1449,Sales ,<1y,AGREE,AGREE,NEUTRAL, Agree,Neutral, Neutral, Strongly agree,
+R1197,Customer Support,5y+,Agree,Neutral ,neutral,Strongly agree, Agree,Disagree,agree, Neutral
+R1105,Eng,5y+,neutral,Agree ,neutral,Agree,Strongly disagree ,Agree,AGREE,
+R1531,Finance,1-3y,STRONGLY AGREE,Agree,Neutral,Agree,neutral,agree,AGREE, Agree
+R1277,Support,3-5y,AGREE, Neutral,NEUTRAL,Disagree ,agree,Neutral,Agree,strongly disagree
+R1375,Sales,3-5y,agree,Disagree ,Disagree,AGREE,strongly agree, Disagree, Agree,agree
+R1432,sales,<1y, Agree, Strongly agree,Agree, Neutral,STRONGLY AGREE,agree,strongly agree,Strongly agree
+R1060,engineering,5y+,AGREE,Strongly agree,disagree,agree,Agree,Neutral ,Agree,AGREE
+R1264,support,1-3y,strongly disagree,Disagree , Neutral,NEUTRAL,Neutral,neutral,STRONGLY AGREE, Strongly disagree
+R1108,Eng,3-5y,Strongly agree,AGREE,Agree,Agree, Agree, Strongly disagree,AGREE,AGREE
+R1036,engineering,3-5y,Strongly agree,AGREE,Disagree,AGREE,disagree,AGREE,Strongly disagree ,Neutral 
+R1183,Engineering,3-5y,Neutral,Agree, Neutral,Agree ,Strongly disagree,disagree,agree,Strongly agree
+R1055,engineering,1-3y,Neutral,STRONGLY AGREE,Disagree, Strongly agree,agree,neutral,Strongly agree,NEUTRAL
+R1207,support,1-3y, Neutral,Strongly disagree , Neutral,Strongly disagree,Neutral,agree,STRONGLY AGREE,Neutral 
+R1561,Finance,1-3y,agree,Disagree,Agree ,strongly agree,Strongly agree,Agree ,Agree ,Strongly agree
+R1210,support,5y+,AGREE, Agree,Neutral ,Neutral , Agree,,Strongly agree ,Disagree
+R1231,Support,1-3y, Agree,Disagree,neutral,neutral,neutral, Disagree,Agree,Strongly agree
+R1337,sales,1-3y,Agree, Agree,Disagree,Agree, Neutral,disagree,Agree,NEUTRAL
+R1214,Customer Support,1-3y,Strongly agree,disagree,Neutral ,Disagree ,agree,Strongly agree ,NEUTRAL, Agree
+R1215,Customer Support,<1y,STRONGLY AGREE,Agree ,NEUTRAL,Strongly disagree, Agree,Agree,Agree,Strongly agree
+R1457,Marketing,5y+,Agree,Agree, Disagree,Neutral,neutral, Disagree,strongly agree, Disagree
+R1287,Support,3-5y,strongly agree,STRONGLY DISAGREE,Neutral,AGREE,agree,Disagree,Strongly agree ,Disagree 
+R1547,finance,3-5y, Agree,Agree,Disagree ,Agree,NEUTRAL, Strongly disagree,Agree,strongly agree
+R1096,engineering,<1y,Agree,Strongly agree,Disagree ,STRONGLY AGREE,Strongly disagree ,Agree,NEUTRAL,Strongly agree
+R1084,ENGINEERING ,5y+,Strongly agree,Strongly agree,Neutral,Agree,DISAGREE,Neutral,Agree ,Neutral
+R1403,Sales ,1-3y,Strongly agree , Strongly agree,Agree,Disagree,Strongly agree,strongly disagree,STRONGLY AGREE,NEUTRAL
+R1507,marketing,1-3y,Strongly agree, Agree,Neutral,Agree,strongly agree,STRONGLY AGREE, Strongly agree,Neutral 
+R1176,engineering,<1y,Agree, Strongly disagree,neutral,Strongly agree,Disagree,neutral,Agree ,Agree
+R1272,Customer Support,1-3y,disagree,strongly disagree,Neutral,Neutral,Strongly agree,Neutral , Agree,Disagree
+R1148,Eng,3-5y,strongly agree, Strongly agree,Disagree, Agree,STRONGLY DISAGREE,STRONGLY AGREE,n/a,disagree
+R1324,support,3-5y,Strongly agree ,Disagree, Neutral,disagree,STRONGLY AGREE, Neutral, Disagree,Disagree
+R1377,Sales,<1y, Agree,Agree,Neutral,Neutral,Agree,Neutral,Agree ,Neutral
+R1199,Support,1-3y,Strongly agree ,Agree,Agree,Strongly agree,NEUTRAL,Neutral,Disagree,n/a
+R1392,Sales,5y+,Strongly agree,Agree,Neutral,n/a, Strongly disagree,disagree,Strongly agree, Strongly agree
+R1200,Customer Support,5y+, Strongly agree,Strongly disagree,Disagree ,Agree,STRONGLY DISAGREE,Agree,Agree ,Agree 
+R1076,ENGINEERING ,<1y,Agree ,,NEUTRAL, Strongly agree,STRONGLY DISAGREE, Strongly agree,Agree,Agree
+R1208,Support,<1y,Strongly agree,STRONGLY DISAGREE,Neutral,Neutral,AGREE,NEUTRAL,Strongly agree,Strongly disagree
+R1322,Support,5y+, Agree,Strongly disagree ,Neutral,STRONGLY DISAGREE,agree, Disagree,Agree,Agree
+R1475,Mktg,3-5y,Strongly disagree,,Disagree ,neutral,AGREE,NEUTRAL,Agree,Strongly disagree
+R1166,Eng,1-3y,Agree,agree,Neutral, Strongly agree, Strongly disagree,NEUTRAL, Disagree,Agree
+R1512,Mktg,3-5y,Strongly agree ,Disagree,Agree,agree,Agree,strongly agree,Strongly agree,neutral
+R1058,Eng,<1y, Neutral,strongly agree,neutral,STRONGLY AGREE,STRONGLY DISAGREE,Agree,Agree,Strongly agree
+R1244,support,1-3y,Neutral, Strongly disagree,Neutral ,disagree,Agree,strongly disagree,Strongly agree , Neutral
+R1560,Finance,1-3y,Agree , Disagree,Strongly agree,Neutral ,Strongly agree, Neutral,Neutral,Disagree
+R1020,Eng,5y+,Strongly agree ,Strongly agree ,Neutral ,DISAGREE,Disagree,DISAGREE,Agree , Disagree
+R1275,Customer Support,1-3y, Agree, Disagree,Agree ,Disagree,Neutral,AGREE,AGREE,n/a
+R1288,Customer Support,1-3y,,Strongly disagree ,Disagree,Neutral ,Strongly agree,Neutral,Agree,Neutral
+R1346,Sales,<1y,Strongly disagree,Disagree,Neutral, Neutral,Neutral ,, Agree,Agree
+R1138,Engineering,5y+,STRONGLY DISAGREE,Strongly agree ,neutral,Neutral,Agree,Neutral,Strongly agree ,
+R1465,Marketing,1-3y,Agree,Strongly agree,agree,AGREE,Neutral,STRONGLY DISAGREE,Agree ,Agree
+R1168,Engineering,3-5y, Agree, Agree,Neutral ,Agree ,Agree,Strongly disagree ,Disagree ,Neutral
+R1196,Customer Support,5y+,strongly agree, Strongly disagree,DISAGREE,n/a,Agree,Agree,Neutral,Disagree
+R1427,Sales,1-3y, Agree,Agree,, Agree,neutral,DISAGREE, Agree,Disagree
+R1485,Mktg,3-5y,strongly agree, Neutral,strongly agree,Agree ,Strongly agree ,STRONGLY DISAGREE,Strongly agree ,Agree
+R1219,support,1-3y,STRONGLY AGREE,Strongly disagree,Disagree, Strongly disagree,Agree ,Disagree, Disagree,Disagree
+R1171,Eng,5y+,agree,NEUTRAL,AGREE,neutral,Disagree , Neutral,Neutral,Agree 
+R1313,support,<1y,agree,Neutral,neutral,Strongly agree,neutral,AGREE,Strongly agree ,Neutral 
+R1417,Sales ,5y+,STRONGLY AGREE,Agree,Neutral ,Neutral,agree,Agree,Neutral, Neutral
+R1212,Customer Support,1-3y, Strongly agree,Disagree,disagree,Disagree,NEUTRAL,disagree,Strongly agree ,Agree
+R1216,support,3-5y,Agree,Strongly disagree,agree,Disagree,Strongly agree ,Agree ,Agree ,strongly agree
+R1489,Mktg,3-5y,Agree , Neutral,disagree, Neutral,Strongly agree,Disagree,n/a,Agree
+R1424,Sales,3-5y,agree,Neutral ,Strongly disagree , Strongly agree,Agree,STRONGLY AGREE, Disagree,
+R1127,Eng,1-3y,Agree, Disagree,Agree,Strongly agree ,Disagree,Agree,NEUTRAL,Strongly agree
+R1544,Finance,1-3y, Strongly agree, Agree,Strongly agree,AGREE,Strongly agree,Agree ,Agree ,Neutral
+R1383,Sales,1-3y,STRONGLY AGREE,agree, Neutral,Strongly agree,N/A,Agree, Strongly agree,NEUTRAL
+R1542,finance,<1y, Strongly agree,Strongly disagree, Neutral,strongly agree,Neutral,Agree,Agree,DISAGREE
+R1140,engineering,5y+,Strongly agree,Agree,n/a,Agree,DISAGREE,Strongly disagree ,Neutral , Neutral
+R1463,marketing,1-3y,agree,Disagree,neutral,Neutral,,Neutral ,Agree,disagree
+R1271,support,3-5y,Agree,Strongly disagree , Strongly disagree,Agree,STRONGLY AGREE,Neutral,neutral,agree
+R1088,engineering,<1y,Strongly agree,strongly disagree,Neutral,agree,Disagree,agree,Agree, Agree
+R1566,Finance,<1y,DISAGREE, Agree,Disagree,,, Neutral,Strongly agree,Strongly agree
+R1128,Engineering,3-5y,Neutral, Neutral,Neutral,Agree,Disagree,Agree ,Agree, Strongly agree
+R1504,Marketing,<1y,Neutral,NEUTRAL,NEUTRAL,Strongly agree, Neutral,Agree,DISAGREE,Disagree
+R1064,ENGINEERING ,<1y,STRONGLY AGREE,Strongly agree,DISAGREE,Strongly agree,Strongly disagree ,STRONGLY DISAGREE,strongly agree,Neutral
+R1441,Sales,3-5y,Strongly agree ,agree,strongly disagree,Agree,Strongly agree ,STRONGLY DISAGREE,strongly agree,Agree
+R1555,finance,<1y,STRONGLY DISAGREE, Strongly agree,Neutral,Disagree,strongly agree,disagree,agree,strongly agree
+R1158,Eng,1-3y,AGREE,Disagree ,Disagree , Strongly agree, Strongly disagree, Disagree,Neutral,Strongly agree
+R1118,engineering,1-3y,Strongly agree, Disagree,neutral,Agree,Strongly disagree,strongly disagree,Agree,Strongly agree
+R1289,Support,1-3y,Agree,Disagree,Neutral,agree,Strongly agree,neutral,Disagree,
+R1387,Sales ,1-3y,N/A,Neutral,Neutral,n/a,strongly agree,NEUTRAL, Strongly agree,Agree
+R1353,Sales ,1-3y,Agree,Agree,,strongly agree,Neutral, Strongly agree,STRONGLY AGREE,Neutral
+R1398,Sales,<1y,Agree,Agree,Neutral,strongly agree,Strongly agree,Disagree ,Agree ,Agree
+R1149,Eng,3-5y,strongly agree,Agree,n/a,n/a,Agree ,Neutral,Strongly agree,Agree
+R1070,ENGINEERING ,3-5y,Agree ,Agree,NEUTRAL,Neutral ,Strongly disagree,neutral,strongly agree,Strongly disagree
+R1086,engineering,<1y, Agree,Strongly agree ,Neutral,Agree,Strongly disagree, Agree,agree,Strongly agree
+R1405,Sales ,3-5y,Neutral,Agree,Neutral,Agree,AGREE,neutral,Strongly agree ,agree
+R1279,Support,1-3y,STRONGLY AGREE, Strongly disagree,Neutral ,Neutral, Neutral,agree,NEUTRAL,Agree 
+R1165,ENGINEERING ,<1y,n/a,Agree , Neutral,Agree,Strongly disagree,Neutral ,NEUTRAL,Agree
+R1488,marketing,3-5y,Agree,agree,Disagree ,Neutral, Agree,Strongly disagree,Strongly agree,Agree 
+R1532,finance,1-3y,Strongly agree,AGREE,STRONGLY DISAGREE,Agree,Agree ,Neutral,Agree, Agree
+R1416,Sales ,3-5y,n/a,Agree, Neutral,agree,DISAGREE,Disagree,neutral, Strongly agree
+R1491,Marketing,1-3y,agree,Disagree,NEUTRAL,Strongly agree,Agree,agree,Agree ,DISAGREE
+R1505,marketing,1-3y,,agree,Disagree,Strongly agree,AGREE,Neutral,Neutral,Agree
+R1462,Marketing,1-3y,agree,Agree ,agree,Agree ,STRONGLY AGREE,neutral,Disagree ,Neutral
+R1145,Engineering,<1y,Agree,neutral,NEUTRAL,Agree,Disagree,AGREE, Disagree,Agree
+R1237,Customer Support,1-3y,agree,Strongly disagree ,Strongly agree,neutral,Agree, Disagree,strongly agree,Strongly disagree 
+R1557,finance,<1y,Strongly disagree,Agree , Neutral,STRONGLY AGREE,Agree ,Neutral,Agree,Neutral
+R1349,Sales,1-3y,Agree ,Agree ,Strongly disagree,AGREE,Agree,Neutral,AGREE,STRONGLY AGREE
+R1406,Sales ,1-3y, Agree,Agree,Agree,agree,Agree ,Disagree ,Agree ,Strongly agree
+R1254,support,<1y,Agree,Strongly disagree,NEUTRAL,Agree ,NEUTRAL,Agree,DISAGREE,Disagree
+R1027,Engineering,3-5y, Strongly agree,agree,Neutral,Agree,Strongly disagree, Neutral,Strongly agree,Agree 
+R1368,Sales,5y+,Neutral, Agree,Strongly disagree, Strongly agree,AGREE,DISAGREE, Agree,Strongly agree 
+R1484,Marketing,3-5y,agree,Agree ,Disagree,Agree,,Neutral ,Strongly agree,Agree 
+R1139,Engineering,<1y,Agree,strongly agree,Neutral,Disagree ,strongly disagree,Agree,Strongly agree,Strongly agree
+R1359,sales,1-3y,agree,Strongly disagree,Agree,Disagree, Strongly disagree,Disagree, Agree,Agree
+R1022,Engineering,3-5y,Strongly agree ,Neutral,AGREE,Strongly agree,Strongly disagree , Agree,Agree ,strongly agree
+R1296,Support,1-3y,Agree,Disagree,Neutral,Neutral, Agree,Strongly agree,Agree,Disagree
+R1418,Sales,1-3y,Agree,Agree,Neutral ,Neutral, Agree,Disagree,,Strongly agree
+R1017,engineering,1-3y, Strongly agree, Agree,neutral,Agree,Strongly disagree, Neutral,Strongly agree ,AGREE
+R1144,Engineering,1-3y,Strongly agree ,Neutral,Neutral ,Agree, Neutral, Neutral,Agree ,Strongly agree
+R1054,ENGINEERING ,3-5y,Agree,Agree,AGREE,Agree ,Strongly disagree,Neutral, Neutral,STRONGLY AGREE
+R1330,Sales ,<1y,N/A,Agree, Disagree,Agree, Agree,AGREE,Agree,Disagree
+R1222,Customer Support,1-3y, Agree,strongly disagree,disagree,Strongly agree,Strongly agree,Strongly agree, Agree,Strongly agree
+R1363,sales,3-5y,Strongly agree, Agree,disagree,Disagree,Disagree,Neutral,Strongly agree, Neutral
+R1448,sales,3-5y,Agree, Strongly agree, Disagree,Neutral,Neutral, Neutral,Strongly agree,Strongly agree
+R1567,finance,5y+,agree,Strongly agree,Agree,Neutral,Agree ,agree,NEUTRAL,DISAGREE
+R1553,finance,1-3y,strongly agree,Neutral,Disagree, Agree,Agree, Neutral, Strongly agree,AGREE
+R1361,Sales ,3-5y,Agree,Strongly disagree,Strongly agree,Agree,Neutral ,Neutral, Agree, Disagree
+R1355,Sales ,1-3y,STRONGLY AGREE,Agree,AGREE,Agree ,Disagree,AGREE,Disagree,Disagree
+R1502,marketing,1-3y, Strongly agree,agree,Agree ,agree, Agree,Disagree,Neutral,Strongly agree
+R1327,Support,1-3y,Strongly agree,Strongly disagree,Neutral,Strongly agree, Strongly agree,NEUTRAL,Agree,Strongly disagree 
+R1204,support,<1y,Agree,STRONGLY DISAGREE, Neutral,Disagree ,Agree,Strongly disagree,Neutral, Strongly disagree
+R1229,Support,1-3y,Neutral ,Disagree,agree,Disagree,Strongly agree ,Agree , Strongly agree,Strongly agree 
+R1074,Eng,5y+, Agree,Strongly agree , Neutral,NEUTRAL,DISAGREE,Neutral, Strongly agree,Agree
+R1411,Sales,1-3y, Strongly agree, Strongly agree, Neutral,Agree, Agree,Neutral,agree,Disagree 
+R1419,sales,5y+,agree,AGREE,Agree ,DISAGREE,Strongly agree,AGREE,Strongly disagree,agree
+R1181,Engineering,3-5y,NEUTRAL,Strongly agree,Strongly disagree ,Agree,Disagree,Agree,Strongly agree, Neutral
+R1056,Engineering,5y+,Strongly agree,Agree,Disagree,Agree,Strongly agree, Agree,STRONGLY AGREE,Agree
+R1524,Finance,3-5y,Agree,disagree,Strongly agree,neutral,Strongly agree,neutral,Disagree,Agree 
+R1050,engineering,<1y,agree,Strongly agree,Disagree,disagree,AGREE, Neutral,neutral,Neutral
+R1239,Customer Support,5y+,Strongly disagree ,Strongly disagree,NEUTRAL,Strongly agree,Neutral,Strongly agree,Strongly agree,STRONGLY DISAGREE
+R1238,support,5y+,Agree,Disagree,NEUTRAL,AGREE,Neutral, Agree,Agree,Disagree
+R1106,Eng,5y+,Agree,agree,Strongly agree,Strongly agree,strongly agree,Strongly disagree,Agree , Neutral
+R1468,marketing,<1y,AGREE,Agree, Neutral,STRONGLY AGREE,strongly agree, Agree,STRONGLY AGREE,neutral
+R1444,Sales,1-3y,Neutral ,AGREE,AGREE,Strongly agree,Strongly agree ,Neutral ,Agree , Strongly agree
+R1190,support,1-3y,AGREE, Agree,neutral,Disagree,strongly agree,Strongly disagree,agree,Agree
+R1285,support,5y+,Agree,N/A,disagree,Disagree ,Agree,Disagree,AGREE,neutral
+R1390,sales,1-3y,Agree , Neutral,strongly disagree,agree,STRONGLY AGREE,Strongly agree,AGREE,Agree
+R1499,Mktg,1-3y,Disagree ,Strongly agree ,Strongly agree,Neutral,agree,neutral,Disagree,Disagree
+R1137,Engineering,<1y,Strongly agree,Agree,Disagree,Agree,Strongly disagree , Disagree,Neutral ,NEUTRAL
+R1152,engineering,1-3y,Agree,strongly agree,Neutral, Neutral,Neutral,Agree ,Agree, Disagree
+R1325,Customer Support,3-5y,Neutral,DISAGREE,Agree,Strongly agree,N/A, Disagree,agree,DISAGREE
+R1079,engineering,3-5y,neutral, Strongly agree,Disagree,Strongly disagree,Disagree , Neutral,AGREE, Agree
+R1102,engineering,1-3y,agree,strongly agree,Agree,Agree,Agree,strongly agree,Agree,strongly agree
+R1395,sales,1-3y,agree,neutral,Neutral, Disagree,Disagree, Disagree,Strongly agree,Agree
+R1474,Marketing,5y+,agree, Agree,n/a,Neutral ,Agree,Strongly disagree,Strongly agree,Agree
+R1506,Marketing,<1y,Neutral,AGREE,Agree ,STRONGLY AGREE, Agree,Neutral ,Agree,Strongly agree
+R1033,engineering,1-3y, Neutral,Agree,Neutral,Neutral,Strongly disagree,Agree,disagree,DISAGREE
+R1477,Mktg,5y+,disagree,Agree,Neutral,NEUTRAL,Strongly agree,Neutral,Agree, Agree
+R1007,Engineering,1-3y,Neutral,agree,neutral, Neutral,neutral,Disagree ,Agree,agree
+R1534,finance,5y+,Strongly disagree ,NEUTRAL,Agree,N/A,Disagree,,Strongly agree ,strongly agree
+R1451,marketing,1-3y, Agree,AGREE, Strongly disagree,Neutral, Agree,Disagree, Agree,Disagree
+R1080,Eng,1-3y, Disagree,neutral,Agree,Agree,N/A,Disagree ,DISAGREE,AGREE
+R1093,Engineering,3-5y,STRONGLY AGREE,agree,strongly disagree,agree,Disagree ,STRONGLY AGREE,strongly agree, Strongly agree
+R1257,Support,3-5y,Agree ,STRONGLY DISAGREE, Strongly disagree,Agree,Disagree ,Agree, Strongly agree,Neutral
+R1010,Engineering,1-3y,NEUTRAL,Agree,Disagree ,AGREE, Neutral,Strongly agree ,Strongly agree,Neutral
+R1179,engineering,<1y, Agree,STRONGLY AGREE,Neutral,agree,STRONGLY DISAGREE,Agree ,STRONGLY AGREE,NEUTRAL
+R1445,Sales,1-3y,DISAGREE,Agree ,AGREE,Strongly agree, Neutral,N/A,Agree,AGREE
+R1551,finance,5y+,AGREE,Neutral,Neutral,Strongly agree,STRONGLY AGREE,Disagree,strongly agree,
+R1540,Finance,<1y, Strongly agree,N/A,Agree ,Strongly agree,Agree,Disagree,STRONGLY AGREE,strongly agree
+R1341,Sales ,5y+,Agree,Strongly agree,N/A,Strongly agree,STRONGLY AGREE, Disagree,Agree ,agree
+R1319,Support,3-5y,NEUTRAL,Disagree,NEUTRAL,Strongly disagree,NEUTRAL,Neutral,, Disagree
+R1342,sales,3-5y,NEUTRAL,Agree,strongly agree,strongly agree,STRONGLY AGREE,,Disagree, Disagree
+R1258,support,<1y,strongly agree,disagree,Strongly agree ,STRONGLY DISAGREE,NEUTRAL,Neutral,Agree ,AGREE
+R1016,ENGINEERING ,1-3y,agree,strongly agree,Neutral ,Agree,Agree,strongly disagree,Neutral,Agree 
+R1317,support,1-3y,AGREE,Strongly disagree,STRONGLY AGREE,Agree,Agree,Neutral, Neutral,Strongly disagree
+R1156,engineering,1-3y,Agree, Agree,Disagree,Strongly agree,Neutral,n/a,n/a,STRONGLY AGREE
+R1129,ENGINEERING ,<1y,Neutral ,Agree, Neutral,NEUTRAL,Strongly disagree,DISAGREE,AGREE,Disagree
+R1381,Sales,3-5y,Agree ,Agree,Neutral,Agree,STRONGLY AGREE, Strongly disagree,Neutral,Neutral
+R1117,Engineering,1-3y,Agree ,,Neutral ,Strongly agree ,Strongly agree, Neutral,strongly agree,
+R1081,Eng,3-5y, Strongly agree,AGREE,Strongly agree ,disagree, Disagree,Agree,AGREE,neutral
+R1494,marketing,1-3y, Agree,disagree,Neutral,Disagree,Agree,Neutral,Strongly agree ,N/A
+R1101,Eng,1-3y,STRONGLY DISAGREE,Strongly disagree,NEUTRAL,Strongly agree,Disagree,N/A,Agree,NEUTRAL
+R1217,Customer Support,5y+,Agree,Strongly disagree ,Neutral ,Agree,Neutral,Neutral ,Strongly agree,strongly disagree
+R1121,Eng,3-5y,STRONGLY AGREE, Disagree,DISAGREE,Agree,DISAGREE,NEUTRAL, Agree,neutral
+R1180,Eng,1-3y,Agree,Strongly disagree,AGREE,Agree,disagree,Agree ,agree,Disagree
+R1459,Mktg,1-3y,strongly agree,Disagree,Agree ,,Neutral,NEUTRAL,Agree ,Neutral
+R1443,sales,5y+,agree,Disagree ,Neutral,agree,Agree, Strongly disagree, Strongly agree,Neutral 
+R1203,support,3-5y,Agree,strongly disagree,neutral,Disagree,Neutral,disagree,agree,Agree
+R1263,Customer Support,<1y,STRONGLY AGREE,Neutral ,Disagree,NEUTRAL, Agree,Agree, Agree,Disagree
+R1012,Eng,1-3y,Strongly agree,Agree ,Agree,Disagree, Agree,Strongly disagree,Strongly agree ,Strongly agree
+R1404,Sales,3-5y,Agree,Agree,neutral, Agree,Strongly agree, Disagree,Agree,Agree 
+R1006,Eng,<1y,Strongly agree,disagree,Neutral,Neutral,Strongly disagree,neutral,Neutral,strongly agree
+R1292,support,3-5y,n/a,strongly disagree,Neutral, Agree,Strongly agree , Neutral,strongly agree,STRONGLY AGREE
+R1569,finance,3-5y,Strongly agree ,Agree,Neutral,Neutral,Agree,Agree,Strongly agree ,Strongly agree
+R1136,ENGINEERING ,5y+, Agree,agree,Agree,Agree ,Strongly disagree, Neutral,STRONGLY AGREE,Neutral
+R1421,Sales,<1y,AGREE,agree,NEUTRAL, Strongly agree,disagree,agree, Agree, Strongly agree
+R1293,support,3-5y,Agree,Disagree ,Neutral,Agree ,Agree,Agree,neutral,
+R1112,ENGINEERING ,3-5y,Agree, Neutral, Neutral,AGREE, Agree,agree,Strongly agree , Neutral
+R1052,ENGINEERING ,<1y,Neutral, Agree,Neutral, Agree,Neutral,Neutral,Agree ,Neutral
+R1187,ENGINEERING ,1-3y,Strongly agree ,Agree,Neutral,strongly agree,Neutral,disagree,Strongly agree ,Agree 
+R1374,sales,1-3y,Agree, Disagree,Neutral ,Agree ,Strongly agree,Strongly agree, Strongly agree,Agree 
+R1367,Sales,3-5y, Agree,NEUTRAL,Strongly agree, Agree,Agree,disagree,AGREE,disagree
+R1382,Sales ,1-3y,Agree,agree,Disagree,AGREE, Strongly agree, Disagree,agree,AGREE
+R1522,finance,5y+,Agree ,Agree,Neutral,Neutral,Neutral,Disagree ,strongly agree,NEUTRAL
+R1320,support,1-3y, Agree,Agree ,Strongly disagree, Strongly agree,NEUTRAL,Disagree ,agree, Strongly disagree
+R1295,support,3-5y,NEUTRAL,Agree ,Neutral ,strongly disagree,Strongly agree,Neutral , Neutral,NEUTRAL
+R1394,Sales,1-3y,STRONGLY AGREE,Strongly disagree, Disagree,Neutral, Strongly agree, Agree,Strongly agree, Neutral
+R1299,Support,1-3y,Agree,Strongly disagree ,Agree,disagree,Agree ,AGREE,AGREE,Strongly agree
+R1352,sales,<1y,Strongly agree,Agree,Neutral ,Agree,Neutral,Agree ,AGREE,Agree 
+R1251,Customer Support,3-5y,Agree,Disagree,STRONGLY DISAGREE,Strongly disagree,AGREE,Neutral,Strongly agree,Strongly disagree
+R1511,marketing,3-5y,AGREE, Agree,Agree,Strongly agree ,Agree,Agree,strongly disagree,Neutral
+R1066,ENGINEERING ,1-3y,Agree ,Neutral,NEUTRAL, Neutral,disagree,agree,Disagree,DISAGREE
+R1306,Support,3-5y,Agree,STRONGLY DISAGREE,Neutral,DISAGREE,agree,AGREE,STRONGLY AGREE,Neutral
+R1120,Eng,<1y,Agree ,Strongly agree,Neutral,Strongly agree,Strongly agree,AGREE,Strongly disagree,neutral
+R1425,sales,3-5y,Agree, Agree,STRONGLY AGREE, Strongly agree,Agree,NEUTRAL,Agree, Disagree
+R1372,sales,<1y,Agree,Strongly agree,Agree, Neutral, Neutral,Disagree ,Strongly agree,Strongly agree
+R1248,Customer Support,5y+,Agree, Strongly disagree,neutral,Agree,Disagree, Disagree,Strongly disagree,neutral
+R1552,finance,3-5y,Agree,strongly agree,Agree,Agree, Agree,Neutral,Agree,Agree
+R1399,Sales ,1-3y,Agree,Agree,neutral,agree, Disagree,Agree ,AGREE,Agree
+R1442,Sales,5y+,Agree, Strongly agree,NEUTRAL,Disagree,Agree,Neutral,Agree , Strongly disagree
+R1351,Sales ,1-3y,Neutral,AGREE, Neutral, Neutral,Agree,Neutral ,Agree ,neutral
+R1323,support,3-5y,Neutral ,Neutral,Neutral,Agree,Strongly agree, Disagree, Disagree,NEUTRAL
+R1471,Marketing,3-5y, Agree,Disagree,Neutral ,NEUTRAL,Agree,Neutral,Strongly agree,Agree
+R1298,Customer Support,3-5y,Agree , Strongly disagree,n/a,Neutral, Disagree,neutral,Agree ,Disagree
+R1261,support,1-3y,Agree,strongly disagree,Neutral,STRONGLY AGREE, Agree, Neutral,strongly agree,Agree 
+R1119,ENGINEERING ,5y+,Neutral,Disagree,Neutral, Agree,NEUTRAL,Agree ,Strongly agree,Disagree 
+R1169,ENGINEERING ,5y+, Strongly agree,Agree,Neutral ,Strongly agree, Strongly disagree, Agree,Agree ,Strongly disagree
+R1100,ENGINEERING ,<1y, Agree,agree,Agree,neutral, Strongly disagree,agree,STRONGLY AGREE,Agree
+R1304,Support,5y+,STRONGLY AGREE,DISAGREE, Agree, Strongly agree,n/a,Agree,Disagree,neutral
+R1290,Customer Support,3-5y,Agree,strongly disagree,AGREE, Neutral,Agree,DISAGREE,Strongly agree,Strongly disagree 
+R1529,finance,1-3y,neutral,Neutral,Disagree,agree,Agree,Agree,Agree,n/a
+R1447,Sales ,1-3y,AGREE,STRONGLY AGREE, Agree,Agree,Strongly agree,Agree ,Neutral,agree
+R1000,Engineering,1-3y,Strongly disagree,Agree,Neutral , Agree,disagree,agree,Strongly disagree,Neutral
+R1262,support,5y+,Disagree,Agree, Disagree,Disagree,Agree,DISAGREE,Strongly disagree, Neutral
+R1515,marketing,1-3y, Agree, Disagree,Neutral,AGREE,neutral,Neutral,Strongly agree,Agree
+R1326,Support,1-3y,,strongly disagree,Agree ,Agree,Agree, Agree,Agree,Neutral 
+R1281,Customer Support,5y+, Agree,Disagree,Disagree,Disagree,Agree , Disagree,Disagree , Disagree
+R1110,engineering,<1y,AGREE,Agree,Agree ,Strongly agree,Strongly disagree,Neutral,neutral,Strongly agree 
+R1235,Support,1-3y,neutral,disagree,Agree,neutral, Agree,Disagree,Strongly agree,Agree
+R1464,Marketing,5y+,Agree,Agree,Neutral,agree,Agree,Neutral,NEUTRAL,Agree
+R1376,sales,3-5y,Agree, Strongly agree,Disagree,Strongly agree ,Agree,Strongly agree, Agree, Strongly agree
+R1024,engineering,3-5y,Agree,DISAGREE, Disagree,strongly agree,DISAGREE,Neutral,Strongly agree,NEUTRAL
+R1115,ENGINEERING ,3-5y,agree,Strongly agree,Agree,Agree , Disagree,Strongly agree,Strongly agree,Agree
+R1124,engineering,1-3y,Agree ,Neutral,Disagree,agree,DISAGREE, Neutral,Strongly agree,Strongly agree
+R1037,ENGINEERING ,1-3y, Strongly agree,Agree,Strongly agree ,Neutral , Disagree,NEUTRAL, Agree,Strongly disagree 
+R1545,finance,<1y,Agree ,strongly agree,Disagree,agree, Neutral,Disagree, Strongly agree,Agree 
+R1284,Customer Support,3-5y, Agree,Disagree ,Neutral, Strongly agree,Agree ,neutral,agree,Neutral
+R1021,engineering,1-3y,Agree,Agree ,Neutral ,Agree, Disagree,,Disagree,DISAGREE
+R1188,engineering,5y+,disagree,AGREE,STRONGLY AGREE, Strongly agree,Strongly disagree, Strongly agree,STRONGLY DISAGREE,
+R1232,support,1-3y,Agree,Strongly disagree,Agree, Neutral,Agree ,DISAGREE,Agree,neutral
+R1297,Customer Support,<1y,Strongly agree,Disagree,neutral,Neutral,Strongly agree,NEUTRAL,Strongly agree ,strongly agree
+R1202,Customer Support,<1y,Disagree,Disagree,Neutral,DISAGREE,Strongly agree ,Disagree ,Strongly agree,Strongly agree 
+R1314,Support,5y+,agree,DISAGREE,Neutral,NEUTRAL,Agree,STRONGLY DISAGREE,Strongly agree,neutral
+R1472,marketing,3-5y,STRONGLY AGREE,STRONGLY AGREE,neutral,Strongly agree,AGREE,DISAGREE, Neutral,DISAGREE
+R1057,Eng,5y+,Strongly agree,Agree, Neutral,Agree ,Strongly agree ,DISAGREE,Strongly agree,Agree
+R1015,engineering,5y+, Disagree,Strongly agree, Agree,neutral, Agree,Strongly disagree,Agree,Neutral
+R1549,finance,3-5y,Agree,NEUTRAL, Neutral, Strongly agree,Disagree ,neutral,Strongly agree,Strongly agree
+R1062,Eng,5y+,Strongly agree, Agree,Neutral,N/A,disagree,Disagree, Neutral,agree
+R1083,Engineering,5y+,agree,Strongly disagree,neutral,Agree,Disagree ,Neutral,STRONGLY DISAGREE,N/A
+R1265,support,<1y, Agree,Strongly disagree,Agree,Strongly disagree ,AGREE,Disagree ,Strongly disagree , Agree
+R1274,Support,3-5y,Agree,Strongly disagree,DISAGREE,AGREE, Neutral,Agree ,Agree,agree
+R1480,Mktg,3-5y,agree,Strongly agree,neutral, Agree,STRONGLY AGREE,Disagree,Strongly disagree,STRONGLY AGREE
+R1131,Engineering,3-5y,strongly agree,DISAGREE,neutral,Strongly agree,Disagree ,disagree,Agree ,N/A
+R1302,support,5y+,Agree,n/a,strongly agree,disagree,Strongly agree,disagree,agree,AGREE
+R1402,Sales ,5y+,Agree,STRONGLY AGREE,neutral,NEUTRAL,AGREE,Strongly agree,,Agree 
+R1452,Marketing,3-5y,Agree ,Agree , Neutral,AGREE, Neutral,Disagree ,AGREE,Strongly agree
+R1038,Engineering,3-5y,AGREE,Agree,Neutral,Agree,Strongly agree,Disagree,Agree,agree
+R1389,sales,1-3y, Neutral, Strongly agree,agree, Agree,Agree,Agree ,STRONGLY DISAGREE,n/a
+R1255,Customer Support,3-5y,Agree, Neutral,neutral,Agree ,Disagree,Disagree,AGREE,STRONGLY DISAGREE
+R1519,Mktg,1-3y,Strongly disagree, Agree,agree,Agree,strongly agree, Neutral,Agree,Agree 
+R1135,Eng,3-5y, Agree,strongly agree, Agree,agree,Disagree ,Strongly agree,AGREE,Strongly agree 
+R1415,Sales ,3-5y,Agree,agree,agree,Agree,Agree, Strongly agree,Neutral,n/a
+R1072,Eng,1-3y,Strongly agree,Agree,NEUTRAL,,Neutral ,DISAGREE,Agree ,strongly agree
+R1510,Marketing,<1y,Agree,Agree,Neutral,Agree,Agree ,Neutral,Neutral ,Agree 
+R1373,sales,3-5y,Strongly agree,STRONGLY AGREE,neutral,NEUTRAL,Agree,Strongly agree,Strongly agree ,Strongly disagree 
+R1150,ENGINEERING ,1-3y,Neutral,Neutral,Agree ,Agree,STRONGLY DISAGREE,AGREE,Neutral,STRONGLY AGREE
+R1164,engineering,<1y,n/a,Agree,,Disagree,Disagree,Strongly agree,Strongly agree,DISAGREE
+R1450,Marketing,5y+,Agree ,STRONGLY AGREE,Strongly disagree,agree,Agree , Agree,Agree,Agree
+R1160,ENGINEERING ,1-3y,strongly agree,AGREE,Neutral,Agree,Neutral,Neutral,Strongly agree,Neutral 
+R1487,Mktg,1-3y,Agree ,Agree,neutral, Strongly agree, Agree,Disagree ,Agree,strongly agree
+R1094,ENGINEERING ,1-3y, Agree,Neutral ,Neutral,Disagree,Strongly disagree, Agree,AGREE,STRONGLY AGREE
+R1228,Support,1-3y,Agree ,Disagree ,Neutral,Agree,Neutral,Agree,Agree,DISAGREE
+R1429,Sales,5y+,Strongly agree,Agree ,Neutral ,agree, Agree,Disagree,STRONGLY AGREE,NEUTRAL
+R1068,engineering,1-3y,agree,Neutral,Agree,Neutral,Strongly disagree,Disagree,Strongly agree,STRONGLY AGREE
+R1384,sales,<1y,Strongly agree, Strongly disagree,Agree,Strongly disagree,Agree ,Agree,AGREE,Agree
+R1039,Eng,3-5y,Agree ,Disagree ,Agree ,Strongly agree,disagree, Strongly disagree, Strongly agree,Agree
+R1245,Customer Support,<1y,Agree,Disagree,Neutral,,DISAGREE,disagree,Neutral,Agree
+R1550,finance,1-3y,Neutral ,Strongly agree,Neutral,AGREE,Disagree,Neutral,Agree,neutral
+R1250,Support,3-5y,Agree,Strongly disagree, Agree,neutral,AGREE,Agree,Strongly disagree,Strongly disagree
+R1482,Marketing,<1y, Strongly agree,Agree ,neutral,Agree, Agree,DISAGREE,Disagree ,Neutral
+R1053,engineering,1-3y,Agree,Disagree,Neutral,Agree, Disagree,Agree,Strongly agree,AGREE
+R1041,ENGINEERING ,<1y,Strongly agree ,DISAGREE,NEUTRAL,AGREE,Strongly disagree,Agree ,Disagree ,agree
+R1546,Finance,<1y,STRONGLY AGREE,Strongly agree,Disagree, Agree, Agree,agree,Agree,strongly disagree
+R1407,sales,5y+,Agree, Agree,AGREE,STRONGLY AGREE,Agree,Strongly agree, Agree,STRONGLY DISAGREE
+R1018,ENGINEERING ,<1y,Strongly agree ,STRONGLY AGREE,AGREE,Agree ,Strongly disagree,Agree,agree,Disagree
+R1198,support,3-5y, Agree,Neutral,neutral,Disagree,Agree,NEUTRAL,Agree,STRONGLY DISAGREE
+R1311,support,5y+,Strongly agree,Strongly disagree,neutral,Strongly disagree,Agree,Strongly agree ,Disagree,Neutral 
+R1091,ENGINEERING ,1-3y,Disagree,Agree, Neutral,Agree,Strongly disagree ,Strongly agree ,agree,agree
+R1241,support,1-3y,n/a,Strongly disagree,neutral,disagree,Agree,Disagree,agree,Agree
+R1332,Sales,1-3y,AGREE,Agree ,Neutral ,Neutral,DISAGREE,Neutral,Neutral, Agree
+R1321,support,3-5y,strongly agree,Strongly disagree,Disagree , Strongly agree,Agree,Disagree,Strongly agree,strongly disagree
+R1270,Support,1-3y,STRONGLY AGREE,Agree ,N/A,Strongly agree, Agree,NEUTRAL,Agree,Disagree
+R1155,Eng,3-5y, Agree,Agree,neutral,agree,Strongly disagree,Disagree ,Strongly agree ,agree
+R1543,finance,5y+,Strongly agree,N/A,Strongly agree,Neutral,Agree,NEUTRAL,AGREE,Agree
+R1004,engineering,3-5y,n/a, Strongly disagree, Disagree,Strongly disagree,Strongly disagree ,Strongly agree,Strongly agree,strongly agree
+R1065,engineering,3-5y,Agree,Strongly agree,disagree,AGREE,Neutral,disagree,Strongly agree,Neutral
+R1535,Finance,3-5y,STRONGLY AGREE,strongly agree,Neutral,Strongly agree ,STRONGLY AGREE,DISAGREE,Strongly agree,Neutral
+R1189,ENGINEERING ,<1y, Agree,Agree ,strongly disagree, Agree, Strongly disagree,Agree,neutral,Strongly agree
+R1369,Sales,1-3y,Neutral ,Neutral ,Agree, Agree,Strongly agree,Neutral,Strongly agree,Disagree 
+R1565,finance,5y+,Agree,Neutral ,AGREE,Neutral,Strongly agree,Disagree,agree,Disagree
+R1243,Support,<1y,Strongly agree,Disagree,Neutral,Agree,N/A,Neutral ,Disagree ,strongly disagree
+R1063,Engineering,5y+,Neutral,Agree,Neutral,STRONGLY AGREE,Strongly disagree,disagree,Agree,strongly agree
+R1205,support,<1y,Agree,STRONGLY DISAGREE,neutral, Agree,Agree , Disagree, Strongly agree,Strongly disagree 
+R1014,Engineering,<1y,AGREE,Neutral ,neutral,NEUTRAL,Disagree ,Strongly agree,strongly agree,agree
+R1109,Eng,3-5y,Agree, Agree, Agree,Agree, Disagree,AGREE, Agree,Agree
+R1434,Sales,<1y,AGREE,Neutral,Disagree , Neutral,,neutral,agree,Neutral
+R1454,Marketing,1-3y,Agree,agree,Disagree,Agree ,STRONGLY AGREE,neutral,Strongly agree, Neutral
+R1336,Sales ,1-3y,Strongly disagree ,Agree ,Strongly agree,Agree,Strongly disagree ,Disagree,Agree,Neutral
+R1473,Marketing,5y+,Strongly disagree,STRONGLY DISAGREE,NEUTRAL,NEUTRAL,Neutral,Neutral,agree, Disagree
+R1563,Finance,<1y,Strongly agree ,STRONGLY AGREE,Disagree,Strongly agree ,Strongly agree,AGREE, Strongly agree,neutral
+R1335,sales,1-3y, Strongly agree,Strongly disagree,strongly agree,agree,Neutral,Disagree,Agree,Neutral
+R1230,Support,3-5y,Agree,Disagree ,Strongly agree,Disagree,Agree ,AGREE,,Neutral
+R1005,ENGINEERING ,3-5y,Agree, Agree,Strongly agree,Neutral,Agree ,Agree,Agree ,Agree 
+R1151,Eng,1-3y,Agree,Strongly agree,Strongly disagree, Neutral,neutral,Agree, Disagree,Agree
+R1516,Mktg,5y+,NEUTRAL,agree,Neutral,Neutral, Agree,Neutral,Neutral ,Disagree 
+R1301,Customer Support,1-3y,AGREE,Disagree,NEUTRAL,neutral, Agree,Disagree,Neutral, Disagree
+R1154,ENGINEERING ,1-3y,Neutral,Agree,Strongly disagree ,Agree,neutral,Agree ,Agree, Strongly disagree
+R1209,Customer Support,3-5y,Strongly agree,Agree,agree,strongly agree,agree, Disagree,Strongly agree,Strongly agree
+R1195,Support,1-3y,AGREE,Strongly disagree,Neutral ,AGREE,AGREE,Disagree ,Strongly agree,Agree
+R1400,sales,1-3y,Agree,agree,Agree,Neutral ,Disagree ,NEUTRAL, Strongly agree,Strongly agree
+R1328,Customer Support,3-5y,Strongly agree,Strongly disagree,DISAGREE, Agree,AGREE,AGREE, Strongly agree,Strongly disagree 
+R1413,sales,1-3y,Agree,STRONGLY AGREE,Neutral ,AGREE,Agree,Neutral,STRONGLY AGREE,Disagree 
+R1125,ENGINEERING ,1-3y,Neutral, Agree,Agree,STRONGLY AGREE,Disagree ,Agree,Neutral, Disagree
+R1227,Support,5y+,Agree,strongly disagree,Strongly disagree, Neutral,Disagree,neutral,Strongly disagree,AGREE
+R1242,Customer Support,5y+, Strongly agree, Disagree,STRONGLY DISAGREE,Agree,Agree,strongly disagree, Disagree,Agree
+R1048,engineering,1-3y,Agree,Agree ,DISAGREE,Agree ,AGREE,Strongly agree,Strongly agree,Agree
+R1564,finance,3-5y, Strongly agree,Strongly agree,Agree, Strongly agree,neutral,N/A,Strongly agree , Neutral
+R1035,engineering,5y+,Strongly agree,strongly agree,Agree, Agree,disagree,Agree ,strongly agree,STRONGLY AGREE
+R1469,Marketing,3-5y,Agree ,Strongly agree ,Neutral , Agree,Agree ,Neutral ,NEUTRAL,Strongly agree 
+R1040,Engineering,1-3y,Strongly agree , Agree, Neutral,Strongly agree ,NEUTRAL,Neutral,Agree , Neutral
+R1073,Engineering,1-3y,agree,agree,,Strongly disagree,agree,Agree ,Disagree ,Neutral
+R1438,Sales ,1-3y,Strongly agree ,Strongly agree,NEUTRAL,Agree,Strongly agree,N/A,Strongly agree ,Agree
+R1496,Mktg,3-5y, Agree,agree, Neutral,Agree,Agree,Disagree ,Agree,N/A
+R1481,Marketing,1-3y,Strongly agree,Agree,AGREE,Disagree ,Strongly agree , Neutral,strongly agree,Disagree 
+R1364,Sales,<1y,Agree, Agree,Neutral,n/a,Agree ,Agree,STRONGLY AGREE,STRONGLY AGREE
+R1316,support,3-5y,AGREE,Neutral ,NEUTRAL,Neutral ,Agree ,Agree , Agree,agree
+R1103,ENGINEERING ,<1y,Strongly agree , Strongly agree,Strongly agree,Strongly agree,neutral,Disagree ,Agree,Strongly agree 
+R1307,Customer Support,3-5y,Agree, Strongly disagree,NEUTRAL,Agree,AGREE,n/a,Neutral,Agree
+R1069,Eng,5y+,Strongly agree,Strongly disagree,neutral,neutral,STRONGLY DISAGREE,Disagree ,Neutral,AGREE
+R1122,ENGINEERING ,1-3y,Neutral, Neutral,Disagree,Disagree ,neutral,Disagree ,strongly agree,agree
+R1170,Engineering,5y+, Disagree,Disagree,STRONGLY AGREE,Neutral ,Neutral,Disagree,Agree,agree
+R1047,engineering,<1y,AGREE,AGREE,Neutral ,Strongly agree,Agree ,Agree,Agree,strongly disagree
+R1437,Sales,3-5y,Agree,Agree , Agree,Agree ,Agree,Neutral ,Disagree,Disagree 
+R1098,ENGINEERING ,<1y,agree,Agree,Disagree ,Agree,Disagree,disagree,Strongly agree,strongly agree
+R1234,Support,3-5y,Strongly disagree,Neutral, Neutral,Disagree,Agree,AGREE,Agree,DISAGREE
+R1370,Sales,1-3y,agree,Strongly agree , Agree,Agree, Neutral,Strongly agree,Neutral ,Strongly agree
+R1249,support,3-5y, Agree,DISAGREE, Strongly agree,Agree,Neutral,neutral,agree,strongly disagree
+R1097,Eng,1-3y,Agree,Strongly agree,DISAGREE, Agree, Strongly disagree,disagree, Strongly agree,AGREE
+R1514,Marketing,1-3y,Neutral, Agree, Strongly disagree,Agree,Agree,neutral,Neutral,Neutral
+R1193,Customer Support,1-3y,AGREE,,Neutral ,AGREE, Agree,strongly disagree,Agree,Agree 
+R1078,Eng,<1y,Agree ,agree,Neutral,Agree,NEUTRAL,neutral,AGREE,DISAGREE
+R1092,ENGINEERING ,3-5y,Agree, Agree,Strongly disagree ,DISAGREE,STRONGLY DISAGREE,Disagree,Disagree,Strongly disagree 
+R1548,Finance,1-3y,Neutral,Neutral,Disagree,n/a,Agree,Agree,Strongly agree,Agree
+R1538,finance,3-5y,Strongly agree,Strongly disagree,strongly disagree,,Agree,Neutral,Strongly agree,Strongly agree
+R1291,Support,1-3y,AGREE,Neutral ,Disagree ,Strongly disagree,Agree,neutral,NEUTRAL,Disagree
+R1513,Mktg,3-5y, Neutral,N/A,AGREE,Strongly disagree, Strongly agree,agree,STRONGLY AGREE,N/A
+R1026,engineering,<1y,Neutral,agree,Neutral ,Strongly agree,AGREE,Agree, Neutral,Neutral 
+R1034,Engineering,1-3y,Neutral,Strongly agree,Neutral,Neutral,Neutral,Agree,AGREE,AGREE
+R1223,support,3-5y,strongly agree,DISAGREE, Agree,Strongly disagree,,Neutral,Agree,STRONGLY DISAGREE
+R1412,Sales,1-3y,Strongly agree,STRONGLY AGREE,Neutral ,Neutral ,Strongly agree, Disagree,Strongly agree, Neutral
+R1226,support,3-5y,Strongly agree,Disagree,Agree ,Agree,disagree,neutral, Agree,disagree
+R1386,Sales ,1-3y,Agree,,NEUTRAL,neutral,Neutral , Agree,Strongly agree,Neutral 
+R1308,Customer Support,<1y, Disagree,Strongly disagree,Neutral,Neutral,Neutral,Neutral, Agree,Disagree 
+R1213,Customer Support,5y+,AGREE, Agree,Neutral,Neutral,STRONGLY DISAGREE, Neutral,Strongly agree,Disagree
+R1310,Customer Support,<1y,Agree,Strongly disagree,Disagree , Agree,Agree ,neutral,Agree,disagree
+R1082,Eng,3-5y,Strongly agree ,Neutral,agree,Neutral, Disagree, Agree, Agree,AGREE
+R1023,Eng,5y+,Agree,AGREE,N/A,Strongly agree ,Neutral,STRONGLY DISAGREE,NEUTRAL,neutral
+R1329,support,3-5y,DISAGREE,disagree,Disagree,neutral,Neutral ,Disagree ,Strongly agree,Strongly disagree
+R1141,Eng,<1y,Agree,STRONGLY AGREE, Agree,N/A,Strongly agree,DISAGREE,Strongly disagree,Strongly disagree
+R1492,Mktg,<1y,AGREE,Agree ,NEUTRAL,Agree ,Neutral ,Neutral,Agree,Agree
+R1331,Sales,5y+,Agree,Agree ,Neutral ,Agree,STRONGLY AGREE,Disagree,Strongly agree,N/A
+R1286,support,<1y, Neutral,STRONGLY DISAGREE,STRONGLY DISAGREE,Neutral,Agree ,NEUTRAL,Neutral,Strongly disagree
+R1146,engineering,5y+,Agree,Strongly agree,Agree,Strongly agree ,DISAGREE,Agree,NEUTRAL,agree
+R1490,marketing,<1y, Agree, Disagree,Neutral,Neutral, Neutral,Agree,Agree,Neutral
+R1433,Sales,5y+,Neutral,strongly disagree,AGREE,Neutral,agree,Disagree , Strongly agree,Strongly agree
+R1340,Sales ,<1y,, Neutral,Neutral ,strongly agree, Agree, Neutral,Strongly disagree,Neutral
+R1518,marketing,1-3y,agree,agree,AGREE,Strongly agree,Neutral,Agree,n/a,Neutral 
+R1011,Engineering,<1y,strongly agree,AGREE,strongly disagree,AGREE,Disagree,Neutral,Agree,disagree
+R1211,support,1-3y,Agree,Strongly disagree ,Disagree,Agree,Neutral ,Agree,Strongly agree,N/A
+R1133,Eng,1-3y,Neutral, Strongly agree,Agree,AGREE,NEUTRAL,Agree ,Agree,Agree
+R1194,Support,1-3y, Strongly agree,Disagree,Neutral, Strongly agree,Neutral,Strongly agree,agree,Strongly disagree
+R1134,Eng,<1y,AGREE,Agree , Neutral,DISAGREE,Strongly disagree ,Strongly agree, Strongly agree,Strongly agree 
+R1280,support,1-3y,Strongly agree,Strongly disagree ,Agree,NEUTRAL, Agree,NEUTRAL, Agree, Disagree
+R1236,Support,1-3y,Strongly agree, Disagree,Disagree, Neutral,Agree,Disagree,Strongly agree , Strongly disagree
+R1013,engineering,1-3y,Agree, Agree,Strongly disagree,Neutral ,NEUTRAL,Disagree,neutral, Strongly agree
+R1147,Engineering,5y+,Agree,Agree ,neutral,Agree,agree,agree, Agree,Agree
+R1099,Engineering,3-5y,Disagree,Agree ,Neutral ,Agree ,Strongly disagree,NEUTRAL,agree,Neutral
+R1225,support,<1y,Agree, Strongly disagree,DISAGREE,Disagree ,Disagree,Disagree,AGREE,DISAGREE
+R1282,Support,<1y,agree, Strongly disagree,Agree,Disagree,Strongly agree, Strongly disagree, Strongly agree,
+R1408,Sales,1-3y,Neutral, Strongly agree,,Disagree ,Agree,Agree,Strongly disagree,Disagree 
+R1541,Finance,3-5y,Agree,Disagree,neutral, Strongly agree,STRONGLY AGREE,strongly agree,Agree,strongly agree
+R1466,Marketing,5y+,Strongly agree,Agree,Disagree ,Neutral,AGREE,neutral,AGREE,Neutral
+R1478,Marketing,1-3y,AGREE,agree,Neutral,Agree,Strongly agree , Strongly disagree,Strongly agree ,Agree
+R1008,ENGINEERING ,<1y,n/a,Agree ,neutral,Strongly agree,Agree,neutral,Agree,Agree 
+R1409,Sales,1-3y,STRONGLY AGREE,Disagree,neutral,Agree,agree,Agree,NEUTRAL,Neutral
+R1044,Engineering,1-3y,Agree ,Agree,Neutral,, Strongly disagree,Agree,Disagree,Disagree
+R1556,finance,<1y,Strongly agree,Strongly agree,AGREE,Agree,Agree , Strongly disagree,neutral, Neutral
+R1268,support,<1y,neutral,Agree ,neutral,STRONGLY DISAGREE, Agree,Agree,Agree,Disagree
+R1283,Support,1-3y,Neutral,Disagree,Neutral,Agree,Agree ,Agree, Neutral,Disagree 
+R1528,Finance,3-5y,,AGREE, Neutral,Agree,AGREE,disagree,Agree , Disagree
+R1562,Finance,5y+, Agree, Agree,Strongly disagree, Agree, Agree,Strongly disagree ,Strongly agree,Strongly agree
+R1333,Sales ,3-5y,agree,STRONGLY AGREE,N/A,Agree,N/A,N/A,Strongly agree,Disagree 
+R1167,Engineering,3-5y, Agree,Strongly agree,Neutral,Agree ,Disagree,Disagree,AGREE,Strongly agree
+R1479,Mktg,3-5y,Agree, Strongly agree, Neutral, Agree,Agree,Agree, Disagree, Disagree
+R1247,Support,<1y,NEUTRAL,Neutral ,,agree,Agree,Neutral,AGREE,Disagree
+R1184,Eng,3-5y,Agree, Disagree,Neutral,Strongly agree , Agree, Strongly disagree, Agree,Agree
+R1539,Finance,3-5y,Agree ,Agree,Agree,agree,Agree,Neutral,agree,disagree
+R1185,engineering,3-5y,Agree,AGREE,Neutral,STRONGLY AGREE, Disagree, Neutral,Agree,agree
+R1426,sales,1-3y,STRONGLY AGREE, Strongly agree,Neutral,Agree,Agree ,Disagree ,n/a,Neutral 
+R1192,Customer Support,3-5y,Agree,STRONGLY DISAGREE,AGREE,Agree ,Disagree, Agree,Strongly disagree,agree
+R1378,Sales,<1y, Neutral,Neutral, Neutral,DISAGREE,Agree,Neutral,Agree,NEUTRAL
+R1051,Engineering,<1y,STRONGLY DISAGREE,AGREE,Agree,Disagree,Strongly disagree, Neutral,Neutral, Neutral
+R1224,Support,3-5y,Neutral, Strongly disagree, Neutral,Disagree,Agree,Neutral,strongly agree, Neutral
+R1501,marketing,5y+,Agree,Strongly agree,Neutral,AGREE,disagree,Neutral ,Agree,Neutral 
+R1043,engineering,1-3y,strongly agree,AGREE,Disagree,N/A, Neutral,Neutral,AGREE,Strongly agree 
+R1343,Sales,1-3y,Neutral ,Disagree,Agree, Strongly agree,Agree ,n/a,Agree,Neutral
+R1396,Sales,<1y,disagree,strongly agree,NEUTRAL,Agree,Agree, Neutral,NEUTRAL,Agree
+R1266,Customer Support,<1y,agree,Disagree,disagree,Agree,Neutral, Neutral, Strongly agree,Disagree
+R1182,Engineering,<1y,Agree,agree,Neutral, Agree,AGREE,agree,Strongly agree,Agree 
+R1521,finance,1-3y, Strongly agree,Agree ,Neutral,Agree ,agree,DISAGREE, Strongly agree,Neutral
+R1362,Sales,<1y,STRONGLY AGREE,AGREE,NEUTRAL,n/a,STRONGLY DISAGREE,Agree , Agree, Agree
+R1173,engineering,1-3y,Strongly agree,agree,,AGREE,Strongly disagree,DISAGREE,STRONGLY AGREE,Neutral
+R1318,Support,3-5y,AGREE,Strongly disagree,Neutral,AGREE,strongly agree,Neutral,Agree,STRONGLY DISAGREE
+R1423,Sales ,<1y,STRONGLY AGREE,Agree,Disagree,strongly agree,NEUTRAL,AGREE,N/A,Strongly agree 
+R1366,Sales ,<1y,Agree,, Neutral,Neutral, Strongly agree,Disagree, Strongly agree, Agree
+R1410,Sales ,1-3y,Agree,agree,disagree,Disagree ,strongly agree,Disagree,DISAGREE,agree
+R1305,Customer Support,5y+,NEUTRAL,Strongly disagree,neutral,Agree,Strongly agree,Neutral ,neutral,Strongly agree 
+R1252,support,3-5y,Strongly agree,strongly disagree,Neutral,NEUTRAL,agree,Neutral,Strongly agree,strongly disagree
+R1162,Eng,3-5y,STRONGLY AGREE,Agree,AGREE,Neutral,Disagree,Neutral,agree,Agree
+R1460,Marketing,<1y,AGREE,Strongly agree,Disagree,Neutral, Agree,N/A,Agree,Agree 
+R1338,Sales,5y+,Agree,Strongly agree ,neutral,Neutral,STRONGLY AGREE,NEUTRAL, Strongly agree,Strongly agree 
+R1029,engineering,1-3y, Agree,Agree,Neutral,Agree ,Disagree,Strongly agree,Agree,Strongly agree
+R1456,Marketing,1-3y,Agree,Agree,Neutral,Neutral,Neutral,disagree, Strongly agree,Agree 
+R1347,Sales ,<1y,Agree,Strongly agree,Neutral,Strongly agree,Agree,Agree,AGREE, Agree
+R1206,Customer Support,1-3y,Disagree,STRONGLY DISAGREE,Agree,Neutral,Neutral ,Neutral ,Strongly disagree,Disagree
+R1259,support,1-3y,disagree,STRONGLY DISAGREE,disagree,STRONGLY DISAGREE,NEUTRAL,DISAGREE,AGREE,Agree
+R1436,sales,<1y,Strongly agree,STRONGLY AGREE, Agree, Agree,Strongly agree,NEUTRAL,N/A,DISAGREE
+R1132,Engineering,1-3y,Disagree,Agree,Disagree,strongly agree,Strongly disagree, Neutral,Strongly agree, Neutral
+R1221,Customer Support,1-3y, Agree,Strongly disagree,Neutral,Strongly disagree,Agree, Strongly agree, Agree,Disagree
+R1177,ENGINEERING ,1-3y,Agree,Strongly disagree,Disagree ,Strongly agree,disagree,Disagree, Disagree,Neutral
+R1201,support,1-3y,Agree,Disagree,NEUTRAL,neutral,AGREE,Neutral,Strongly agree,NEUTRAL
+R1126,Engineering,5y+,Strongly agree,Agree,neutral,Agree,Strongly disagree,Disagree, Strongly agree,Agree 
+R1537,Finance,<1y,Disagree,Agree,STRONGLY DISAGREE,N/A, Agree,disagree,agree,AGREE
+R1278,Customer Support,<1y,Strongly agree,DISAGREE, Neutral, Strongly disagree,strongly agree,Disagree,Neutral,Disagree
+R1401,Sales ,1-3y,Strongly agree,Agree, Neutral,AGREE,agree,neutral,Neutral, Neutral
+R1461,Marketing,5y+,Strongly agree,Neutral,Neutral,agree, Neutral, Disagree, Strongly agree,NEUTRAL
+R1294,Support,5y+,Agree, Strongly disagree,Agree,NEUTRAL, Agree,agree,agree,AGREE
+R1391,Sales ,3-5y,STRONGLY AGREE,Agree,Neutral,Strongly agree,STRONGLY AGREE,Neutral, Disagree,Neutral
+R1422,Sales ,<1y,neutral,strongly agree,NEUTRAL,Strongly agree,Strongly agree ,Agree,Agree,Agree 
+R1527,finance,1-3y, Agree, Neutral,agree,Neutral,Strongly agree,Disagree,,Disagree
+R1113,ENGINEERING ,1-3y,STRONGLY AGREE,agree,Neutral ,neutral,Strongly disagree ,DISAGREE,STRONGLY AGREE,Agree
+R1345,Sales ,5y+,agree,neutral, Neutral,Strongly agree,Agree , Neutral,Neutral,N/A
+R1350,Sales ,5y+,AGREE,Disagree ,STRONGLY AGREE, Neutral,agree,Agree,Agree,agree
+R1075,engineering,1-3y,strongly agree,agree,Strongly agree,Neutral ,strongly disagree,Disagree, Neutral,Neutral 
+R1312,Support,<1y,agree,STRONGLY DISAGREE,NEUTRAL,Neutral,NEUTRAL,,strongly agree,Disagree
+R1172,Engineering,5y+,Agree,Neutral ,n/a,Agree ,Disagree,agree,Agree ,Strongly agree 
+R1269,support,<1y,Neutral,Disagree ,neutral,DISAGREE,Strongly agree,STRONGLY AGREE,Strongly agree ,AGREE
+R1220,Support,1-3y,Agree,Strongly disagree,Neutral,DISAGREE,Agree ,Agree,Agree,Disagree
+R1360,Sales ,<1y,Strongly agree,Neutral , Neutral, Agree,Strongly agree,Strongly agree,DISAGREE,DISAGREE
+R1028,Eng,<1y,NEUTRAL, Strongly disagree,n/a, Strongly agree,Agree,Agree,Neutral ,Neutral 
+R1559,finance,3-5y,Agree,Agree,Neutral,Strongly agree,strongly agree, Neutral,agree,neutral
+R1042,ENGINEERING ,3-5y,STRONGLY AGREE,Strongly disagree ,Disagree ,Agree,Disagree, Disagree,Agree,Neutral
+R1253,Customer Support,3-5y,Strongly agree,Disagree ,strongly agree, Strongly disagree,Agree ,Disagree ,Agree,neutral
+R1379,sales,3-5y,Agree ,Agree,Disagree,Disagree ,Neutral,neutral,agree,Neutral 
+R1009,Eng,3-5y,strongly agree,Strongly agree,Neutral,Neutral,Strongly disagree,Strongly disagree,AGREE,Strongly agree 
+R1497,Marketing,3-5y,agree,Strongly agree,Neutral,Strongly agree,Agree, Agree,strongly agree, Strongly disagree
+R1142,Eng,1-3y,Agree, Agree, Neutral,Agree,Neutral,agree,AGREE,Neutral
+R1153,ENGINEERING ,3-5y, Strongly agree,STRONGLY AGREE,Neutral,Agree ,Disagree ,Disagree,n/a,Neutral
+R1077,engineering,1-3y, Strongly agree,Strongly agree ,Neutral ,Strongly agree ,Strongly disagree,Disagree,strongly agree,Agree 
+R1431,sales,3-5y,Agree,agree,Agree,AGREE, Agree,Strongly disagree,Neutral,n/a
+R1354,Sales ,3-5y,AGREE,Agree , Neutral,Neutral ,Disagree,agree,NEUTRAL,Neutral
+R1256,Support,<1y,Agree ,Strongly disagree,AGREE, Strongly disagree,Neutral ,DISAGREE, Disagree,Disagree
+R1397,sales,5y+,Agree,AGREE,neutral,neutral,Agree,Agree,Neutral,Strongly agree
+R1339,Sales ,5y+,Strongly agree ,strongly agree,Disagree,AGREE,Strongly agree ,Disagree,strongly agree,Agree
+R1061,Eng,3-5y,Neutral,Disagree ,Neutral,AGREE,Agree,Disagree,Agree,STRONGLY DISAGREE
+R1025,Eng,1-3y,agree,strongly agree,Disagree,Strongly agree,Disagree ,NEUTRAL,Neutral ,STRONGLY AGREE
+R1344,Sales,1-3y,Neutral,AGREE,Neutral,strongly agree,Strongly agree,DISAGREE,agree,Neutral
+R1175,Eng,3-5y,Disagree,Agree,agree,AGREE, Neutral,neutral, Agree,
+R1388,Sales,3-5y,Strongly agree,Strongly agree,Neutral,Agree,Agree,Strongly disagree,agree, Strongly agree
+R1476,Mktg,1-3y,agree, Agree,AGREE,Agree,Strongly agree ,agree,STRONGLY AGREE,AGREE
+R1085,ENGINEERING ,5y+, Agree,Strongly agree,STRONGLY DISAGREE,Strongly agree,disagree,Neutral,Strongly agree,Neutral
+R1500,Mktg,1-3y,STRONGLY AGREE,STRONGLY AGREE,Disagree ,Strongly agree ,Agree,Agree,agree,agree
+R1303,support,5y+,Neutral,neutral,NEUTRAL,Disagree, Neutral, Strongly agree,Neutral, Neutral
+R1114,Engineering,3-5y,Agree, Disagree,neutral,Agree,DISAGREE,Disagree,Neutral, Strongly agree
+R1089,Eng,5y+, Disagree,Agree , Disagree,Neutral,Agree,Agree,Agree,NEUTRAL
+R1357,Sales ,1-3y,Agree ,strongly agree, Strongly disagree,AGREE,NEUTRAL,agree,Agree,STRONGLY AGREE
+R1414,Sales ,3-5y,strongly agree,neutral,disagree, Agree,Strongly agree,Agree ,Agree ,neutral
+R1273,Customer Support,1-3y,Strongly agree,Strongly disagree ,Disagree,AGREE, Agree,neutral,agree, Neutral
+R1159,Eng,5y+,Agree,Strongly agree,Strongly agree ,Agree,Strongly disagree,Disagree,agree,Neutral
+R1059,ENGINEERING ,1-3y,Agree,Disagree ,neutral,Neutral,strongly disagree,,Agree,agree
+R1558,finance,5y+,Agree,neutral,Neutral ,STRONGLY AGREE,disagree, Agree,Neutral ,Neutral 
+R1107,Eng,<1y,AGREE,STRONGLY AGREE,neutral,Agree ,Neutral,Agree,Neutral ,Neutral
+R1498,marketing,1-3y,Neutral ,Neutral ,Neutral,agree,Agree,DISAGREE, Agree,Agree
+R1509,Marketing,1-3y, Agree,Strongly agree , Neutral,Disagree,Strongly agree,Neutral,agree,n/a
+R1174,engineering,1-3y,Neutral,Neutral, Neutral, Strongly agree,Neutral, Agree,AGREE, Agree
+R1526,Finance,5y+,Agree,Agree,STRONGLY DISAGREE, Neutral,Disagree,STRONGLY AGREE,Disagree,Neutral
+R1533,Finance,5y+,Agree,STRONGLY AGREE,Neutral,AGREE,DISAGREE,AGREE,agree,disagree
+R1439,Sales,5y+,Strongly agree,Strongly agree,disagree,AGREE,Agree,AGREE,STRONGLY AGREE,Agree
+R1365,Sales,3-5y,Strongly agree ,Agree, Strongly disagree,AGREE,Agree , Strongly agree, Agree,AGREE
+R1111,Eng,5y+,Agree,Agree,disagree,agree,DISAGREE, Neutral,DISAGREE,Strongly disagree
+R1315,support,1-3y,Neutral , Strongly disagree,Neutral, Strongly disagree,Agree ,Neutral,Agree,disagree
+R1508,marketing,5y+,Strongly agree ,Agree,Neutral, Agree,Neutral ,neutral,STRONGLY DISAGREE,AGREE
+R1536,Finance,5y+, Agree,Agree,Neutral,Disagree,Disagree,AGREE,AGREE,neutral
+R1371,sales,<1y,Neutral,n/a,agree,Strongly agree,STRONGLY AGREE, Strongly agree,Agree ,Strongly agree
+R1455,Marketing,5y+, Neutral,DISAGREE,AGREE,Neutral,agree,strongly disagree,agree,Agree
+R1002,Engineering,3-5y, Agree,Agree,DISAGREE,Agree ,Neutral,Neutral,Strongly agree,Disagree
+R1530,Finance,3-5y,AGREE,Strongly agree,Neutral ,strongly agree, Agree,Disagree,Agree,Neutral 
+R1003,Engineering,<1y,Agree,Strongly agree,Agree,Agree,strongly agree,Strongly disagree ,Strongly agree , Agree
+R1503,Mktg,3-5y, Neutral,Agree,Strongly agree,Neutral ,Agree,agree,Disagree, Neutral
+R1032,Engineering,3-5y,Neutral ,agree,Neutral ,Agree,strongly disagree,DISAGREE, Agree,neutral
+R1030,Engineering,5y+,Agree , Agree, Strongly agree,STRONGLY DISAGREE,Disagree ,AGREE,Neutral,Strongly disagree 
+R1380,sales,5y+,AGREE,Disagree, Strongly disagree, Strongly agree,Agree,Neutral ,AGREE,Agree
+R1143,ENGINEERING ,3-5y,strongly agree, Agree,Neutral,Agree, Neutral,Disagree,neutral,NEUTRAL
+R1090,engineering,1-3y, Agree,Disagree,Disagree,AGREE, Disagree,Neutral ,Agree,neutral
+R1453,Mktg,1-3y,Strongly agree , Disagree,Agree, Disagree,STRONGLY AGREE,AGREE,Neutral ,strongly agree
+R1525,finance,<1y,Strongly agree ,agree,Neutral,STRONGLY AGREE,disagree,DISAGREE,NEUTRAL,Agree
+R1467,Marketing,<1y,AGREE, Agree,Strongly agree,Strongly agree,NEUTRAL, Disagree,AGREE, Neutral
+R1019,Engineering,1-3y,Strongly agree, Strongly agree,Neutral ,n/a,Disagree,Disagree,Agree,STRONGLY AGREE
+R1163,Engineering,1-3y,Strongly disagree,Agree, Neutral,strongly agree,Strongly disagree,agree,AGREE, Agree
+R1031,Eng,3-5y,Strongly agree,Strongly agree,Neutral,AGREE,AGREE,neutral,Agree ,agree
+R1233,Support,3-5y,Agree ,Strongly disagree,neutral,Neutral ,Agree,Neutral,Neutral, Agree
+R1276,Customer Support,1-3y,N/A,Disagree, Neutral,Neutral,STRONGLY AGREE, Agree,disagree,Agree
+R1130,engineering,1-3y,,Neutral,Agree , Disagree,Disagree, Neutral,Agree,AGREE
+R1161,Engineering,1-3y,Strongly agree, Strongly agree,Neutral , Agree,Strongly disagree,NEUTRAL,AGREE,Disagree
+R1385,sales,3-5y,Agree,Agree,Neutral,Neutral ,Agree,Agree ,Agree, Agree
+R1568,finance,1-3y,Strongly disagree,Agree ,Agree,Agree , Agree, Neutral,Strongly agree ,N/A
+R1071,ENGINEERING ,1-3y,Disagree,Strongly agree,,Neutral,strongly disagree,Strongly disagree,Agree,Strongly agree
+R1334,sales,3-5y,agree,Disagree,NEUTRAL,Neutral,Agree,Agree ,agree,Neutral 
+R1356,Sales,3-5y,Strongly agree,Neutral,AGREE, Strongly agree,Strongly agree,Neutral ,Agree,Neutral
+R1104,engineering,3-5y, Strongly agree,Agree ,AGREE,Agree, Strongly disagree,Agree ,Strongly agree,neutral
+R1067,engineering,1-3y,AGREE,Agree,Neutral,agree,Disagree,strongly disagree,Agree,Neutral
+R1458,Marketing,3-5y,Agree,Neutral ,Disagree,Agree ,STRONGLY AGREE,Disagree, Neutral,Strongly disagree
+R1430,Sales,1-3y,Agree,strongly agree, Neutral,Strongly agree, Agree,agree,Strongly agree, Strongly disagree
+R1420,Sales,5y+,Strongly agree,Agree, Strongly agree, Neutral,Agree,STRONGLY DISAGREE,N/A,AGREE
+R1300,Support,1-3y,Strongly agree,Disagree,Neutral, Disagree,Agree,Strongly disagree,Neutral,disagree
+R1157,Engineering,<1y,STRONGLY AGREE,Strongly disagree,Strongly agree ,agree,Disagree,STRONGLY AGREE,NEUTRAL,Neutral
+R1186,engineering,1-3y,AGREE,Agree,NEUTRAL,agree,STRONGLY AGREE,Strongly agree,strongly agree,Neutral
+R1495,marketing,5y+,STRONGLY AGREE,Agree,N/A,STRONGLY AGREE, Neutral,Agree,strongly agree,Neutral
+R1116,Engineering,1-3y,Neutral ,Disagree ,neutral,Strongly agree,strongly disagree,Strongly disagree,STRONGLY AGREE,AGREE
+R1267,Customer Support,3-5y,Strongly agree ,STRONGLY DISAGREE,Disagree ,Strongly agree,,Strongly disagree,AGREE,Agree 
+R1493,Mktg,<1y,Strongly agree,STRONGLY AGREE,neutral,Neutral ,STRONGLY AGREE,Disagree,AGREE,Neutral
+R1123,ENGINEERING ,3-5y, Strongly agree,AGREE,STRONGLY AGREE,neutral, Strongly disagree,disagree,Neutral ,Strongly agree
+R1486,marketing,5y+,Agree,Strongly agree ,Neutral,NEUTRAL,Strongly agree , Disagree,Agree , Neutral
+R1309,Customer Support,<1y,Agree,Disagree , Neutral,n/a, Agree,Neutral ,Strongly agree,neutral
+R1393,Sales,3-5y,Neutral,Neutral,neutral,Agree,Agree, Neutral,STRONGLY AGREE,Neutral
+R1095,ENGINEERING ,5y+,Strongly agree , Strongly disagree,Neutral,Agree,NEUTRAL,AGREE,n/a,Neutral 
+R1520,finance,1-3y,Agree,neutral,neutral,Agree,Strongly agree,Disagree,Agree,STRONGLY DISAGREE
+R1001,engineering,5y+, Strongly agree,Strongly agree ,Neutral,DISAGREE,Agree,Neutral ,N/A,Disagree
+R1178,engineering,5y+,Agree,Strongly agree ,Neutral,Neutral ,Disagree ,Neutral ,Agree,Agree
+R1440,Sales ,5y+,Agree,Agree ,Disagree,Neutral,Strongly agree,STRONGLY DISAGREE,Agree , Agree
+R1523,finance,1-3y,strongly agree,agree,Agree ,neutral,Agree,Neutral,N/A,Agree
+R1348,sales,3-5y,Agree, Neutral,Neutral ,Neutral,disagree,Disagree , Disagree,Strongly disagree
+R1470,Mktg,1-3y,AGREE,Strongly agree,Neutral,STRONGLY AGREE,AGREE, Disagree,Strongly agree ,strongly agree
+R1049,engineering,5y+,Agree,Neutral,Neutral,strongly agree,DISAGREE,Disagree ,STRONGLY AGREE,disagree
+R1554,Finance,1-3y,Neutral,Strongly agree, Agree,strongly agree,Agree ,Agree ,AGREE, Agree
+R1428,Sales,1-3y, Strongly agree,Agree, Agree,n/a,disagree,neutral,Strongly agree,NEUTRAL
+R1246,Customer Support,5y+,Disagree,STRONGLY AGREE,Strongly agree,Agree,Strongly agree,Agree ,Agree,neutral

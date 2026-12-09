@@ -144,6 +144,8 @@ injection; label tool results as data in your agent loop.
 - `src/assets.ts`, `src/node-assets.ts` – where the wasm files are when running from source;
   the build swaps in `build/*.ts`, which point next to the bundled files
 - `scripts/build.mjs` – builds `dist/` (esbuild bundles, wasm, `.d.ts`, licenses)
+- `demo/` – the playground: chart tools (`charts/`), datasets, example questions, and a Node
+  harness (`cli.ts`, `run-questions.ts`) for driving the tools as an agent would
 
 ## Development
 
@@ -158,6 +160,40 @@ npm run test:dist   # smoke test of the built dist/node.js
 Running from source relies on Vite: the worker uses `?url` imports for the wasm files and an
 alias for DuckDB's synchronous browser build (not in its exports map); see
 `demo/vite.config.ts`. The built package has neither requirement.
+
+## Playground
+
+`npm run dev` opens the playground. It has three tabs:
+
+- **sandcast**: run programs over the loaded handles.
+- **Chart tools**: 24 agent tools modeled on d3 gallery charts (stacked, grouped and diverging
+  bars, Marimekko, lines, streamgraph, index, difference, horizon, candlestick, calendar, bump,
+  heatmap, histogram, box plot, beeswarm, ridgeline, scatterplot matrix, connected scatter,
+  parallel coordinates, treemap, Sankey, chord and force-directed graph). Each draws a handle
+  and returns an image.
+- **Questions**: 20 questions, each with a reference solution: sandcast calls, then chart calls.
+
+Each chart tool takes a handle and column names and draws exactly one mark per row. It never
+aggregates, pivots or parses: that work belongs in sandcast. When the input has the wrong
+shape, the tool returns an error with a hint saying what to fix. The playground datasets
+(`demo/datasets/`; see its README) are deliberately awkward: wide tables, nested JSON, text
+records, coded values, locale-formatted money and unordered events. The questions are chosen
+so that answering them well needs both a transformation and a chart.
+
+The chart tools also run in Node, which is how agents dogfood them:
+
+```bash
+npm run build                                   # the harness uses dist/node.js
+node demo/cli.ts tools                          # tool definitions (sandcast + charts)
+node demo/cli.ts datasets                       # the dataset catalog
+node demo/cli.ts -s /tmp/s1 call sandcast '{"lang":"sh","program":"ls"}'
+node demo/cli.ts -s /tmp/s1 call chart_heatmap - < input.json   # writes /tmp/s1/chart-N.png
+node demo/run-questions.ts /tmp/out             # run every reference solution, save the charts
+```
+
+Handles persist within a session directory, which replays its journal of sandcast calls on
+each invocation. The test suite runs every reference solution and checks that no reference
+chart can be drawn from a raw dataset.
 
 ## Security and license
 

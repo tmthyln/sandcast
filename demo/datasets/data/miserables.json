@@ -1,0 +1,895 @@
+{
+ "Myriel": {
+  "group": 1,
+  "appears_with": {
+   "Napoleon": 1,
+   "Mlle.Baptistine": 8,
+   "Mme.Magloire": 10,
+   "CountessdeLo": 1,
+   "Geborand": 1,
+   "Champtercier": 1,
+   "Cravatte": 1,
+   "Count": 2,
+   "OldMan": 1,
+   "Valjean": 5
+  }
+ },
+ "Napoleon": {
+  "group": 1,
+  "appears_with": {
+   "Myriel": 1
+  }
+ },
+ "Mlle.Baptistine": {
+  "group": 1,
+  "appears_with": {
+   "Myriel": 8,
+   "Mme.Magloire": 6,
+   "Valjean": 3
+  }
+ },
+ "Mme.Magloire": {
+  "group": 1,
+  "appears_with": {
+   "Myriel": 10,
+   "Mlle.Baptistine": 6,
+   "Valjean": 3
+  }
+ },
+ "CountessdeLo": {
+  "group": 1,
+  "appears_with": {
+   "Myriel": 1
+  }
+ },
+ "Geborand": {
+  "group": 1,
+  "appears_with": {
+   "Myriel": 1
+  }
+ },
+ "Champtercier": {
+  "group": 1,
+  "appears_with": {
+   "Myriel": 1
+  }
+ },
+ "Cravatte": {
+  "group": 1,
+  "appears_with": {
+   "Myriel": 1
+  }
+ },
+ "Count": {
+  "group": 1,
+  "appears_with": {
+   "Myriel": 2
+  }
+ },
+ "OldMan": {
+  "group": 1,
+  "appears_with": {
+   "Myriel": 1
+  }
+ },
+ "Labarre": {
+  "group": 2,
+  "appears_with": {
+   "Valjean": 1
+  }
+ },
+ "Valjean": {
+  "group": 2,
+  "appears_with": {
+   "Labarre": 1,
+   "Mme.Magloire": 3,
+   "Mlle.Baptistine": 3,
+   "Myriel": 5,
+   "Marguerite": 1,
+   "Mme.deR": 1,
+   "Isabeau": 1,
+   "Gervais": 1,
+   "Fantine": 9,
+   "Mme.Thenardier": 7,
+   "Thenardier": 12,
+   "Cosette": 31,
+   "Javert": 17,
+   "Fauchelevent": 8,
+   "Bamatabois": 2,
+   "Simplice": 3,
+   "Scaufflaire": 1,
+   "Woman1": 2,
+   "Judge": 3,
+   "Champmathieu": 3,
+   "Brevet": 2,
+   "Chenildieu": 2,
+   "Cochepaille": 2,
+   "Woman2": 3,
+   "MotherInnocent": 1,
+   "Gavroche": 1,
+   "Gillenormand": 2,
+   "Mlle.Gillenormand": 2,
+   "Marius": 19,
+   "Enjolras": 4,
+   "Bossuet": 1,
+   "Gueulemer": 1,
+   "Babet": 1,
+   "Claquesous": 1,
+   "Montparnasse": 1,
+   "Toussaint": 1
+  }
+ },
+ "Marguerite": {
+  "group": 3,
+  "appears_with": {
+   "Valjean": 1,
+   "Fantine": 2
+  }
+ },
+ "Mme.deR": {
+  "group": 2,
+  "appears_with": {
+   "Valjean": 1
+  }
+ },
+ "Isabeau": {
+  "group": 2,
+  "appears_with": {
+   "Valjean": 1
+  }
+ },
+ "Gervais": {
+  "group": 2,
+  "appears_with": {
+   "Valjean": 1
+  }
+ },
+ "Tholomyes": {
+  "group": 3,
+  "appears_with": {
+   "Listolier": 4,
+   "Fameuil": 4,
+   "Blacheville": 4,
+   "Favourite": 3,
+   "Dahlia": 3,
+   "Zephine": 3,
+   "Fantine": 3,
+   "Cosette": 1,
+   "Marius": 1
+  }
+ },
+ "Listolier": {
+  "group": 3,
+  "appears_with": {
+   "Tholomyes": 4,
+   "Fameuil": 4,
+   "Blacheville": 4,
+   "Favourite": 3,
+   "Dahlia": 3,
+   "Zephine": 3,
+   "Fantine": 3
+  }
+ },
+ "Fameuil": {
+  "group": 3,
+  "appears_with": {
+   "Tholomyes": 4,
+   "Listolier": 4,
+   "Blacheville": 4,
+   "Favourite": 3,
+   "Dahlia": 3,
+   "Zephine": 3,
+   "Fantine": 3
+  }
+ },
+ "Blacheville": {
+  "group": 3,
+  "appears_with": {
+   "Tholomyes": 4,
+   "Listolier": 4,
+   "Fameuil": 4,
+   "Favourite": 4,
+   "Dahlia": 3,
+   "Zephine": 3,
+   "Fantine": 3
+  }
+ },
+ "Favourite": {
+  "group": 3,
+  "appears_with": {
+   "Tholomyes": 3,
+   "Listolier": 3,
+   "Fameuil": 3,
+   "Blacheville": 4,
+   "Dahlia": 5,
+   "Zephine": 4,
+   "Fantine": 4
+  }
+ },
+ "Dahlia": {
+  "group": 3,
+  "appears_with": {
+   "Tholomyes": 3,
+   "Listolier": 3,
+   "Fameuil": 3,
+   "Blacheville": 3,
+   "Favourite": 5,
+   "Zephine": 4,
+   "Fantine": 4
+  }
+ },
+ "Zephine": {
+  "group": 3,
+  "appears_with": {
+   "Tholomyes": 3,
+   "Listolier": 3,
+   "Fameuil": 3,
+   "Blacheville": 3,
+   "Favourite": 4,
+   "Dahlia": 4,
+   "Fantine": 4
+  }
+ },
+ "Fantine": {
+  "group": 3,
+  "appears_with": {
+   "Tholomyes": 3,
+   "Listolier": 3,
+   "Fameuil": 3,
+   "Blacheville": 3,
+   "Favourite": 4,
+   "Dahlia": 4,
+   "Zephine": 4,
+   "Marguerite": 2,
+   "Valjean": 9,
+   "Mme.Thenardier": 2,
+   "Thenardier": 1,
+   "Javert": 5,
+   "Bamatabois": 1,
+   "Perpetue": 1,
+   "Simplice": 2
+  }
+ },
+ "Mme.Thenardier": {
+  "group": 4,
+  "appears_with": {
+   "Fantine": 2,
+   "Valjean": 7,
+   "Thenardier": 13,
+   "Cosette": 4,
+   "Javert": 1,
+   "Eponine": 2,
+   "Anzelma": 1,
+   "Magnon": 1,
+   "Gueulemer": 1,
+   "Babet": 1,
+   "Claquesous": 1
+  }
+ },
+ "Thenardier": {
+  "group": 4,
+  "appears_with": {
+   "Mme.Thenardier": 13,
+   "Fantine": 1,
+   "Valjean": 12,
+   "Cosette": 1,
+   "Javert": 5,
+   "Pontmercy": 1,
+   "Boulatruelle": 1,
+   "Eponine": 3,
+   "Anzelma": 2,
+   "Gavroche": 1,
+   "Marius": 2,
+   "Gueulemer": 5,
+   "Babet": 6,
+   "Claquesous": 4,
+   "Montparnasse": 1,
+   "Brujon": 3
+  }
+ },
+ "Cosette": {
+  "group": 5,
+  "appears_with": {
+   "Mme.Thenardier": 4,
+   "Valjean": 31,
+   "Tholomyes": 1,
+   "Thenardier": 1,
+   "Javert": 1,
+   "Woman2": 1,
+   "Gillenormand": 3,
+   "Mlle.Gillenormand": 2,
+   "Lt.Gillenormand": 1,
+   "Marius": 21,
+   "Toussaint": 2
+  }
+ },
+ "Javert": {
+  "group": 4,
+  "appears_with": {
+   "Valjean": 17,
+   "Fantine": 5,
+   "Thenardier": 5,
+   "Mme.Thenardier": 1,
+   "Cosette": 1,
+   "Fauchelevent": 1,
+   "Bamatabois": 1,
+   "Simplice": 1,
+   "Woman1": 1,
+   "Woman2": 1,
+   "Gavroche": 1,
+   "Enjolras": 6,
+   "Gueulemer": 1,
+   "Babet": 2,
+   "Claquesous": 1,
+   "Montparnasse": 1,
+   "Toussaint": 1
+  }
+ },
+ "Fauchelevent": {
+  "group": 0,
+  "appears_with": {
+   "Valjean": 8,
+   "Javert": 1,
+   "MotherInnocent": 3,
+   "Gribier": 2
+  }
+ },
+ "Bamatabois": {
+  "group": 2,
+  "appears_with": {
+   "Fantine": 1,
+   "Javert": 1,
+   "Valjean": 2,
+   "Judge": 2,
+   "Champmathieu": 2,
+   "Brevet": 1,
+   "Chenildieu": 1,
+   "Cochepaille": 1
+  }
+ },
+ "Perpetue": {
+  "group": 3,
+  "appears_with": {
+   "Fantine": 1,
+   "Simplice": 2
+  }
+ },
+ "Simplice": {
+  "group": 2,
+  "appears_with": {
+   "Perpetue": 2,
+   "Valjean": 3,
+   "Fantine": 2,
+   "Javert": 1
+  }
+ },
+ "Scaufflaire": {
+  "group": 2,
+  "appears_with": {
+   "Valjean": 1
+  }
+ },
+ "Woman1": {
+  "group": 2,
+  "appears_with": {
+   "Valjean": 2,
+   "Javert": 1
+  }
+ },
+ "Judge": {
+  "group": 2,
+  "appears_with": {
+   "Valjean": 3,
+   "Bamatabois": 2,
+   "Champmathieu": 3,
+   "Brevet": 2,
+   "Chenildieu": 2,
+   "Cochepaille": 2
+  }
+ },
+ "Champmathieu": {
+  "group": 2,
+  "appears_with": {
+   "Valjean": 3,
+   "Judge": 3,
+   "Bamatabois": 2,
+   "Brevet": 2,
+   "Chenildieu": 2,
+   "Cochepaille": 2
+  }
+ },
+ "Brevet": {
+  "group": 2,
+  "appears_with": {
+   "Judge": 2,
+   "Champmathieu": 2,
+   "Valjean": 2,
+   "Bamatabois": 1,
+   "Chenildieu": 2,
+   "Cochepaille": 2
+  }
+ },
+ "Chenildieu": {
+  "group": 2,
+  "appears_with": {
+   "Judge": 2,
+   "Champmathieu": 2,
+   "Brevet": 2,
+   "Valjean": 2,
+   "Bamatabois": 1,
+   "Cochepaille": 2
+  }
+ },
+ "Cochepaille": {
+  "group": 2,
+  "appears_with": {
+   "Judge": 2,
+   "Champmathieu": 2,
+   "Brevet": 2,
+   "Chenildieu": 2,
+   "Valjean": 2,
+   "Bamatabois": 1
+  }
+ },
+ "Pontmercy": {
+  "group": 4,
+  "appears_with": {
+   "Thenardier": 1,
+   "Mme.Pontmercy": 1,
+   "Marius": 1
+  }
+ },
+ "Boulatruelle": {
+  "group": 6,
+  "appears_with": {
+   "Thenardier": 1
+  }
+ },
+ "Eponine": {
+  "group": 4,
+  "appears_with": {
+   "Mme.Thenardier": 2,
+   "Thenardier": 3,
+   "Anzelma": 2,
+   "Marius": 5,
+   "Mabeuf": 1,
+   "Courfeyrac": 1,
+   "Gueulemer": 1,
+   "Babet": 1,
+   "Claquesous": 1,
+   "Montparnasse": 1,
+   "Brujon": 1
+  }
+ },
+ "Anzelma": {
+  "group": 4,
+  "appears_with": {
+   "Eponine": 2,
+   "Thenardier": 2,
+   "Mme.Thenardier": 1
+  }
+ },
+ "Woman2": {
+  "group": 5,
+  "appears_with": {
+   "Valjean": 3,
+   "Cosette": 1,
+   "Javert": 1
+  }
+ },
+ "MotherInnocent": {
+  "group": 0,
+  "appears_with": {
+   "Fauchelevent": 3,
+   "Valjean": 1
+  }
+ },
+ "Gribier": {
+  "group": 0,
+  "appears_with": {
+   "Fauchelevent": 2
+  }
+ },
+ "Jondrette": {
+  "group": 7,
+  "appears_with": {
+   "Mme.Burgon": 1
+  }
+ },
+ "Mme.Burgon": {
+  "group": 7,
+  "appears_with": {
+   "Jondrette": 1,
+   "Gavroche": 2
+  }
+ },
+ "Gavroche": {
+  "group": 8,
+  "appears_with": {
+   "Mme.Burgon": 2,
+   "Thenardier": 1,
+   "Javert": 1,
+   "Valjean": 1,
+   "Marius": 4,
+   "Mabeuf": 1,
+   "Enjolras": 7,
+   "Combeferre": 6,
+   "Prouvaire": 1,
+   "Feuilly": 2,
+   "Courfeyrac": 7,
+   "Bahorel": 5,
+   "Bossuet": 5,
+   "Joly": 3,
+   "Grantaire": 1,
+   "Gueulemer": 1,
+   "Babet": 1,
+   "Montparnasse": 1,
+   "Child1": 2,
+   "Child2": 2,
+   "Brujon": 1,
+   "Mme.Hucheloup": 1
+  }
+ },
+ "Gillenormand": {
+  "group": 5,
+  "appears_with": {
+   "Cosette": 3,
+   "Valjean": 2,
+   "Magnon": 1,
+   "Mlle.Gillenormand": 9,
+   "Lt.Gillenormand": 1,
+   "Marius": 12,
+   "BaronessT": 1
+  }
+ },
+ "Magnon": {
+  "group": 5,
+  "appears_with": {
+   "Gillenormand": 1,
+   "Mme.Thenardier": 1
+  }
+ },
+ "Mlle.Gillenormand": {
+  "group": 5,
+  "appears_with": {
+   "Gillenormand": 9,
+   "Cosette": 2,
+   "Valjean": 2,
+   "Mme.Pontmercy": 1,
+   "Mlle.Vaubois": 1,
+   "Lt.Gillenormand": 2,
+   "Marius": 6
+  }
+ },
+ "Mme.Pontmercy": {
+  "group": 5,
+  "appears_with": {
+   "Mlle.Gillenormand": 1,
+   "Pontmercy": 1
+  }
+ },
+ "Mlle.Vaubois": {
+  "group": 5,
+  "appears_with": {
+   "Mlle.Gillenormand": 1
+  }
+ },
+ "Lt.Gillenormand": {
+  "group": 5,
+  "appears_with": {
+   "Mlle.Gillenormand": 2,
+   "Gillenormand": 1,
+   "Cosette": 1,
+   "Marius": 1
+  }
+ },
+ "Marius": {
+  "group": 8,
+  "appears_with": {
+   "Mlle.Gillenormand": 6,
+   "Gillenormand": 12,
+   "Pontmercy": 1,
+   "Lt.Gillenormand": 1,
+   "Cosette": 21,
+   "Valjean": 19,
+   "Tholomyes": 1,
+   "Thenardier": 2,
+   "Eponine": 5,
+   "Gavroche": 4,
+   "BaronessT": 1,
+   "Mabeuf": 1,
+   "Enjolras": 7,
+   "Combeferre": 5,
+   "Feuilly": 1,
+   "Courfeyrac": 9,
+   "Bahorel": 1,
+   "Bossuet": 5,
+   "Joly": 2
+  }
+ },
+ "BaronessT": {
+  "group": 5,
+  "appears_with": {
+   "Gillenormand": 1,
+   "Marius": 1
+  }
+ },
+ "Mabeuf": {
+  "group": 8,
+  "appears_with": {
+   "Marius": 1,
+   "Eponine": 1,
+   "Gavroche": 1,
+   "Enjolras": 1,
+   "Combeferre": 2,
+   "Feuilly": 1,
+   "Courfeyrac": 2,
+   "Bahorel": 2,
+   "Bossuet": 1,
+   "Joly": 1,
+   "MotherPlutarch": 3
+  }
+ },
+ "Enjolras": {
+  "group": 8,
+  "appears_with": {
+   "Marius": 7,
+   "Gavroche": 7,
+   "Javert": 6,
+   "Mabeuf": 1,
+   "Valjean": 4,
+   "Combeferre": 15,
+   "Prouvaire": 4,
+   "Feuilly": 6,
+   "Courfeyrac": 17,
+   "Bahorel": 4,
+   "Bossuet": 10,
+   "Joly": 5,
+   "Grantaire": 3,
+   "Claquesous": 1,
+   "Mme.Hucheloup": 1
+  }
+ },
+ "Combeferre": {
+  "group": 8,
+  "appears_with": {
+   "Enjolras": 15,
+   "Marius": 5,
+   "Gavroche": 6,
+   "Mabeuf": 2,
+   "Prouvaire": 2,
+   "Feuilly": 5,
+   "Courfeyrac": 13,
+   "Bahorel": 5,
+   "Bossuet": 9,
+   "Joly": 5,
+   "Grantaire": 1
+  }
+ },
+ "Prouvaire": {
+  "group": 8,
+  "appears_with": {
+   "Gavroche": 1,
+   "Enjolras": 4,
+   "Combeferre": 2,
+   "Feuilly": 2,
+   "Courfeyrac": 3,
+   "Bahorel": 2,
+   "Bossuet": 2,
+   "Joly": 2,
+   "Grantaire": 1
+  }
+ },
+ "Feuilly": {
+  "group": 8,
+  "appears_with": {
+   "Gavroche": 2,
+   "Enjolras": 6,
+   "Prouvaire": 2,
+   "Combeferre": 5,
+   "Mabeuf": 1,
+   "Marius": 1,
+   "Courfeyrac": 6,
+   "Bahorel": 3,
+   "Bossuet": 6,
+   "Joly": 5,
+   "Grantaire": 1
+  }
+ },
+ "Courfeyrac": {
+  "group": 8,
+  "appears_with": {
+   "Marius": 9,
+   "Enjolras": 17,
+   "Combeferre": 13,
+   "Gavroche": 7,
+   "Mabeuf": 2,
+   "Eponine": 1,
+   "Feuilly": 6,
+   "Prouvaire": 3,
+   "Bahorel": 6,
+   "Bossuet": 12,
+   "Joly": 5,
+   "Grantaire": 2,
+   "Mme.Hucheloup": 1
+  }
+ },
+ "Bahorel": {
+  "group": 8,
+  "appears_with": {
+   "Combeferre": 5,
+   "Gavroche": 5,
+   "Courfeyrac": 6,
+   "Mabeuf": 2,
+   "Enjolras": 4,
+   "Feuilly": 3,
+   "Prouvaire": 2,
+   "Marius": 1,
+   "Bossuet": 4,
+   "Joly": 5,
+   "Grantaire": 1,
+   "Mme.Hucheloup": 1
+  }
+ },
+ "Bossuet": {
+  "group": 8,
+  "appears_with": {
+   "Marius": 5,
+   "Courfeyrac": 12,
+   "Gavroche": 5,
+   "Bahorel": 4,
+   "Enjolras": 10,
+   "Feuilly": 6,
+   "Prouvaire": 2,
+   "Combeferre": 9,
+   "Mabeuf": 1,
+   "Valjean": 1,
+   "Joly": 7,
+   "Grantaire": 3,
+   "Mme.Hucheloup": 1
+  }
+ },
+ "Joly": {
+  "group": 8,
+  "appears_with": {
+   "Bahorel": 5,
+   "Bossuet": 7,
+   "Gavroche": 3,
+   "Courfeyrac": 5,
+   "Enjolras": 5,
+   "Feuilly": 5,
+   "Prouvaire": 2,
+   "Combeferre": 5,
+   "Mabeuf": 1,
+   "Marius": 2,
+   "Grantaire": 2,
+   "Mme.Hucheloup": 1
+  }
+ },
+ "Grantaire": {
+  "group": 8,
+  "appears_with": {
+   "Bossuet": 3,
+   "Enjolras": 3,
+   "Combeferre": 1,
+   "Courfeyrac": 2,
+   "Joly": 2,
+   "Gavroche": 1,
+   "Bahorel": 1,
+   "Feuilly": 1,
+   "Prouvaire": 1,
+   "Mme.Hucheloup": 1
+  }
+ },
+ "MotherPlutarch": {
+  "group": 9,
+  "appears_with": {
+   "Mabeuf": 3
+  }
+ },
+ "Gueulemer": {
+  "group": 4,
+  "appears_with": {
+   "Thenardier": 5,
+   "Valjean": 1,
+   "Mme.Thenardier": 1,
+   "Javert": 1,
+   "Gavroche": 1,
+   "Eponine": 1,
+   "Babet": 6,
+   "Claquesous": 4,
+   "Montparnasse": 2,
+   "Brujon": 3
+  }
+ },
+ "Babet": {
+  "group": 4,
+  "appears_with": {
+   "Thenardier": 6,
+   "Gueulemer": 6,
+   "Valjean": 1,
+   "Mme.Thenardier": 1,
+   "Javert": 2,
+   "Gavroche": 1,
+   "Eponine": 1,
+   "Claquesous": 4,
+   "Montparnasse": 2,
+   "Brujon": 3
+  }
+ },
+ "Claquesous": {
+  "group": 4,
+  "appears_with": {
+   "Thenardier": 4,
+   "Babet": 4,
+   "Gueulemer": 4,
+   "Valjean": 1,
+   "Mme.Thenardier": 1,
+   "Javert": 1,
+   "Eponine": 1,
+   "Enjolras": 1,
+   "Montparnasse": 2,
+   "Brujon": 1
+  }
+ },
+ "Montparnasse": {
+  "group": 4,
+  "appears_with": {
+   "Javert": 1,
+   "Babet": 2,
+   "Gueulemer": 2,
+   "Claquesous": 2,
+   "Valjean": 1,
+   "Gavroche": 1,
+   "Eponine": 1,
+   "Thenardier": 1,
+   "Brujon": 1
+  }
+ },
+ "Toussaint": {
+  "group": 5,
+  "appears_with": {
+   "Cosette": 2,
+   "Javert": 1,
+   "Valjean": 1
+  }
+ },
+ "Child1": {
+  "group": 10,
+  "appears_with": {
+   "Gavroche": 2,
+   "Child2": 3
+  }
+ },
+ "Child2": {
+  "group": 10,
+  "appears_with": {
+   "Gavroche": 2,
+   "Child1": 3
+  }
+ },
+ "Brujon": {
+  "group": 4,
+  "appears_with": {
+   "Babet": 3,
+   "Gueulemer": 3,
+   "Thenardier": 3,
+   "Gavroche": 1,
+   "Eponine": 1,
+   "Claquesous": 1,
+   "Montparnasse": 1
+  }
+ },
+ "Mme.Hucheloup": {
+  "group": 8,
+  "appears_with": {
+   "Bossuet": 1,
+   "Joly": 1,
+   "Grantaire": 1,
+   "Bahorel": 1,
+   "Courfeyrac": 1,
+   "Gavroche": 1,
+   "Enjolras": 1
+  }
+ }
+}
