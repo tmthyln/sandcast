@@ -5,13 +5,13 @@
   "type": "module",
   "license": "MIT",
   "author": "{{AUTHOR}}",
-  "homepage": "{{REPO_URL}}#readme",
+  "homepage": "https://github.com/tmthyln/sandcast#readme",
   "repository": {
     "type": "git",
-    "url": "git+{{REPO_URL}}.git"
+    "url": "git+https://github.com/tmthyln/sandcast.git"
   },
   "bugs": {
-    "url": "{{REPO_URL}}/issues"
+    "url": "https://github.com/tmthyln/sandcast/issues"
   },
   "keywords": [
     "agent",
