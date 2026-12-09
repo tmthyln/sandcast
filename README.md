@@ -5,7 +5,7 @@ it already knows, all running over named datasets ("handles"):
 
 | lang  | what it is | engine |
 |-------|------------|--------|
-| `sql` | one DuckDB query (`SELECT` / `WITH` / `FROM` …) — joins, window functions, `GROUP BY ALL`, structs/lists for nested JSON | DuckDB-WASM (synchronous build) |
+| `sql` | one DuckDB query (`SELECT` / `WITH` / `FROM` …) — joins, window functions, `GROUP BY ALL`, structs/lists for nested JSON — or `DESCRIBE` / `SUMMARIZE` / `SHOW` of a handle or query | DuckDB-WASM (synchronous build) |
 | `jq`  | a jq 1.8 filter; other handles are available as `$name` | jq-wasm |
 | `sh`  | a pipeline of built-ins over handles-as-files: `cat head tail cut grep sed sort uniq wc tr jq sql seq nl tac rev column paste tee echo printf ls describe`, with `\| ; && \|\| > >>` | our own parser + commands, RE2 regexes |
 
@@ -115,7 +115,10 @@ interpreter is locked down:
   `allowed_directories=['/sp/']` (our own ingestion only), extension autoload/autoinstall off,
   memory limit, single thread, then `lock_configuration=true`. Agent SQL must be exactly one
   query (checked with DuckDB's tokenizer), which is then wrapped in `CREATE TABLE … AS`, so no
-  DDL/DML/`COPY`/`ATTACH`/`INSTALL`/`SET`/`PRAGMA`.
+  DDL/DML/`COPY`/`ATTACH`/`INSTALL`/`SET`/`PRAGMA`. The read-only `DESCRIBE`, `SUMMARIZE` and
+  `SHOW <name>` are also accepted, wrapped as `CREATE TABLE … AS FROM (…)`; DuckDB's parser
+  allows only a table name or a query inside them. Catalog listings (`SHOW TABLES`, bare
+  `DESCRIBE`) are rejected in favour of `ls`, since they'd expose internal tables.
 - **jq.** jq-wasm has an isolated in-memory filesystem; flags are allowlisted (no `--rawfile`,
   `--slurpfile`, `-f`, `-L`), and `import`/`include` are rejected.
 - **sh.** Not a real shell: no expansion of any kind (variables, globs, command substitution,

@@ -13,6 +13,14 @@ const TOKEN = { IDENTIFIER: 0, STRING: 2, OPERATOR: 3, KEYWORD: 4, COMMENT: 5 } 
 
 const QUERY_STARTS = new Set(['select', 'with', 'from', 'values', 'table', 'pivot', 'unpivot', '(']);
 
+/**
+ * Read-only inspection statements. DuckDB only accepts them as a subquery (`FROM (DESCRIBE x)`),
+ * and its parser rejects anything but a table name or a query inside them.
+ */
+const INSPECT_STARTS = new Set(['describe', 'summarize', 'show']);
+/** Catalog listings: these would expose internal tables and miss handles not yet in DuckDB. */
+const CATALOG_LISTINGS = new Set(['tables', 'all', 'databases', 'schemas']);
+
 export const quoteIdent = (name: string) => '"' + name.replace(/"/g, '""') + '"';
 
 export class Sql {
@@ -72,8 +80,9 @@ export class Sql {
   // ------------------------------------------------------------ queries
 
   /**
-   * Validate that `program` is exactly one read-only query, and return the identifiers it
-   * mentions (used to materialise handles lazily).
+   * Validate that `program` is exactly one read-only query (or a DESCRIBE / SUMMARIZE / SHOW of a
+   * handle or query), and return it in a form that can follow `CREATE TABLE … AS`, plus the
+   * identifiers it mentions (used to materialise handles lazily).
    */
   analyze(program: string): { query: string; identifiers: Set<string> } {
     const toks = this.db.tokenize(program);
@@ -98,10 +107,19 @@ export class Sql {
     const first = significant[0];
     const firstWord = first === undefined ? '' : texts[first].toLowerCase().replace(/^\((.*)$/, '(');
     const head = firstWord.startsWith('(') ? '(' : firstWord.split(/\s/)[0];
-    if (!QUERY_STARTS.has(head)) {
+    const inspect = INSPECT_STARTS.has(head);
+    if (inspect) {
+      const target = significant[1] === undefined ? '' : texts[significant[1]].toLowerCase();
+      if (target === '' || target.startsWith(';') || CATALOG_LISTINGS.has(target)) {
+        throw new SandcastError(
+          `${head.toUpperCase()} needs a handle or a query here`,
+          'Use sh "ls" to list handles, or e.g. DESCRIBE orders / SUMMARIZE orders.',
+        );
+      }
+    } else if (!QUERY_STARTS.has(head)) {
       throw new SandcastError(
         `only queries are allowed (got ${JSON.stringify(head.toUpperCase() || 'empty program')})`,
-        'Use SELECT / WITH / FROM. Results are saved as new handles, so CREATE, INSERT, COPY etc. are not needed.',
+        'Use SELECT / WITH / FROM, or DESCRIBE / SUMMARIZE / SHOW <handle>. Results are saved as new handles, so CREATE, INSERT, COPY etc. are not needed.',
       );
     }
     const identifiers = new Set<string>();
@@ -111,7 +129,9 @@ export class Sql {
         if (m) identifiers.add(m[1] !== undefined ? m[1].replace(/""/g, '"') : m[2]);
       }
     }
-    return { query: program.slice(0, end), identifiers };
+    const query = program.slice(0, end);
+    // The newline keeps a trailing `--` comment from swallowing the closing parenthesis.
+    return { query: inspect ? `FROM (${query}\n)` : query, identifiers };
   }
 
   /** Run a validated query, saving the result as table `name`. */

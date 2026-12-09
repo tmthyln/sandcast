@@ -82,6 +82,21 @@ describe('sql', () => {
     const missing = err({ lang: 'sql', program: 'SELECT * FROM ordrs' });
     expect(missing.hint).toMatch(/Did you mean orders\?/);
   });
+  it('supports read-only inspection statements', () => {
+    const rows = (program: string) => e.export(ok({ lang: 'sql', program }).handle.name, 'rows') as Record<string, unknown>[];
+    expect(rows('DESCRIBE orders').map((r) => r.column_type)).toEqual(['BIGINT', 'VARCHAR', 'VARCHAR', 'DOUBLE', 'DATE']);
+    expect(rows('SHOW orders')).toHaveLength(5);
+    const stats = rows('SUMMARIZE orders');
+    expect(stats).toHaveLength(5);
+    expect(Object.keys(stats[0])).toEqual(expect.arrayContaining(['min', 'max', 'null_percentage']));
+    // of a query, of a lazily materialised JSON handle, with a trailing comment or semicolon
+    expect(rows('SUMMARIZE SELECT amount FROM orders WHERE amount > 0')).toHaveLength(1);
+    expect(rows('DESCRIBE events').length).toBeGreaterThan(0);
+    expect(rows('DESCRIBE orders -- columns')).toHaveLength(5);
+    expect(rows('describe orders;')).toHaveLength(5);
+    // and inside a shell pipeline
+    expect(sh('cat orders | sql "SUMMARIZE stdin" | wc -l').trim()).not.toBe('0');
+  });
 });
 
 describe('sql sandbox', () => {
@@ -101,8 +116,25 @@ describe('sql sandbox', () => {
     'SET enable_external_access=true',
     "PRAGMA version",
     'CREATE TABLE t AS SELECT 1',
+    'EXPLAIN SELECT * FROM orders',
   ])('allows only queries: %s', (program) => {
     expect(err({ lang: 'sql', program }).error).toMatch(/only queries are allowed/);
+  });
+  it.each(['SHOW TABLES', 'SHOW ALL TABLES', 'SHOW DATABASES', 'DESCRIBE', 'DESCRIBE;', 'SUMMARIZE'])(
+    'points catalog listings at ls: %s',
+    (program) => {
+      const r = err({ lang: 'sql', program });
+      expect(r.error).toMatch(/needs a handle or a query/);
+      expect(r.hint).toMatch(/ls/);
+    },
+  );
+  it('rejects statements smuggled into inspection statements', () => {
+    const before = e.list().find((h) => h.name === 'orders')!.size;
+    err({ lang: 'sql', program: 'DESCRIBE INSERT INTO orders VALUES (99)' });
+    err({ lang: 'sql', program: "SUMMARIZE COPY orders TO '/sp/x.csv'" });
+    expect(err({ lang: 'sql', program: 'DESCRIBE orders; DROP TABLE orders' }).error).toMatch(/one SQL statement/);
+    expect(err({ lang: 'sql', program: 'SHOW orders); DROP TABLE orders; --' }).error).toMatch(/one SQL statement/);
+    expect(e.list().find((h) => h.name === 'orders')!.size).toBe(before);
   });
   it('rejects multiple statements, including after a query', () => {
     expect(err({ lang: 'sql', program: 'SELECT 1; DROP TABLE orders' }).error).toMatch(/one SQL statement/);

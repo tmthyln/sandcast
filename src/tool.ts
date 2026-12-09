@@ -8,7 +8,7 @@ export const TOOL_NAME = 'sandcast';
 
 export const TOOL_DESCRIPTION = `Run a data program in a sandbox over named datasets ("handles"). Pick a language:
 
-sql: one DuckDB SQL query (SELECT / WITH / FROM ...). Handles are tables: SELECT * FROM orders. Full DuckDB dialect: joins, GROUP BY ALL, window functions, QUALIFY, PIVOT, regexp_matches/regexp_extract, strftime, list and struct functions, SELECT * EXCLUDE (...), USING SAMPLE. JSON handles become tables of their array elements; nested objects are STRUCTs (col.field) and arrays are LISTs (unnest(col)). No DDL or DML: the result is saved for you.
+sql: one DuckDB SQL query (SELECT / WITH / FROM ...). Handles are tables: SELECT * FROM orders. Full DuckDB dialect: joins, GROUP BY ALL, window functions, QUALIFY, PIVOT, regexp_matches/regexp_extract, strftime, list and struct functions, SELECT * EXCLUDE (...), USING SAMPLE. JSON handles become tables of their array elements; nested objects are STRUCTs (col.field) and arrays are LISTs (unnest(col)). DESCRIBE / SUMMARIZE / SHOW name (or a query) give column types and per-column stats. No DDL or DML: the result is saved for you.
 
 jq: a jq 1.8 filter. Set input to the handle to read (omit it for null input). Any handle can also be referenced as $name inside the filter. Table handles read as an array of row objects. Optional flags such as ["-r"] or ["--arg", "k", "v"].
 

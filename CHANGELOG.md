@@ -7,6 +7,12 @@ contain breaking changes.
 
 ## [Unreleased]
 
+### Added
+
+- `sql` accepts the read-only `DESCRIBE`, `SUMMARIZE` and `SHOW` of a handle or a query, for
+  column types and per-column statistics (min, max, approximate distinct count, quartiles,
+  null percentage). Catalog listings such as `SHOW TABLES` are rejected with a hint to use `ls`.
+
 ## [0.0.1] - 2026-12-08
 
 ### Added
