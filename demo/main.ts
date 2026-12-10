@@ -1,6 +1,7 @@
 import { Sandcast, formatResult, sandcastTool, type Lang, type RunRequest } from '../src/index.ts';
 import { CHARTS, chartToolDefs, runChart } from './charts/index.ts';
 import { DATASETS } from './datasets/index.ts';
+import { Inspector } from './inspect.ts';
 import { QUESTIONS, type Question } from './questions.ts';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -12,6 +13,7 @@ const program = $<HTMLTextAreaElement>('program');
 const files = import.meta.glob('./datasets/data/*', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
 
 let lang: Lang = 'sql';
+let inspector: Inspector | undefined;
 const drafts: Record<Lang, string> = {
   sql: "SELECT region, segment, count(*) AS orders, any_value(amount) AS example_amount\nFROM orders\nGROUP BY ALL\nORDER BY region, orders DESC",
   jq: 'to_entries | map({country: .key, region: .value.region, pop_2005: .value.population["2005"]}) | .[:10]',
@@ -48,6 +50,11 @@ function show(text: string, isError: boolean) {
 function setView(v: string) {
   for (const b of document.querySelectorAll<HTMLButtonElement>('nav.views button')) b.setAttribute('aria-selected', String(b.dataset.target === v));
   for (const el of document.querySelectorAll<HTMLElement>('[data-view]')) el.hidden = el.dataset.view !== v;
+  if (v === 'data') inspector?.render();
+}
+
+function markSelected(name?: string) {
+  for (const li of $('handles').children) li.setAttribute('aria-current', String((li as HTMLElement).dataset.name === name));
 }
 
 async function refreshHandles(sp: Sandcast) {
@@ -58,10 +65,13 @@ async function refreshHandles(sp: Sandcast) {
     const size = h.kind === 'table' ? `${h.size} rows` : h.kind === 'json' ? `${h.size} items` : `${h.size} lines`;
     li.innerHTML = `<span class="name"></span><span class="kind">${h.kind}</span><span class="meta">${size}</span>`;
     li.querySelector('.name')!.textContent = h.name;
+    li.dataset.name = h.name;
     li.title = DATASETS.find((d) => d.handle === h.name)?.description ?? h.shape ?? h.columns?.map((c) => `${c.name} ${c.type}`).join(', ') ?? '';
-    li.onclick = async () => { setView('run'); show(await sp.describe(h.name), false); };
+    li.onclick = () => { setView('data'); inspector?.open(h); };
     return li;
   }));
+  inspector?.sync(list);
+  markSelected(inspector?.current);
   const sel = $<HTMLSelectElement>('jq-input');
   const cur = sel.value;
   sel.replaceChildren(new Option('(none: -n)', ''), ...list.map((h) => new Option(h.name, h.name)));
@@ -175,6 +185,7 @@ async function main() {
     const r = await sp.load(d.handle, d.format === 'json' ? JSON.parse(text) : text, { format: d.format });
     if (!r.ok) throw new Error(`loading ${d.handle}: ${r.error}`);
   }
+  inspector = new Inspector(sp, markSelected);
   status.textContent = `ready in ${Math.round(performance.now() - t0)} ms`;
   await refreshHandles(sp);
   setupCharts(sp);

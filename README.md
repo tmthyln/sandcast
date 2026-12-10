@@ -163,7 +163,7 @@ alias for DuckDB's synchronous browser build (not in its exports map); see
 
 ## Playground
 
-`npm run dev` opens the playground. It has three tabs:
+`npm run dev` opens the playground. It has four tabs:
 
 - **sandcast**: run programs over the loaded handles.
 - **Chart tools**: 24 agent tools modeled on d3 gallery charts (stacked, grouped and diverging
@@ -172,6 +172,9 @@ alias for DuckDB's synchronous browser build (not in its exports map); see
   parallel coordinates, treemap, Sankey, chord and force-directed graph). Each draws a handle
   and returns an image.
 - **Questions**: 20 questions, each with a reference solution: sandcast calls, then chart calls.
+- **Inspect data**: the full contents of a handle (click one in the list), as a sortable,
+  filterable table or as raw text, next to the bounded `describe` view the agent gets. This is
+  for the person running the playground; agents only ever see summaries and previews.
 
 Each chart tool takes a handle and column names and draws exactly one mark per row. It never
 aggregates, pivots or parses: that work belongs in sandcast. When the input has the wrong

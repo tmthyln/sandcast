@@ -77,6 +77,19 @@
     .step .label { font: 600 12px var(--mono); color: var(--muted); }
     .step pre.prog { background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
     .chip { font: 11px var(--mono); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; color: var(--muted); }
+    ul.handles li[aria-current=true] { background: var(--code-bg); outline: 1px solid var(--accent); }
+    .inspect-title { font: 600 15px var(--mono); }
+    .data-wrap { overflow: auto; max-height: 70vh; border: 1px solid var(--line); border-radius: 6px; background: var(--code-bg); }
+    table.data { border-collapse: collapse; font: 12px/1.4 var(--mono); min-width: 100%; }
+    table.data th, table.data td { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; white-space: pre; max-width: 480px; overflow: hidden; text-overflow: ellipsis; }
+    table.data th { position: sticky; top: 0; background: var(--panel); cursor: pointer; user-select: none; z-index: 1; }
+    table.data th .ctype { display: block; font-weight: 400; font-size: 10.5px; color: var(--muted); }
+    table.data td.num { text-align: right; }
+    table.data td.rn, table.data th.rn { color: var(--muted); text-align: right; cursor: default; }
+    table.data .null { color: var(--muted); font-style: italic; }
+    table.data tr:hover td { background: var(--panel); }
+    pre.raw { padding: 8px 10px; white-space: pre; word-break: normal; }
+    pre.raw .ln { color: var(--muted); user-select: none; display: inline-block; text-align: right; margin-right: 12px; }
   </style>
 </head>
 <body>
@@ -89,13 +102,14 @@
     <button role="tab" data-target="run" aria-selected="true">sandcast</button>
     <button role="tab" data-target="charts" aria-selected="false">Chart tools</button>
     <button role="tab" data-target="questions" aria-selected="false">Questions</button>
+    <button role="tab" data-target="data" aria-selected="false">Inspect data</button>
   </nav>
   <main>
     <div class="stack">
       <section>
         <h2>Handles</h2>
         <ul class="handles" id="handles"></ul>
-        <p class="hint">Click a handle to describe it. The playground datasets are deliberately awkward: see the Questions tab.</p>
+        <p class="hint">Click a handle to inspect its full data. The playground datasets are deliberately awkward: see the Questions tab.</p>
       </section>
       <section>
         <h2>Load data</h2>
@@ -173,6 +187,36 @@
         <h2>Example questions</h2>
         <p class="hint" style="margin-top:0">Each needs both a transformation in sandcast and a chart to answer well. Pick one to see its reference solution.</p>
         <ul class="qlist" id="qlist"></ul>
+      </section>
+    </div>
+    <div class="stack" data-view="data" hidden>
+      <section>
+        <div class="row" style="margin-bottom:8px">
+          <span class="inspect-title" id="ins-name">no handle selected</span>
+          <span class="kind" id="ins-kind" hidden></span>
+          <span class="hint" id="ins-meta"></span>
+          <span class="spacer"></span>
+          <div class="tabs" id="ins-mode" role="group" aria-label="View as">
+            <button data-mode="table" aria-pressed="true">table</button>
+            <button data-mode="raw" aria-pressed="false">raw</button>
+          </div>
+          <button class="ghost" id="ins-download" disabled>Download</button>
+        </div>
+        <p class="hint" style="margin:0 0 8px">Only you see this view. The agent never gets the full data, only the bounded summaries and previews shown under &ldquo;What the agent sees&rdquo;.</p>
+        <div class="row" style="margin-bottom:8px">
+          <input type="text" id="ins-filter" placeholder="filter (substring, case-insensitive)" style="width:260px" />
+          <span class="spacer"></span>
+          <span class="hint" id="ins-range"></span>
+          <button class="ghost" id="ins-prev">&larr;</button>
+          <button class="ghost" id="ins-next">&rarr;</button>
+        </div>
+        <div class="data-wrap" id="ins-body"><pre class="raw hint">Click a handle on the left to inspect it.</pre></div>
+      </section>
+      <section>
+        <details id="ins-agent-wrap">
+          <summary>What the agent sees (describe)</summary>
+          <pre id="ins-agent" style="margin-top:8px"></pre>
+        </details>
       </section>
     </div>
   </main>

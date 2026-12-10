@@ -15,6 +15,8 @@ contain breaking changes.
 - Playground: 24 chart tools modeled on the d3 gallery, 15 deliberately awkward datasets, and
   20 example questions with reference solutions, plus a Node harness for driving them as an
   agent. None of this ships in the package.
+- Playground: an Inspect data tab that shows a handle's full contents as a sortable,
+  filterable table or raw text, with a download, for checking what the agent can't see.
 
 ### Changed
 
