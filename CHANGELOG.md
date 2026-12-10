@@ -7,6 +7,8 @@ contain breaking changes.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-09
+
 ### Added
 
 - `sql` accepts the read-only `DESCRIBE`, `SUMMARIZE` and `SHOW` of a handle or a query, for
@@ -25,6 +27,11 @@ contain breaking changes.
 - JSON shapes collapse objects used as maps (many keys with same-shaped values) to one entry,
   e.g. `{62 keys like "Afghanistan", "Argentina", …: {...}}`.
 - Handle summaries list at most 16 columns of very wide tables.
+- Table previews round floats to 6 significant digits (the handle keeps full precision), and a
+  single-column preview, such as log lines, shows up to 240 characters per row instead of 48.
+- The tool description covers `PIVOT`/`UNPIVOT` as top-level statements, text handles as
+  `line` tables, `DESCRIBE`/`SUMMARIZE`/`SHOW`, quoting identifiers that are keywords, and
+  reshaping nested JSON with jq.
 
 ## [0.0.1] - 2026-12-08
 

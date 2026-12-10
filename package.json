@@ -1,6 +1,6 @@
 {
   "name": "sandcast",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Sandboxed in-browser data manipulation for agents: SQL, jq and a shell-style pipeline over CSV/JSON, with no arbitrary code execution.",
   "type": "module",
   "license": "MIT",

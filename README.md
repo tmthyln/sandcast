@@ -60,14 +60,14 @@ npm ci && npm pack     # runs the build via `prepack`; writes sandcast-<version>
 dependencies, npm needs no registry and no cache:
 
 ```bash
-npm install ./sandcast-0.0.1.tgz --offline
+npm install ./sandcast-0.1.0.tgz --offline
 ```
 
 **Private npm mirror** (Verdaccio, Artifactory, Nexus, …). Publish the tarball once, then
 install by name as usual:
 
 ```bash
-npm publish ./sandcast-0.0.1.tgz --registry https://npm.internal.example/
+npm publish ./sandcast-0.1.0.tgz --registry https://npm.internal.example/
 npm install sandcast --registry https://npm.internal.example/
 ```
 
