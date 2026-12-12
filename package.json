@@ -56,9 +56,13 @@
     "build": "node scripts/build.mjs",
     "prepack": "npm run build",
     "test": "vitest run",
+    "test:parity": "vitest run test/parity",
+    "test:parity:record": "PARITY_RECORD=1 vitest run test/parity",
     "test:dist": "node scripts/smoke-dist.mjs",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "node scripts/check-publish.mjs"
+    "prepublishOnly": "node scripts/check-publish.mjs",
+    "build:site": "vite build --config demo/vite.config.ts",
+    "deploy:site": "npm run build:site && wrangler deploy"
   },
   "devDependencies": {
     "@duckdb/duckdb-wasm": "^1.32.0",
@@ -75,6 +79,7 @@
     "re2js": "^2.9.1",
     "typescript": "^5.9.3",
     "vite": "^8.3.7",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.0",
+    "wrangler": "^4.169.1"
   }
 }

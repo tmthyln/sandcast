@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // The hosted playground (demo/), served by Workers Static Assets. Everything runs in the
+  // browser, so there is no Worker script. Build and deploy with `npm run deploy:site`.
+  "name": "sandcast",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "sandcast.timothylin.me", "custom_domain": true }],
+  "assets": { "directory": "./site/" },
+  "observability": { "enabled": true }
+}
