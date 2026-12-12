@@ -1,0 +1,2342 @@
+{
+ "cat -n nonl": {
+  "stdout": "     1\tfirst\n     2\tsecond\n     3\tlast",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat -n words": {
+  "stdout": "     1\tbanana\n     2\tApple\n     3\tcherry\n     4\tapple\n     5\tBanana\n     6\t_under\n     7\t10 apples\n     8\t2 pears\n     9\t\n    10\t  indented\n    11\tzeta\n    12\tbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat < words | head -2": {
+  "stdout": "banana\nApple\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat ctl | tr \"[:print:]\" x": {
+  "stdout": "x\tx\u0001x\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat ctl | tr -d \"[:cntrl:]\"": {
+  "stdout": "abc",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat dupes | tr -s a": {
+  "stdout": "a\na\nb\nA\na\nc  x\nc  x\nd y\ne y\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat jsonl | jq -c .": {
+  "stdout": "{\"t\":\"login\",\"u\":\"alice\"}\n{\"t\":\"buy\",\"u\":\"alice\",\"amt\":20}\n{\"t\":\"login\",\"u\":\"bob\"}\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat mixed | tr \"\\t\" ,": {
+  "stdout": "Hello World\nhello world\nHELLO,WORLD\n  trailing  \n\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat mixed | tr -ds l \" \"": {
+  "stdout": "Heo Word\nheo word\nHELLO\tWORLD\n traiing \n\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat mixed | tr -s \" \"": {
+  "stdout": "Hello World\nhello world\nHELLO\tWORLD\n trailing \n\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat mixed | tr -s \"[:space:]\"": {
+  "stdout": "Hello World\nhello world\nHELLO\tWORLD\n trailing \n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat n*": {
+  "stdout": "first\nsecond\nlast10\n9\n-3\n2.5\n1e3\n+4\n abc\n\n007\n-0\n.5\n1,234\n-1.5e-2\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat nonl": {
+  "stdout": "first\nsecond\nlast",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat nonl words": {
+  "stdout": "first\nsecond\nlastbanana\nApple\ncherry\napple\nBanana\n_under\n10 apples\n2 pears\n\n  indented\nzeta\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat nonl | tr a-z A-Z": {
+  "stdout": "FIRST\nSECOND\nLAST",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat people | paste - -": {
+  "stdout": "id name score\t3 carol 91\n1 alice 88\t2 bob 88\n10 dave 70\t\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat people | paste -d: - - -": {
+  "stdout": "id name score:3 carol 91:1 alice 88\n2 bob 88:10 dave 70:\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat punct | tr -d \"[:punct:]\"": {
+  "stdout": "abcom foobar\nxy zw\nfoo bar\nfoobar foobar\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat words": {
+  "stdout": "banana\nApple\ncherry\napple\nBanana\n_under\n10 apples\n2 pears\n\n  indented\nzeta\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat words nonl": {
+  "stdout": "banana\nApple\ncherry\napple\nBanana\n_under\n10 apples\n2 pears\n\n  indented\nzeta\nbanana\nfirst\nsecond\nlast",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat words | head -3 | tail -1": {
+  "stdout": "cherry\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat words | tee copy | wc -l; cat copy | head -2": {
+  "stdout": "12\nbanana\nApple\n",
+  "code": 0,
+  "failed": false,
+  "changed": {
+   "copy": "banana\nApple\ncherry\napple\nBanana\n_under\n10 apples\n2 pears\n\n  indented\nzeta\nbanana\n"
+  }
+ },
+ "cat words | tr -c \"a-z\\n\" _": {
+  "stdout": "banana\n_pple\ncherry\napple\n_anana\n_under\n___apples\n__pears\n\n__indented\nzeta\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat words | tr -cd \"a-z\\n\"": {
+  "stdout": "banana\npple\ncherry\napple\nanana\nunder\napples\npears\n\nindented\nzeta\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat words | tr -d aeiou": {
+  "stdout": "bnn\nAppl\nchrry\nppl\nBnn\n_ndr\n10 ppls\n2 prs\n\n  ndntd\nzt\nbnn\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat words | tr -s \"[:alpha:]\" x": {
+  "stdout": "x\nx\nx\nx\nx\n_x\n10 x\n2 x\n\n  x\nx\nx\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat words | tr -s a-z": {
+  "stdout": "banana\nAple\nchery\naple\nBanana\n_under\n10 aples\n2 pears\n\n  indented\nzeta\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat words | tr -t abc xy": {
+  "stdout": "yxnxnx\nApple\ncherry\nxpple\nBxnxnx\n_under\n10 xpples\n2 pexrs\n\n  indented\nzetx\nyxnxnx\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat words | tr [:lower:] [:upper:]": {
+  "stdout": "BANANA\nAPPLE\nCHERRY\nAPPLE\nBANANA\n_UNDER\n10 APPLES\n2 PEARS\n\n  INDENTED\nZETA\nBANANA\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat words | tr a-z A-Z": {
+  "stdout": "BANANA\nAPPLE\nCHERRY\nAPPLE\nBANANA\n_UNDER\n10 APPLES\n2 PEARS\n\n  INDENTED\nZETA\nBANANA\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat words | tr abc xy": {
+  "stdout": "yxnxnx\nApple\nyherry\nxpple\nBxnxnx\n_under\n10 xpples\n2 pexrs\n\n  indented\nzetx\nyxnxnx\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat words | wc": {
+  "stdout": "     12      13      82\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat words | wc -l": {
+  "stdout": "12\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cat words | wc -lc": {
+  "stdout": "     12      82\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "column -c 30 words": {
+  "stdout": "banana\nApple\ncherry\napple\nBanana\n_under\n10 apples\n2 pears\n  indented\nzeta\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "column -t -s\"\t\" tsv": {
+  "stdout": "a  b  c\n1     3\nx  y  \n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "column -t -s, -o \" | \" csv": {
+  "stdout": "id | customer | region | amount\n1  | alice    | west   | 120.50\n2  | bob      | east   | 35.00\n3  | carol    | west   | 410.25\n4  | alice    | west   | 15.75\n5  | dave     | north  | 99.99\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "column -t -s, csv": {
+  "stdout": "id  customer  region  amount\n1   alice     west    120.50\n2   bob       east    35.00\n3   carol     west    410.25\n4   alice     west    15.75\n5   dave      north   99.99\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "column -t mixed": {
+  "stdout": "Hello     World\nhello     world\nHELLO     WORLD\ntrailing  \n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "column -t padded": {
+  "stdout": "b  2\na  10\nc  1\nd  x\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "column -t people": {
+  "stdout": "id  name   score\n3   carol  91\n1   alice  88\n2   bob    88\n10  dave   70\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "column -x words": {
+  "stdout": "banana\t\tApple\t\tcherry\t\tapple\t\tBanana\n_under\t\t10 apples\t2 pears\t\t  indented\tzeta\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "column words": {
+  "stdout": "banana\t\tapple\t\t10 apples\tzeta\nApple\t\tBanana\t\t2 pears\t\tbanana\ncherry\t\t_under\t\t  indented\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cut -b1-2 words": {
+  "stdout": "ba\nAp\nch\nap\nBa\n_u\n10\n2 \n\n  \nze\nba\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cut -b1-4 uni": {
+  "stdout": "hél\nnaï\n日�\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cut -c1-2,5- --output-delimiter=: words": {
+  "stdout": "ba:na\nAp:e\nch:ry\nap:e\nBa:na\n_u:er\n10:pples\n2 :ars\n\n  :dented\nze\nba:na\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cut -c1-3 words": {
+  "stdout": "ban\nApp\nche\napp\nBan\n_un\n10 \n2 p\n\n  i\nzet\nban\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cut -c2,4 words": {
+  "stdout": "aa\npl\nhr\npl\naa\nud\n0a\n e\n\n n\nea\naa\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cut -c3- words": {
+  "stdout": "nana\nple\nerry\nple\nnana\nnder\n apples\npears\n\nindented\nta\nnana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cut -d\" \" -f2 people": {
+  "stdout": "name\ncarol\nalice\nbob\ndave\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cut -d, --complement -f2 csv": {
+  "stdout": "id,region,amount\n1,west,120.50\n2,east,35.00\n3,west,410.25\n4,west,15.75\n5,north,99.99\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cut -d, -f-2 csv": {
+  "stdout": "id,customer\n1,alice\n2,bob\n3,carol\n4,alice\n5,dave\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cut -d, -f1 nonl": {
+  "stdout": "first\nsecond\nlast\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cut -d, -f1,3 csv": {
+  "stdout": "id,region\n1,west\n2,east\n3,west\n4,west\n5,north\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cut -d, -f2 csv": {
+  "stdout": "customer\nalice\nbob\ncarol\nalice\ndave\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cut -d, -f2 words": {
+  "stdout": "banana\nApple\ncherry\napple\nBanana\n_under\n10 apples\n2 pears\n\n  indented\nzeta\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cut -d, -f2,4 --output-delimiter=\" | \" csv": {
+  "stdout": "customer | amount\nalice | 120.50\nbob | 35.00\ncarol | 410.25\nalice | 15.75\ndave | 99.99\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cut -d, -f2- csv": {
+  "stdout": "customer,region,amount\nalice,west,120.50\nbob,east,35.00\ncarol,west,410.25\nalice,west,15.75\ndave,north,99.99\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cut -f1,3 tsv": {
+  "stdout": "a\tc\n1\t3\nx\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cut -f2 tsv": {
+  "stdout": "b\n\ny\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "cut -s -d, -f2 words": {
+  "stdout": "",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "echo": {
+  "stdout": "\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "echo \"-n\"": {
+  "stdout": "",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "echo \"a  b\" 'c  d' e\\ f": {
+  "stdout": "a  b c  d e f\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "echo \"a,,b\" | column -t -s,": {
+  "stdout": "a    b\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "echo \"it's\" 'say \"hi\"'": {
+  "stdout": "it's say \"hi\"\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "echo \"quote \\\" inside\" \"back\\\\slash\" \"dollar \\$\"": {
+  "stdout": "quote \" inside back\\slash dollar $\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "echo $'tab\\there' $'nl\\nx' $'\\x41\\101'": {
+  "stdout": "tab\there nl\nx AA\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "echo -- -n": {
+  "stdout": "-- -n\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "echo -E \"a\\tb\"": {
+  "stdout": "a\\tb\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "echo -e \"\\x41\\0102\\e\"": {
+  "stdout": "AB\u001b\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "echo -e \"a\\tb\\nc\"": {
+  "stdout": "a\tb\nc\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "echo -e \"x\\cy\"": {
+  "stdout": "x",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "echo -en \"a\\\\b\"": {
+  "stdout": "a\b",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "echo -n abc": {
+  "stdout": "abc",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "echo -ne": {
+  "stdout": "",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "echo -x": {
+  "stdout": "-x\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "echo a#b # comment": {
+  "stdout": "a#b\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "echo a; echo b && echo c || echo d": {
+  "stdout": "a\nb\nc\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "echo a\\\\b": {
+  "stdout": "a\\b\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "echo hi 1> out; cat out": {
+  "stdout": "hi\n",
+  "code": 0,
+  "failed": false,
+  "changed": {
+   "out": "hi\n"
+  }
+ },
+ "echo hi 1>> out; echo again 1>>out; cat out": {
+  "stdout": "hi\nagain\n",
+  "code": 0,
+  "failed": false,
+  "changed": {
+   "out": "hi\nagain\n"
+  }
+ },
+ "echo line1 \\\n  continued": {
+  "stdout": "line1 continued\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "echo nomatch*": {
+  "stdout": "nomatch*\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "echo one > out; echo two >> out; cat out": {
+  "stdout": "one\ntwo\n",
+  "code": 0,
+  "failed": false,
+  "changed": {
+   "out": "one\ntwo\n"
+  }
+ },
+ "echo x | tee -a log | head -1; tail -2 log": {
+  "stdout": "x\n2024-03-01 10:04:00 INFO  request path=/health ms=1\nx\n",
+  "code": 0,
+  "failed": false,
+  "changed": {
+   "log": "2024-03-01 10:00:01 INFO  server started port=8080\n2024-03-01 10:00:05 WARN  slow request path=/api/users ms=1200\n2024-03-01 10:01:00 ERROR db timeout path=/api/orders\n2024-03-01 10:02:30 INFO  request path=/api/users ms=40\n2024-03-01 10:03:00 ERROR db timeout path=/api/orders\n2024-03-01 10:04:00 INFO  request path=/health ms=1\nx\n"
+  }
+ },
+ "egrep \"^(a|b)\" words": {
+  "stdout": "banana\napple\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "false": {
+  "stdout": "",
+  "code": 1,
+  "failed": false,
+  "changed": {}
+ },
+ "false | true; echo after": {
+  "stdout": "after\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "false || echo recovered; true && echo ok": {
+  "stdout": "recovered\nok\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "fgrep \"@\" punct": {
+  "stdout": "a@b.com foo@bar\n@foo bar\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep \"\" mixed": {
+  "stdout": "Hello World\nhello world\nHELLO\tWORLD\n  trailing  \n\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep \"\\<foo\\>\" punct": {
+  "stdout": "a@b.com foo@bar\n@foo bar\nfoo-bar foobar\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep \"^[[:upper:]]\" words": {
+  "stdout": "Apple\nBanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep \"a.c\" punct": {
+  "stdout": "",
+  "code": 1,
+  "failed": false,
+  "changed": {}
+ },
+ "grep \"a\\{2\\}\" dupes": {
+  "stdout": "",
+  "code": 1,
+  "failed": false,
+  "changed": {}
+ },
+ "grep \"an\\+a\" words": {
+  "stdout": "banana\nBanana\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep \"x\\|z\" punct": {
+  "stdout": "x-y z_w\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -A1 ERROR log": {
+  "stdout": "2024-03-01 10:01:00 ERROR db timeout path=/api/orders\n2024-03-01 10:02:30 INFO  request path=/api/users ms=40\n2024-03-01 10:03:00 ERROR db timeout path=/api/orders\n2024-03-01 10:04:00 INFO  request path=/health ms=1\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -B1 ERROR log": {
+  "stdout": "2024-03-01 10:00:05 WARN  slow request path=/api/users ms=1200\n2024-03-01 10:01:00 ERROR db timeout path=/api/orders\n2024-03-01 10:02:30 INFO  request path=/api/users ms=40\n2024-03-01 10:03:00 ERROR db timeout path=/api/orders\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -C1 WARN log": {
+  "stdout": "2024-03-01 10:00:01 INFO  server started port=8080\n2024-03-01 10:00:05 WARN  slow request path=/api/users ms=1200\n2024-03-01 10:01:00 ERROR db timeout path=/api/orders\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -E \"\\bfoo\\b\" punct": {
+  "stdout": "a@b.com foo@bar\n@foo bar\nfoo-bar foobar\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -E \"an+a\" words": {
+  "stdout": "banana\nBanana\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -E \"ms=[0-9]{3,}\" log": {
+  "stdout": "2024-03-01 10:00:05 WARN  slow request path=/api/users ms=1200\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -E \"x|z\" punct": {
+  "stdout": "x-y z_w\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -F \"a.c\" words": {
+  "stdout": "",
+  "code": 1,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -H an words": {
+  "stdout": "words:banana\nwords:Banana\nwords:banana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -L an words people log": {
+  "stdout": "people\nlog\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -P \"\\d+ms\" log": {
+  "stdout": "",
+  "code": 1,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -c a w?rds": {
+  "stdout": "7\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -c an words": {
+  "stdout": "3\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -c an words people": {
+  "stdout": "words:3\npeople:0\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -c zzz words": {
+  "stdout": "0\n",
+  "code": 1,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -e apple -e cherry words": {
+  "stdout": "cherry\napple\n10 apples\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -h an words people": {
+  "stdout": "banana\nBanana\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -i apple words": {
+  "stdout": "Apple\napple\n10 apples\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -ic hello mixed": {
+  "stdout": "3\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -iv A words": {
+  "stdout": "cherry\n_under\n\n  indented\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -l an words people log": {
+  "stdout": "words\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -m1 -A2 ERROR log": {
+  "stdout": "2024-03-01 10:01:00 ERROR db timeout path=/api/orders\n2024-03-01 10:02:30 INFO  request path=/api/users ms=40\n2024-03-01 10:03:00 ERROR db timeout path=/api/orders\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -m2 an words": {
+  "stdout": "banana\nBanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -n \"\" nonl": {
+  "stdout": "1:first\n2:second\n3:last\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -n -C1 apple words": {
+  "stdout": "3-cherry\n4:apple\n5-Banana\n6-_under\n7:10 apples\n8-2 pears\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -n an words": {
+  "stdout": "1:banana\n5:Banana\n12:banana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -o \"[0-9]\\+\" log": {
+  "stdout": "2024\n03\n01\n10\n00\n01\n8080\n2024\n03\n01\n10\n00\n05\n1200\n2024\n03\n01\n10\n01\n00\n2024\n03\n01\n10\n02\n30\n40\n2024\n03\n01\n10\n03\n00\n2024\n03\n01\n10\n04\n00\n1\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -o -e an -e ch words": {
+  "stdout": "an\nan\nch\nan\nan\nan\nan\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -o -e nan -e ana words": {
+  "stdout": "ana\nana\nana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -o . nonl": {
+  "stdout": "f\ni\nr\ns\nt\ns\ne\nc\no\nn\nd\nl\na\ns\nt\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -o an words": {
+  "stdout": "an\nan\nan\nan\nan\nan\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -ow \"[a-z]*\" punct": {
+  "stdout": "a\nb\ncom\nfoo\nbar\nx\ny\nfoo\nbar\nfoo\nbar\nfoobar\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -ow foo punct": {
+  "stdout": "foo\nfoo\nfoo\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -q an words; echo done": {
+  "stdout": "done\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -v -c x mixed": {
+  "stdout": "5\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -v an words": {
+  "stdout": "Apple\ncherry\napple\n_under\n10 apples\n2 pears\n\n  indented\nzeta\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -w @foo punct": {
+  "stdout": "@foo bar\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -w foo punct": {
+  "stdout": "a@b.com foo@bar\n@foo bar\nfoo-bar foobar\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -x \"\" mixed": {
+  "stdout": "\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep -x banana words": {
+  "stdout": "banana\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep ERROR log > errs; wc -l errs": {
+  "stdout": "2 errs\n",
+  "code": 0,
+  "failed": false,
+  "changed": {
+   "errs": "2024-03-01 10:01:00 ERROR db timeout path=/api/orders\n2024-03-01 10:03:00 ERROR db timeout path=/api/orders\n"
+  }
+ },
+ "grep an words": {
+  "stdout": "banana\nBanana\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep last nonl": {
+  "stdout": "last\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep nope words 2>/dev/null; echo status": {
+  "stdout": "status\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "grep zzz words": {
+  "stdout": "",
+  "code": 1,
+  "failed": false,
+  "changed": {}
+ },
+ "head -1 [jl]*": {
+  "stdout": "==> json <==\n[{\"id\":\"alice\",\"tags\":[\"vip\",\"beta\"],\"n\":1},{\"id\":\"bob\",\"tags\":[],\"n\":2.5}]\n\n==> jsonl <==\n{\"t\":\"login\",\"u\":\"alice\"}\n\n==> log <==\n2024-03-01 10:00:01 INFO  server started port=8080\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "head -3 words": {
+  "stdout": "banana\nApple\ncherry\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "head -c -60 words": {
+  "stdout": "banana\nApple\ncherry\nap",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "head -c 10 words": {
+  "stdout": "banana\nApp",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "head -c 3 uni": {
+  "stdout": "hé",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "head -n -9 words": {
+  "stdout": "banana\nApple\ncherry\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "head -n 2 nonl": {
+  "stdout": "first\nsecond\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "head -n 2 words": {
+  "stdout": "banana\nApple\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "head -n 5 nonl": {
+  "stdout": "first\nsecond\nlast",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "head -n2 words people": {
+  "stdout": "==> words <==\nbanana\nApple\n\n==> people <==\nid name score\n3 carol 91\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "head -q -n1 words people": {
+  "stdout": "banana\nid name score\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "head -v -n1 words": {
+  "stdout": "==> words <==\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "head words": {
+  "stdout": "banana\nApple\ncherry\napple\nBanana\n_under\n10 apples\n2 pears\n\n  indented\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "jq \".[].id\" json": {
+  "stdout": "\"alice\"\n\"bob\"\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "jq --arg x 5 -n \"\\$x\"": {
+  "stdout": "\"5\"\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "jq --argjson x 5 -n \"\\$x + 1\"": {
+  "stdout": "6\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "jq --tab .[0] json": {
+  "stdout": "{\n\t\"id\": \"alice\",\n\t\"tags\": [\n\t\t\"vip\",\n\t\t\"beta\"\n\t],\n\t\"n\": 1\n}\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "jq -R . words | head -3": {
+  "stdout": "\"banana\"\n\"Apple\"\n\"cherry\"\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "jq -S . json": {
+  "stdout": "[\n  {\n    \"id\": \"alice\",\n    \"n\": 1,\n    \"tags\": [\n      \"vip\",\n      \"beta\"\n    ]\n  },\n  {\n    \"id\": \"bob\",\n    \"n\": 2.5,\n    \"tags\": []\n  }\n]\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "jq -c \".[] | {id, n}\" json": {
+  "stdout": "{\"id\":\"alice\",\"n\":1}\n{\"id\":\"bob\",\"n\":2.5}\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "jq -c \"select(.t == \\\"login\\\")\" jsonl": {
+  "stdout": "{\"t\":\"login\",\"u\":\"alice\"}\n{\"t\":\"login\",\"u\":\"bob\"}\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "jq -c . json": {
+  "stdout": "[{\"id\":\"alice\",\"tags\":[\"vip\",\"beta\"],\"n\":1},{\"id\":\"bob\",\"tags\":[],\"n\":2.5}]\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "jq -e \".[0].id\" json": {
+  "stdout": "\"alice\"\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "jq -e \".[0].nope\" json": {
+  "stdout": "null\n",
+  "code": 1,
+  "failed": false,
+  "changed": {}
+ },
+ "jq -e \".missing\" json": {
+  "stdout": "",
+  "code": 5,
+  "failed": true,
+  "changed": {}
+ },
+ "jq -j \".[].id\" json": {
+  "stdout": "alicebob",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "jq -n \"[1,2,3] | add\"": {
+  "stdout": "6\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "jq -r \".[] | [.id, .n] | @csv\" json": {
+  "stdout": "\"alice\",1\n\"bob\",2.5\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "jq -r \".[].id\" json": {
+  "stdout": "alice\nbob\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "jq -r .u jsonl": {
+  "stdout": "alice\nalice\nbob\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "jq -rR \"ascii_upcase\" words": {
+  "stdout": "BANANA\nAPPLE\nCHERRY\nAPPLE\nBANANA\n_UNDER\n10 APPLES\n2 PEARS\n\n  INDENTED\nZETA\nBANANA\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "jq -s length jsonl": {
+  "stdout": "3\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "jq . json": {
+  "stdout": "[\n  {\n    \"id\": \"alice\",\n    \"tags\": [\n      \"vip\",\n      \"beta\"\n    ],\n    \"n\": 1\n  },\n  {\n    \"id\": \"bob\",\n    \"tags\": [],\n    \"n\": 2.5\n  }\n]\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "nl -b \"p^b\" words": {
+  "stdout": "     1\tbanana\n       Apple\n       cherry\n       apple\n       Banana\n       _under\n       10 apples\n       2 pears\n       \n         indented\n       zeta\n     2\tbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "nl -ba mixed": {
+  "stdout": "     1\tHello World\n     2\thello world\n     3\tHELLO\tWORLD\n     4\t  trailing  \n     5\t\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "nl -ba words": {
+  "stdout": "     1\tbanana\n     2\tApple\n     3\tcherry\n     4\tapple\n     5\tBanana\n     6\t_under\n     7\t10 apples\n     8\t2 pears\n     9\t\n    10\t  indented\n    11\tzeta\n    12\tbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "nl -bn words": {
+  "stdout": "       banana\n       Apple\n       cherry\n       apple\n       Banana\n       _under\n       10 apples\n       2 pears\n       \n         indented\n       zeta\n       banana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "nl -bt words": {
+  "stdout": "     1\tbanana\n     2\tApple\n     3\tcherry\n     4\tapple\n     5\tBanana\n     6\t_under\n     7\t10 apples\n     8\t2 pears\n       \n     9\t  indented\n    10\tzeta\n    11\tbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "nl -nln words": {
+  "stdout": "1     \tbanana\n2     \tApple\n3     \tcherry\n4     \tapple\n5     \tBanana\n6     \t_under\n7     \t10 apples\n8     \t2 pears\n       \n9     \t  indented\n10    \tzeta\n11    \tbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "nl -nrz words": {
+  "stdout": "000001\tbanana\n000002\tApple\n000003\tcherry\n000004\tapple\n000005\tBanana\n000006\t_under\n000007\t10 apples\n000008\t2 pears\n       \n000009\t  indented\n000010\tzeta\n000011\tbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "nl -v10 -i5 words": {
+  "stdout": "    10\tbanana\n    15\tApple\n    20\tcherry\n    25\tapple\n    30\tBanana\n    35\t_under\n    40\t10 apples\n    45\t2 pears\n       \n    50\t  indented\n    55\tzeta\n    60\tbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "nl -w3 -s: words": {
+  "stdout": "  1:banana\n  2:Apple\n  3:cherry\n  4:apple\n  5:Banana\n  6:_under\n  7:10 apples\n  8:2 pears\n    \n  9:  indented\n 10:zeta\n 11:banana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "nl nonl": {
+  "stdout": "     1\tfirst\n     2\tsecond\n     3\tlast\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "nl words": {
+  "stdout": "     1\tbanana\n     2\tApple\n     3\tcherry\n     4\tapple\n     5\tBanana\n     6\t_under\n     7\t10 apples\n     8\t2 pears\n       \n     9\t  indented\n    10\tzeta\n    11\tbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "paste -d \",;\" people dupes words": {
+  "stdout": "id name score,a;banana\n3 carol 91,a;Apple\n1 alice 88,b;cherry\n2 bob 88,A;apple\n10 dave 70,a;Banana\n,c  x;_under\n,c  x;10 apples\n,d y;2 pears\n,e y;\n,;  indented\n,;zeta\n,;banana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "paste -d \"\\\\\" people dupes": {
+  "stdout": "",
+  "code": 1,
+  "failed": true,
+  "changed": {}
+ },
+ "paste -d \"\\n\" people dupes": {
+  "stdout": "id name score\na\n3 carol 91\na\n1 alice 88\nb\n2 bob 88\nA\n10 dave 70\na\n\nc  x\n\nc  x\n\nd y\n\ne y\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "paste -d, words people": {
+  "stdout": "banana,id name score\nApple,3 carol 91\ncherry,1 alice 88\napple,2 bob 88\nBanana,10 dave 70\n_under,\n10 apples,\n2 pears,\n,\n  indented,\nzeta,\nbanana,\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "paste -s -d \"\\0\" people": {
+  "stdout": "id name score3 carol 911 alice 882 bob 8810 dave 70\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "paste -s -d, words": {
+  "stdout": "banana,Apple,cherry,apple,Banana,_under,10 apples,2 pears,,  indented,zeta,banana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "paste -s words": {
+  "stdout": "banana\tApple\tcherry\tapple\tBanana\t_under\t10 apples\t2 pears\t\t  indented\tzeta\tbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "paste nonl people": {
+  "stdout": "first\tid name score\nsecond\t3 carol 91\nlast\t1 alice 88\n\t2 bob 88\n\t10 dave 70\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "paste words people": {
+  "stdout": "banana\tid name score\nApple\t3 carol 91\ncherry\t1 alice 88\napple\t2 bob 88\nBanana\t10 dave 70\n_under\t\n10 apples\t\n2 pears\t\n\t\n  indented\t\nzeta\t\nbanana\t\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "printf \"%%|%s\\n\" x": {
+  "stdout": "%|x\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "printf \"%*d|%-*s|\\n\" 4 7 3 x": {
+  "stdout": "   7|x  |\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "printf \"%+d % d %+.1f\\n\" 5 5 2.25": {
+  "stdout": "+5  5 +2.2\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "printf \"%.1f %.0f %.0f %.2e\\n\" 0.25 2.5 3.5 1.125": {
+  "stdout": "0.2 2 4 1.12e+00\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "printf \"%.1f\\n\" 0.35": {
+  "stdout": "0.3\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "printf \"%.2f %8.3f %-8.1f|\\n\" 3.14159 2.5 1": {
+  "stdout": "3.14    2.500 1.0     |\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "printf \"%10.4s|\\n\" abcdefgh": {
+  "stdout": "      abcd|\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "printf \"%5s|%-5s|%.2s\\n\" ab ab abcdef": {
+  "stdout": "   ab|ab   |ab\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "printf \"%b\\n\" \"a\\tb\" \"c\\nd\"": {
+  "stdout": "a\tb\nc\nd\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "printf \"%c%c\\n\" hello world": {
+  "stdout": "hw\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "printf \"%d %s\\n\" 1": {
+  "stdout": "1 \n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "printf \"%d\\n\" 0x1f 010 \"'A\"": {
+  "stdout": "31\n8\n65\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "printf \"%d\\n\" 3.5": {
+  "stdout": "3\n",
+  "code": 1,
+  "failed": true,
+  "changed": {}
+ },
+ "printf \"%d\\n\" abc": {
+  "stdout": "0\n",
+  "code": 1,
+  "failed": true,
+  "changed": {}
+ },
+ "printf \"%d|%5d|%-5d|%05d\\n\" 42 42 42 42": {
+  "stdout": "42|   42|42   |00042\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "printf \"%e %E %g %G\\n\" 12345.678 0.000123 0.0001 1e20": {
+  "stdout": "1.234568e+04 1.230000E-04 0.0001 1E+20\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "printf \"%i\\n\" -7": {
+  "stdout": "-7\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "printf \"%s %s %s\\n\" a b c d e": {
+  "stdout": "a b c\nd e \n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "printf \"%s-%s\\n\" a b c": {
+  "stdout": "a-b\nc-\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "printf \"%s\\n\"": {
+  "stdout": "\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "printf \"%s\\n\" a b c": {
+  "stdout": "a\nb\nc\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "printf \"%x %X %o %#x %#o\\n\" 255 255 8 255 8": {
+  "stdout": "ff FF 10 0xff 010\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "printf \"\\x41\\101\\a\" | wc -c": {
+  "stdout": "3\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "printf \"no newline\"": {
+  "stdout": "no newline",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "rev nonl": {
+  "stdout": "tsrif\ndnoces\ntsal",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "rev uni": {
+  "stdout": "dlröw olléh\néfac evïan\nトスキテ語本日\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "rev words": {
+  "stdout": "ananab\nelppA\nyrrehc\nelppa\nananaB\nrednu_\nselppa 01\nsraep 2\n\ndetnedni  \natez\nananab\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed '$a end' nonl": {
+  "stdout": "first\nsecond\nlast\nend\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed '$a end' words": {
+  "stdout": "banana\nApple\ncherry\napple\nBanana\n_under\n10 apples\n2 pears\n\n  indented\nzeta\nbanana\nend\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed '$d' nonl": {
+  "stdout": "first\nsecond\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed '$d' words": {
+  "stdout": "banana\nApple\ncherry\napple\nBanana\n_under\n10 apples\n2 pears\n\n  indented\nzeta\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed '/a/s//A/g' words": {
+  "stdout": "bAnAnA\nApple\ncherry\nApple\nBAnAnA\n_under\n10 Apples\n2 peArs\n\n  indented\nzetA\nbAnAnA\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed '/an/!d' words": {
+  "stdout": "banana\nBanana\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed '/an/,+1d' words": {
+  "stdout": "cherry\napple\n10 apples\n2 pears\n\n  indented\nzeta\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed '/an/d' words": {
+  "stdout": "Apple\ncherry\napple\n_under\n10 apples\n2 pears\n\n  indented\nzeta\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed '0,/an/s//AN/' words": {
+  "stdout": "bANana\nApple\ncherry\napple\nBanana\n_under\n10 apples\n2 pears\n\n  indented\nzeta\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed '1~3d' words": {
+  "stdout": "Apple\ncherry\nBanana\n_under\n2 pears\n\nzeta\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed '2,$d' words": {
+  "stdout": "banana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed '2,4c gone' words": {
+  "stdout": "banana\ngone\nBanana\n_under\n10 apples\n2 pears\n\n  indented\nzeta\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed '2a appended' words": {
+  "stdout": "banana\nApple\nappended\ncherry\napple\nBanana\n_under\n10 apples\n2 pears\n\n  indented\nzeta\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed '2i\\\ninserted' words": {
+  "stdout": "banana\ninserted\nApple\ncherry\napple\nBanana\n_under\n10 apples\n2 pears\n\n  indented\nzeta\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed '3Q' words": {
+  "stdout": "banana\nApple\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed '3c changed' words": {
+  "stdout": "banana\nApple\nchanged\napple\nBanana\n_under\n10 apples\n2 pears\n\n  indented\nzeta\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed '3q' words": {
+  "stdout": "banana\nApple\ncherry\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 's#a#b#g' words": {
+  "stdout": "bbnbnb\nApple\ncherry\nbpple\nBbnbnb\n_under\n10 bpples\n2 pebrs\n\n  indented\nzetb\nbbnbnb\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 's/.*/\\L&/' mixed": {
+  "stdout": "hello world\nhello world\nhello\tworld\n  trailing  \n\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 's/./X/3' uni": {
+  "stdout": "héXlo wörld\nnaXve café\n日本Xテキスト\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 's/A/x/gi' words": {
+  "stdout": "bxnxnx\nxpple\ncherry\nxpple\nBxnxnx\n_under\n10 xpples\n2 pexrs\n\n  indented\nzetx\nbxnxnx\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 's/[[:digit:]]\\+/N/g' log": {
+  "stdout": "N-N-N N:N:N INFO  server started port=N\nN-N-N N:N:N WARN  slow request path=/api/users ms=N\nN-N-N N:N:N ERROR db timeout path=/api/orders\nN-N-N N:N:N INFO  request path=/api/users ms=N\nN-N-N N:N:N ERROR db timeout path=/api/orders\nN-N-N N:N:N INFO  request path=/health ms=N\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 's/[a-z]*/\\U&/' words": {
+  "stdout": "BANANA\nApple\nCHERRY\nAPPLE\nBanana\n_under\n10 apples\n2 pears\n\n  indented\nZETA\nBANANA\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 's/\\(a\\)\\(n\\)/\\2\\1/g' words": {
+  "stdout": "bnanaa\nApple\ncherry\napple\nBnanaa\n_under\n10 apples\n2 pears\n\n  indented\nzeta\nbnanaa\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 's/\\<foo\\>/F/g' punct": {
+  "stdout": "a@b.com F@bar\nx-y z_w\n@F bar\nF-bar foobar\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 's/\\t/<T>/' mixed": {
+  "stdout": "Hello World\nhello world\nHELLO<T>WORLD\n  trailing  \n\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 's/\\w\\+/\\u&/g' words": {
+  "stdout": "Banana\nApple\nCherry\nApple\nBanana\n_under\n10 Apples\n2 Pears\n\n  Indented\nZeta\nBanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 's/a*/x/g' words": {
+  "stdout": "xbxnxnx\nxAxpxpxlxex\nxcxhxexrxrxyx\nxpxpxlxex\nxBxnxnx\nx_xuxnxdxexrx\nx1x0x xpxpxlxexsx\nx2x xpxexrxsx\nx\nx x xixnxdxexnxtxexdx\nxzxextx\nxbxnxnx\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 's/a/1/;s/b/2/' words": {
+  "stdout": "21nana\nApple\ncherry\n1pple\nB1nana\n_under\n10 1pples\n2 pe1rs\n\n  indented\nzet1\n21nana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 's/a/[&]/g' words": {
+  "stdout": "b[a]n[a]n[a]\nApple\ncherry\n[a]pple\nB[a]n[a]n[a]\n_under\n10 [a]pples\n2 pe[a]rs\n\n  indented\nzet[a]\nb[a]n[a]n[a]\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 's/an/AN/' words": {
+  "stdout": "bANana\nApple\ncherry\napple\nBANana\n_under\n10 apples\n2 pears\n\n  indented\nzeta\nbANana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 's/an/AN/2' words": {
+  "stdout": "banANa\nApple\ncherry\napple\nBanANa\n_under\n10 apples\n2 pears\n\n  indented\nzeta\nbanANa\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 's/an/AN/2g' words": {
+  "stdout": "banANa\nApple\ncherry\napple\nBanANa\n_under\n10 apples\n2 pears\n\n  indented\nzeta\nbanANa\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 's/an/AN/g' words": {
+  "stdout": "bANANa\nApple\ncherry\napple\nBANANa\n_under\n10 apples\n2 pears\n\n  indented\nzeta\nbANANa\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 's/b*/x/2' words": {
+  "stdout": "baxnana\nAxpple\ncxherry\naxpple\nBxanana\n_xunder\n1x0 apples\n2x pears\n\n x indented\nzxeta\nbaxnana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 's/o/\\n/' mixed": {
+  "stdout": "Hell\n World\nhell\n world\nHELLO\tWORLD\n  trailing  \n\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 's/t$/T/' nonl": {
+  "stdout": "firsT\nsecond\nlasT",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 's/x/X/' nonl": {
+  "stdout": "first\nsecond\nlast",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 's|/|_|g' log": {
+  "stdout": "2024-03-01 10:00:01 INFO  server started port=8080\n2024-03-01 10:00:05 WARN  slow request path=_api_users ms=1200\n2024-03-01 10:01:00 ERROR db timeout path=_api_orders\n2024-03-01 10:02:30 INFO  request path=_api_users ms=40\n2024-03-01 10:03:00 ERROR db timeout path=_api_orders\n2024-03-01 10:04:00 INFO  request path=_health ms=1\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 'y/abc/xyz/' words": {
+  "stdout": "yxnxnx\nApple\nzherry\nxpple\nBxnxnx\n_under\n10 xpples\n2 pexrs\n\n  indented\nzetx\nyxnxnx\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed -E 's/(\\w)(\\w*)/\\U\\1\\L\\2/g' mixed": {
+  "stdout": "Hello World\nHello World\nHello\tWorld\n  Trailing  \n\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed -E 's/(a)(n)/\\2\\1/g' words": {
+  "stdout": "bnanaa\nApple\ncherry\napple\nBnanaa\n_under\n10 apples\n2 pears\n\n  indented\nzeta\nbnanaa\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed -E 's/(h)(ello)/\\U\\1\\E\\2/I' mixed": {
+  "stdout": "Hello World\nHello world\nHELLO\tWORLD\n  trailing  \n\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed -E 's/\\bfoo\\b/F/g' punct": {
+  "stdout": "a@b.com F@bar\nx-y z_w\n@F bar\nF-bar foobar\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed -e 's/a/1/' -e 's/b/2/' words": {
+  "stdout": "21nana\nApple\ncherry\n1pple\nB1nana\n_under\n10 1pples\n2 pe1rs\n\n  indented\nzet1\n21nana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed -n '$=' words": {
+  "stdout": "12\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed -n '$p' words": {
+  "stdout": "banana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed -n '/Apple/,3p' words": {
+  "stdout": "Apple\ncherry\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed -n '/^b/p' words": {
+  "stdout": "banana\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed -n '/an/=' words": {
+  "stdout": "1\n5\n12\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed -n '/apple/,/zeta/p' words": {
+  "stdout": "apple\nBanana\n_under\n10 apples\n2 pears\n\n  indented\nzeta\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed -n '0,/an/p' words": {
+  "stdout": "banana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed -n '2,4p' words": {
+  "stdout": "Apple\ncherry\napple\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed -n 'n;p' words": {
+  "stdout": "Apple\napple\n_under\n2 pears\n  indented\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed -n 's/an/AN/p' words": {
+  "stdout": "bANana\nBANana\nbANana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed -n 2p words": {
+  "stdout": "Apple\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed -n p nonl": {
+  "stdout": "first\nsecond\nlast",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 1d words": {
+  "stdout": "Apple\ncherry\napple\nBanana\n_under\n10 apples\n2 pears\n\n  indented\nzeta\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed 2q nonl": {
+  "stdout": "first\nsecond\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sed = words": {
+  "stdout": "1\nbanana\n2\nApple\n3\ncherry\n4\napple\n5\nBanana\n6\n_under\n7\n10 apples\n8\n2 pears\n9\n\n10\n  indented\n11\nzeta\n12\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq -1 0.25 0": {
+  "stdout": "-1.00\n-0.75\n-0.50\n-0.25\n0.00\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq -3 -1": {
+  "stdout": "-3\n-2\n-1\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq -f \"%03g\" 3": {
+  "stdout": "001\n002\n003\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq -f \"n=%.1f\" 1 0.5 2": {
+  "stdout": "n=1.0\nn=1.5\nn=2.0\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq -s \" \" 3": {
+  "stdout": "1 2 3\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq -s, 4": {
+  "stdout": "1,2,3,4\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq -w 1 0.5 2": {
+  "stdout": "1.0\n1.5\n2.0\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq -w 8 11": {
+  "stdout": "08\n09\n10\n11\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq 0": {
+  "stdout": "",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq 0 0.05 0.2": {
+  "stdout": "0.00\n0.05\n0.10\n0.15\n0.20\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq 0 0.1 0.5": {
+  "stdout": "0.0\n0.1\n0.2\n0.3\n0.4\n0.5\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq 0.5 2": {
+  "stdout": "0.5\n1.5\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq 1 0.5 3": {
+  "stdout": "1.0\n1.5\n2.0\n2.5\n3.0\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq 1 2 9": {
+  "stdout": "1\n3\n5\n7\n9\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq 1 2.50": {
+  "stdout": "1\n2\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq 1.0 3": {
+  "stdout": "1.0\n2.0\n3.0\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq 10 1": {
+  "stdout": "",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq 100 | sed s/$/xxxxxxx/ | column": {
+  "stdout": "1xxxxxxx\t21xxxxxxx\t41xxxxxxx\t61xxxxxxx\t81xxxxxxx\n2xxxxxxx\t22xxxxxxx\t42xxxxxxx\t62xxxxxxx\t82xxxxxxx\n3xxxxxxx\t23xxxxxxx\t43xxxxxxx\t63xxxxxxx\t83xxxxxxx\n4xxxxxxx\t24xxxxxxx\t44xxxxxxx\t64xxxxxxx\t84xxxxxxx\n5xxxxxxx\t25xxxxxxx\t45xxxxxxx\t65xxxxxxx\t85xxxxxxx\n6xxxxxxx\t26xxxxxxx\t46xxxxxxx\t66xxxxxxx\t86xxxxxxx\n7xxxxxxx\t27xxxxxxx\t47xxxxxxx\t67xxxxxxx\t87xxxxxxx\n8xxxxxxx\t28xxxxxxx\t48xxxxxxx\t68xxxxxxx\t88xxxxxxx\n9xxxxxxx\t29xxxxxxx\t49xxxxxxx\t69xxxxxxx\t89xxxxxxx\n10xxxxxxx\t30xxxxxxx\t50xxxxxxx\t70xxxxxxx\t90xxxxxxx\n11xxxxxxx\t31xxxxxxx\t51xxxxxxx\t71xxxxxxx\t91xxxxxxx\n12xxxxxxx\t32xxxxxxx\t52xxxxxxx\t72xxxxxxx\t92xxxxxxx\n13xxxxxxx\t33xxxxxxx\t53xxxxxxx\t73xxxxxxx\t93xxxxxxx\n14xxxxxxx\t34xxxxxxx\t54xxxxxxx\t74xxxxxxx\t94xxxxxxx\n15xxxxxxx\t35xxxxxxx\t55xxxxxxx\t75xxxxxxx\t95xxxxxxx\n16xxxxxxx\t36xxxxxxx\t56xxxxxxx\t76xxxxxxx\t96xxxxxxx\n17xxxxxxx\t37xxxxxxx\t57xxxxxxx\t77xxxxxxx\t97xxxxxxx\n18xxxxxxx\t38xxxxxxx\t58xxxxxxx\t78xxxxxxx\t98xxxxxxx\n19xxxxxxx\t39xxxxxxx\t59xxxxxxx\t79xxxxxxx\t99xxxxxxx\n20xxxxxxx\t40xxxxxxx\t60xxxxxxx\t80xxxxxxx\t100xxxxxxx\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq 1e2 1e2 3e2": {
+  "stdout": "100\n200\n300\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq 2 5": {
+  "stdout": "2\n3\n4\n5\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq 30 | column": {
+  "stdout": "1\t4\t7\t10\t13\t16\t19\t22\t25\t28\n2\t5\t8\t11\t14\t17\t20\t23\t26\t29\n3\t6\t9\t12\t15\t18\t21\t24\t27\t30\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq 30 | column -x": {
+  "stdout": "1\t2\t3\t4\t5\t6\t7\t8\t9\t10\n11\t12\t13\t14\t15\t16\t17\t18\t19\t20\n21\t22\t23\t24\t25\t26\t27\t28\t29\t30\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq 5": {
+  "stdout": "1\n2\n3\n4\n5\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq 5 -1 1": {
+  "stdout": "5\n4\n3\n2\n1\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "seq 5 | column -c 10": {
+  "stdout": "1\n2\n3\n4\n5\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -M months": {
+  "stdout": "foo 0\nJAN 1\nfeb 2\nMar 3\n jun 6\nDec 9\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -Mr months": {
+  "stdout": "Dec 9\n jun 6\nMar 3\nfeb 2\nJAN 1\nfoo 0\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -V versions": {
+  "stdout": "file-1.2\nfile-1.9\nfile-1.10\nfile-2\nfile-10\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -b -k1.2,1.2 padded": {
+  "stdout": "   c 1\n  b  2\n a 10\nd  x\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -b padded": {
+  "stdout": " a 10\n  b  2\n   c 1\nd  x\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -c words": {
+  "stdout": "",
+  "code": 1,
+  "failed": true,
+  "changed": {}
+ },
+ "sort -d punct": {
+  "stdout": "a@b.com foo@bar\n@foo bar\nfoo-bar foobar\nx-y z_w\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -f words": {
+  "stdout": "\n  indented\n10 apples\n2 pears\nApple\napple\nBanana\nbanana\nbanana\ncherry\nzeta\n_under\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -fu words": {
+  "stdout": "\n  indented\n10 apples\n2 pears\nApple\nbanana\ncherry\nzeta\n_under\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -g nums": {
+  "stdout": "\n abc\n-3\n-1.5e-2\n-0\n.5\n1,234\n2.5\n+4\n007\n9\n10\n1e3\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -h sizes": {
+  "stdout": "3\n512\n1K\n1.5K\n10K\n2M\n1G\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -i ctl": {
+  "stdout": "a\tb\u0001c\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -k1.3,1.3 padded": {
+  "stdout": "   c 1\n a 10\nd  x\n  b  2\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -k1b,1 padded": {
+  "stdout": " a 10\n  b  2\n   c 1\nd  x\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -k2 -t\" \" people": {
+  "stdout": "1 alice 88\n2 bob 88\n3 carol 91\n10 dave 70\nid name score\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -k2 people": {
+  "stdout": "1 alice 88\n2 bob 88\n3 carol 91\n10 dave 70\nid name score\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -k2,2n padded": {
+  "stdout": "d  x\n   c 1\n  b  2\n a 10\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -k2.2 people": {
+  "stdout": "1 alice 88\n2 bob 88\n3 carol 91\n10 dave 70\nid name score\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -k2.2,2.3 people": {
+  "stdout": "1 alice 88\n2 bob 88\n3 carol 91\n10 dave 70\nid name score\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -k3,3n -k2,2 people": {
+  "stdout": "id name score\n10 dave 70\n1 alice 88\n2 bob 88\n3 carol 91\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -k3,3nr -k1,1n people": {
+  "stdout": "3 carol 91\n1 alice 88\n2 bob 88\n10 dave 70\nid name score\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -k3n people": {
+  "stdout": "id name score\n10 dave 70\n1 alice 88\n2 bob 88\n3 carol 91\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -n -k2 months": {
+  "stdout": "foo 0\nJAN 1\nfeb 2\nMar 3\n jun 6\nDec 9\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -n -u nums": {
+  "stdout": "-3\n-1.5e-2\n+4\n.5\n1e3\n2.5\n007\n9\n10\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -n nums": {
+  "stdout": "-3\n-1.5e-2\n\n abc\n+4\n-0\n.5\n1,234\n1e3\n2.5\n007\n9\n10\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -r -k1,1 -k2,2n months": {
+  "stdout": "foo 0\nfeb 2\nMar 3\nJAN 1\nDec 9\n jun 6\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -r words": {
+  "stdout": "zeta\ncherry\nbanana\nbanana\napple\n_under\nBanana\nApple\n2 pears\n10 apples\n  indented\n\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -rh sizes": {
+  "stdout": "1G\n2M\n10K\n1.5K\n1K\n512\n3\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -rn nums": {
+  "stdout": "10\n9\n007\n2.5\n1e3\n1,234\n.5\n-0\n+4\n abc\n\n-1.5e-2\n-3\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -s -k3,3n people": {
+  "stdout": "id name score\n10 dave 70\n1 alice 88\n2 bob 88\n3 carol 91\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -t, -k2,2 -k4,4rn csv": {
+  "stdout": "1,alice,west,120.50\n4,alice,west,15.75\n2,bob,east,35.00\n3,carol,west,410.25\nid,customer,region,amount\n5,dave,north,99.99\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -t, -k3,3 -u csv": {
+  "stdout": "2,bob,east,35.00\n5,dave,north,99.99\nid,customer,region,amount\n1,alice,west,120.50\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -t, -k4n csv": {
+  "stdout": "id,customer,region,amount\n4,alice,west,15.75\n2,bob,east,35.00\n5,dave,north,99.99\n1,alice,west,120.50\n3,carol,west,410.25\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort -u words": {
+  "stdout": "\n  indented\n10 apples\n2 pears\nApple\nBanana\n_under\napple\nbanana\ncherry\nzeta\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort dupes | uniq -c": {
+  "stdout": "      1 A\n      3 a\n      1 b\n      2 c  x\n      1 d y\n      1 e y\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort nonl": {
+  "stdout": "first\nlast\nsecond\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort words": {
+  "stdout": "\n  indented\n10 apples\n2 pears\nApple\nBanana\n_under\napple\nbanana\nbanana\ncherry\nzeta\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "sort words | uniq -c | sort -rn | head -3": {
+  "stdout": "      2 banana\n      1 zeta\n      1 cherry\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "tac nonl": {
+  "stdout": "lastsecond\nfirst\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "tac words": {
+  "stdout": "banana\nzeta\n  indented\n\n2 pears\n10 apples\n_under\nBanana\napple\ncherry\nApple\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "tac words nonl": {
+  "stdout": "banana\nzeta\n  indented\n\n2 pears\n10 apples\n_under\nBanana\napple\ncherry\nApple\nbanana\nlastsecond\nfirst\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "tail -2 words": {
+  "stdout": "zeta\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "tail -c +60 words": {
+  "stdout": "  indented\nzeta\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "tail -c 4 uni": {
+  "stdout": "ト\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "tail -c 8 words": {
+  "stdout": "\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "tail -n +10 words": {
+  "stdout": "  indented\nzeta\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "tail -n +2 nonl": {
+  "stdout": "second\nlast",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "tail -n -3 words": {
+  "stdout": "  indented\nzeta\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "tail -n 0 words": {
+  "stdout": "",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "tail -n 1 nonl": {
+  "stdout": "last",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "tail -n 2 nonl": {
+  "stdout": "second\nlast",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "tail -n1 words people": {
+  "stdout": "==> words <==\nbanana\n\n==> people <==\n10 dave 70\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "tail -q -n1 words people": {
+  "stdout": "banana\n10 dave 70\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "tail -v -n1 words": {
+  "stdout": "==> words <==\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "tail words": {
+  "stdout": "cherry\napple\nBanana\n_under\n10 apples\n2 pears\n\n  indented\nzeta\nbanana\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "true": {
+  "stdout": "",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "true; false": {
+  "stdout": "",
+  "code": 1,
+  "failed": false,
+  "changed": {}
+ },
+ "uniq -c dupes": {
+  "stdout": "      2 a\n      1 b\n      1 A\n      1 a\n      2 c  x\n      1 d y\n      1 e y\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "uniq -d dupes": {
+  "stdout": "a\nc  x\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "uniq -f1 -c dupes": {
+  "stdout": "      5 a\n      2 c  x\n      2 d y\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "uniq -f1 dupes": {
+  "stdout": "a\nc  x\nd y\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "uniq -i dupes": {
+  "stdout": "a\nb\nA\nc  x\nd y\ne y\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "uniq -ic dupes": {
+  "stdout": "      2 a\n      1 b\n      2 A\n      2 c  x\n      1 d y\n      1 e y\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "uniq -s2 dupes": {
+  "stdout": "a\nc  x\nd y\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "uniq -u dupes": {
+  "stdout": "b\nA\na\nd y\ne y\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "uniq dupes": {
+  "stdout": "a\nb\nA\na\nc  x\nd y\ne y\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "uniq nonl": {
+  "stdout": "first\nsecond\nlast\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "wc -c uni": {
+  "stdout": "49 uni\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "wc -c words": {
+  "stdout": "82 words\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "wc -l *": {
+  "stdout": "   6 csv\n   1 ctl\n   9 dupes\n   1 json\n   3 jsonl\n   6 log\n   5 mixed\n   6 months\n   2 nonl\n  13 nums\n   4 padded\n   5 people\n   4 punct\n   7 sizes\n   3 tsv\n   3 uni\n   5 versions\n  12 words\n  95 total\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "wc -l nonl": {
+  "stdout": "2 nonl\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "wc -l words": {
+  "stdout": "12 words\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "wc -l words people": {
+  "stdout": " 12 words\n  5 people\n 17 total\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "wc -lw words": {
+  "stdout": "12 13 words\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "wc -m uni": {
+  "stdout": "31 uni\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "wc -w words": {
+  "stdout": "13 words\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "wc nonl": {
+  "stdout": " 2  3 17 nonl\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "wc words": {
+  "stdout": "12 13 82 words\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "wc words - < people": {
+  "stdout": " 12  13  82 words\n  5  15  56 -\n 17  28 138 total\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ },
+ "wc words people": {
+  "stdout": " 12  13  82 words\n  5  15  56 people\n 17  28 138 total\n",
+  "code": 0,
+  "failed": false,
+  "changed": {}
+ }
+}

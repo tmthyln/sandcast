@@ -9,7 +9,7 @@ export interface ShellEnv {
   names(): string[];
   read(name: string): string;
   write(name: string, text: string): void;
-  jq(program: string, flags: string[], file: string | undefined, stdin: string | null): string;
+  jq(program: string, flags: string[], file: string | undefined, stdin: string | null): { out: string; code: number };
   sql(program: string, stdin: string | null, format: 'csv' | 'json' | 'table'): string;
   list(): string;
   describe(name: string): string;
@@ -83,8 +83,20 @@ export function resolveHandle(env: ShellEnv, name: string): string {
 
 export const readHandle = (env: ShellEnv, name: string) => env.read(resolveHandle(env, name));
 
+/** Expand unquoted globs against handle names; like bash, a pattern with no match stays literal. */
+function expandGlobs(cmd: Command, env: ShellEnv): string[] {
+  if (!cmd.globs) return cmd.argv;
+  const names = env.names().filter((n) => !n.startsWith('__')).sort();
+  return cmd.argv.flatMap((a, k) => {
+    const g = cmd.globs![k];
+    if (!g) return [a];
+    const hits = names.filter((n) => g.test(n));
+    return hits.length ? hits : [a];
+  });
+}
+
 function runCommand(cmd: Command, stdin: string | null, env: ShellEnv): CmdResult {
-  const [name, ...args] = cmd.argv;
+  const [name, ...args] = expandGlobs(cmd, env);
   const impl = COMMANDS[name];
   if (!impl) {
     const why = UNSUPPORTED[name];
@@ -97,7 +109,7 @@ function runCommand(cmd: Command, stdin: string | null, env: ShellEnv): CmdResul
     };
   }
   try {
-    return impl(args, stdin, env);
+    return impl(args, stdin, env, { stdinIsFile: cmd.in !== undefined });
   } catch (e) {
     if (e instanceof SandcastError) {
       const msg = e.message.startsWith(name + ':') ? e.message : `${name}: ${e.message}`;

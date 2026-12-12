@@ -17,6 +17,8 @@ export interface JqOutput {
   values?: unknown[];
   /** Raw stdout text (when -r/-j was given). */
   text?: string;
+  /** jq's exit status (non-zero without an error under -e, for false/null last output). */
+  exitCode: number;
 }
 
 export interface JqVar {
@@ -67,9 +69,9 @@ export function runJq(jq: Jq, input: string | null, program: string, flags: stri
   if (raw) {
     // jq-wasm trims the final newline; restore it unless output is joined (-j).
     const joined = all.includes('-j') || all.includes('--join-output') || all.includes('--raw-output0');
-    return { text: res.stdout && !joined && !res.stdout.endsWith('\n') ? res.stdout + '\n' : res.stdout };
+    return { text: res.stdout && !joined && !res.stdout.endsWith('\n') ? res.stdout + '\n' : res.stdout, exitCode: res.exitCode };
   }
   const values: unknown[] = [];
   for (const line of res.stdout.split('\n')) if (line !== '') values.push(JSON.parse(line));
-  return { values };
+  return { values, exitCode: res.exitCode };
 }

@@ -7,6 +7,34 @@ contain breaking changes.
 
 ## [Unreleased]
 
+### Added
+
+- `sh` parity tests: every case runs through sandcast and through bash with GNU coreutils, sed,
+  grep, util-linux and jq, comparing output, exit status and files written. Results are
+  recorded in `test/parity/golden.json`, so the tests also run where those tools are missing.
+- `sh` globs (`*`, `?`, `[...]`) expand against handle names, as they would against files.
+- New options: `sort -d -i -M -c -C` and real `-g`; `sed` `\U \L \u \l \E`, `0,/re/`,
+  `first~step`, `addr,+N`, `addr,~N` and empty-regex reuse; `nl -b n|pRE -n -v -i`;
+  `seq -s -w -f`; `tr -t` and the `cntrl print graph` classes; `wc -L`; `column` fill mode
+  (`-c`, `-x`); `paste` with repeated `-`; `printf` `%o %u %x %e %g %c %b`, `*` widths and
+  flags `0 + space #`; the full set of `echo -e` escapes; `ls NAME`.
+
+### Fixed
+
+- `sh` commands that used to give different output from the GNU tools without any error:
+  `sort -o` was ignored; `sort -n` read `1e3` and `+4` as numbers; `sort -k` misplaced
+  character offsets, and ignored end offsets; `tr -c SET1 X` did nothing; `tr -ds` squeezed the
+  wrong set; `head -n -N` was misparsed; `tail -c +N` counted from the end; `head -c`,
+  `tail -c` and `cut -b` counted characters instead of bytes; `grep -w` missed matches next to
+  punctuation; `grep -o` with several `-e` returned matches out of order; `sed s/a*/x/g`
+  replaced extra empty matches; `wc` column widths; `seq` decimal places; `printf` rounding (now
+  half-to-even like glibc); `jq --tab` and `jq -e` exit status; `echo hi 1> f`; and an
+  unterminated last line now stays unterminated through `head`, `tail`, `sed`, `rev`,
+  `cat -n` and `tac`.
+- Options and syntax we don't implement are now rejected with a message: `sort -R`,
+  `sed -s/-z`, `grep -z`, `tr` `[c*n]` and `[=c=]`, `~`, `{a,b}`, `X=1 cmd`, `>&2`, `&>`, and
+  shell keywords such as `if`, `for` and `[`.
+
 ## [0.1.0] - 2026-12-09
 
 ### Added

@@ -256,9 +256,11 @@ export class Engine {
       jq: (program, flags, file, stdin) => {
         const input = file !== undefined ? this.jqInput(this.get(file)) : stdin;
         const res = runJq(this.jq, input, program, flags, this.jqVars(program));
-        if (res.text !== undefined) return res.text;
+        if (res.text !== undefined) return { out: res.text, code: res.exitCode };
         const pretty = !flags.includes('-c') && !flags.includes('--compact-output');
-        return res.values!.map((v) => (pretty ? JSON.stringify(v, null, 2) : JSON.stringify(v))).join('\n') + (res.values!.length ? '\n' : '');
+        const indent = flags.includes('--tab') ? '\t' : 2;
+        const out = res.values!.map((v) => (pretty ? JSON.stringify(v, null, indent) : JSON.stringify(v))).join('\n') + (res.values!.length ? '\n' : '');
+        return { out, code: res.exitCode };
       },
       sql: (program, stdin, format) => {
         const tmp = `__sp_tmp_${this.tmpSeq++}`;

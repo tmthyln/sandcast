@@ -185,7 +185,7 @@ describe('sh', () => {
   });
   it('treats handles as files, accepting extensions', () => {
     expect(sh('head -3 orders.csv | tail -n +2 | cut -d, -f2')).toBe('alice\nbob\n');
-    expect(sh('wc -l orders')).toBe('      8 orders\n');
+    expect(sh('wc -l orders')).toBe('8 orders\n');
     expect(sh('cat orders | wc -l')).toBe('8\n');
   });
   it('sorts numerically by key with a delimiter', () => {
@@ -205,7 +205,7 @@ describe('sh', () => {
   it('saves handles with > and supports && / ||', () => {
     const r = ok({ lang: 'sh', program: 'grep ERROR log > errors && wc -l errors' });
     expect(r.notes).toEqual(['wrote errors (2 lines)']);
-    expect(e.export(r.handle.name, 'text')).toBe('      2 errors\n');
+    expect(e.export(r.handle.name, 'text')).toBe('2 errors\n');
     expect(sh('grep NOPE log || echo none')).toBe('none\n');
     expect(e.list().find((h) => h.name === 'errors')?.kind).toBe('text');
   });

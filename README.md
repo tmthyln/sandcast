@@ -7,7 +7,7 @@ it already knows, all running over named datasets ("handles"):
 |-------|------------|--------|
 | `sql` | one DuckDB query (`SELECT` / `WITH` / `FROM` …) — joins, window functions, `GROUP BY ALL`, structs/lists for nested JSON — or `DESCRIBE` / `SUMMARIZE` / `SHOW` of a handle or query | DuckDB-WASM (synchronous build) |
 | `jq`  | a jq 1.8 filter; other handles are available as `$name` | jq-wasm |
-| `sh`  | a pipeline of built-ins over handles-as-files: `cat head tail cut grep sed sort uniq wc tr jq sql seq nl tac rev column paste tee echo printf ls describe`, with `\| ; && \|\| > >>` | our own parser + commands, RE2 regexes |
+| `sh`  | a pipeline of built-ins over handles-as-files: `cat head tail cut grep sed sort uniq wc tr jq sql seq nl tac rev column paste tee echo printf ls describe`, with `\| ; && \|\| > >>` and globs over handle names | our own parser + commands, RE2 regexes |
 
 Every call saves its result as a new handle (`as`, or `r1`, `r2`, …) and returns a truncated,
 agent-readable preview, so the agent chains steps by name instead of round-tripping data
@@ -121,9 +121,11 @@ interpreter is locked down:
   `DESCRIBE`) are rejected in favour of `ls`, since they'd expose internal tables.
 - **jq.** jq-wasm has an isolated in-memory filesystem; flags are allowlisted (no `--rawfile`,
   `--slurpfile`, `-f`, `-L`), and `import`/`include` are rejected.
-- **sh.** Not a real shell: no expansion of any kind (variables, globs, command substitution,
-  subshells, here-docs), no external programs, no filesystem. Redirections read and write
-  handles. Regexes use RE2 (linear time, so no ReDoS); backreferences are rejected rather than
+- **sh.** Not a real shell: no variables, command substitution, brace or tilde expansion,
+  subshells, here-docs or control flow, no external programs, no filesystem. Globs (`* ? [..]`)
+  match handle names, since handles act as files. Redirections read and write handles. Commands
+  follow GNU coreutils/sed/grep and util-linux behaviour, checked by differential tests against
+  the real tools (`test/parity`); options we don't implement are rejected, never ignored. Regexes use RE2 (linear time, so no ReDoS); backreferences are rejected rather than
   misread.
 
 Known gaps: jq's own regex functions (`test`, `match`, `sub`) use Oniguruma, which can
@@ -151,6 +153,8 @@ injection; label tool results as data in your agent loop.
 
 ```bash
 npm test            # vitest, runs the engine from source in Node
+npm run test:parity # sh vs GNU coreutils/sed/grep/util-linux/jq (golden.json when they're absent)
+npm run test:parity:record  # re-record test/parity/golden.json from the installed tools
 npm run dev         # playground at http://localhost:5199 (runs from source)
 npm run typecheck
 npm run build       # dist/
