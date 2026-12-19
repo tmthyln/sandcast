@@ -70,7 +70,7 @@
     "@types/d3": "^7.4.3",
     "@types/d3-sankey": "^0.12.5",
     "@types/node": "^26.6.6",
-    "apache-arrow": "^17.0.0",
+    "apache-arrow": "^21.2.0",
     "d3": "^7.9.2",
     "d3-sankey": "^0.12.3",
     "esbuild": "^0.28.2",
