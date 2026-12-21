@@ -9,13 +9,16 @@ import { chord, forceGraph, sankey, treemap } from './network.ts';
 
 export { ChartError, type ChartTool, type Row };
 
-export const CHARTS: ChartTool[] = [
-  stackedBar, groupedBar, divergingStackedBar, marimekko,
-  multiLine, stackedArea, indexChart, difference, horizon, candlestick, calendar, bump,
-  heatmap, histogram, boxPlot, beeswarm, ridgeline,
-  splom, connectedScatter, parallelCoordinates,
-  treemap, sankey, chord, forceGraph,
+/** The chart tools grouped by the kind of question they answer, for the playground's picker. */
+export const CHART_GROUPS: { label: string; charts: ChartTool[] }[] = [
+  { label: 'Compare categories', charts: [stackedBar, groupedBar, divergingStackedBar, marimekko] },
+  { label: 'Change over time', charts: [multiLine, stackedArea, indexChart, difference, horizon, candlestick, calendar, bump] },
+  { label: 'Distributions', charts: [heatmap, histogram, boxPlot, beeswarm, ridgeline] },
+  { label: 'Many variables', charts: [splom, connectedScatter, parallelCoordinates] },
+  { label: 'Hierarchies and networks', charts: [treemap, sankey, chord, forceGraph] },
 ];
+
+export const CHARTS: ChartTool[] = CHART_GROUPS.flatMap((g) => g.charts);
 
 const byName = new Map(CHARTS.map((c) => [c.name, c]));
 

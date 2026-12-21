@@ -89,13 +89,13 @@ export class Inspector {
     const body = $('ins-body');
     const info = this.info;
     for (const b of document.querySelectorAll<HTMLButtonElement>('#ins-mode button')) b.setAttribute('aria-pressed', String(b.dataset.mode === this.mode));
-    $('ins-name').textContent = info?.name ?? 'no handle selected';
+    $('ins-name').textContent = info?.name ?? 'No handle selected';
     $('ins-kind').hidden = !info;
     $('ins-kind').textContent = info?.kind ?? '';
     $('ins-meta').textContent = info ? `${info.size} ${info.kind === 'table' ? 'rows' : info.kind === 'json' ? 'items' : 'lines'} · from ${info.source}` : '';
     $<HTMLButtonElement>('ins-download').disabled = !info;
     if (!info) {
-      body.replaceChildren(el('pre', { className: 'raw hint', textContent: 'Click a handle on the left to inspect it.' }));
+      body.replaceChildren(el('pre', { className: 'raw hint', textContent: 'Pick a handle in the Data list to see everything in it.' }));
       $('ins-range').textContent = '';
       $('ins-agent').textContent = '';
       return;

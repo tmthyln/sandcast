@@ -31,6 +31,16 @@ export default defineConfig({
   plugins: [siteWasmUrls()],
   worker: { format: 'es', plugins: () => [siteWasmUrls()] },
   optimizeDeps: { exclude: ['@duckdb/duckdb-wasm', 'jq-wasm'] },
-  build: { outDir: '../site', emptyOutDir: true },
+  build: {
+    outDir: '../site',
+    emptyOutDir: true,
+    // Two pages: the landing page at / and the playground at /playground/.
+    rollupOptions: {
+      input: {
+        index: fileURLToPath(new URL('./index.html', import.meta.url)),
+        playground: fileURLToPath(new URL('./playground/index.html', import.meta.url)),
+      },
+    },
+  },
   server: { port: 5199, fs: { allow: ['..'] } },
 });

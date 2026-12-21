@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>sandcast playground</title>
+  <meta name="description" content="Try sandcast, in-browser data transformation for agents: ask a question, explore messy datasets, shape them with SQL, jq or sh, and chart the result." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../theme.css" />
+  <link rel="stylesheet" href="./playground.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="wordmark" href="/" title="About sandcast">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2.5h18l-6.5 6.5h-5z" fill="var(--bronze)"/><rect x="3.5" y="13" width="4.5" height="8.5" rx="1" fill="var(--accent)"/><rect x="9.75" y="10.5" width="4.5" height="11" rx="1" fill="var(--accent)"/><rect x="16" y="15.5" width="4.5" height="6" rx="1" fill="var(--accent)"/></svg>
+      sandcast
+    </a>
+    <span class="tagline">in-browser data transformation for agents</span>
+    <span class="spacer"></span>
+    <span class="status" id="status" role="status">starting…</span>
+    <a class="toplink" href="https://github.com/tmthyln/sandcast#readme">Docs</a>
+  </header>
+
+  <nav class="flow" role="tablist" aria-label="Playground steps">
+    <button role="tab" data-target="ask" aria-selected="true"><span class="n">1</span><span><b>Ask</b><small>pick a question</small></span></button>
+    <button role="tab" data-target="explore" aria-selected="false"><span class="n">2</span><span><b>Explore</b><small>look at the raw data</small></span></button>
+    <button role="tab" data-target="transform" aria-selected="false"><span class="n">3</span><span><b>Transform</b><small>shape it with sandcast</small></span></button>
+    <button role="tab" data-target="visualize" aria-selected="false"><span class="n">4</span><span><b>Visualize</b><small>draw it with a chart tool</small></span></button>
+  </nav>
+
+  <div class="qbar" id="qbar" hidden>
+    <span class="hint">Question</span>
+    <span class="qbar-text" id="qbar-text"></span>
+    <button class="btn ghost" id="qbar-steps">See the solution steps</button>
+  </div>
+  <main class="app">
+    <aside class="sidebar" aria-label="Data">
+      <div class="side-head">
+        <h2>Data</h2>
+        <span class="hint">handles the agent can use</span>
+      </div>
+      <h3>Datasets</h3>
+      <ul class="handles" id="handles"></ul>
+      <h3 id="results-head" hidden>Results</h3>
+      <ul class="handles" id="results"></ul>
+      <details class="load">
+        <summary>Add your own data</summary>
+        <div class="load-body">
+          <textarea id="load-data" rows="5" placeholder="Paste CSV, JSON, JSON lines or text"></textarea>
+          <div class="row">
+            <input type="text" id="load-name" placeholder="handle name" aria-label="Handle name" />
+            <select id="load-format" aria-label="Format">
+              <option value="auto">auto</option><option>csv</option><option>tsv</option>
+              <option>json</option><option>jsonl</option><option>text</option>
+            </select>
+          </div>
+          <button class="btn ghost" id="load-btn">Load</button>
+          <p class="hint" id="load-msg"></p>
+        </div>
+      </details>
+    </aside>
+
+    <!-- 1. Ask -->
+    <div class="view view-ask" data-view="ask">
+      <section class="panel qlist-panel">
+        <div class="panel-head"><h2>Questions</h2></div>
+        <p class="hint">Each one needs a transformation and a chart to answer well. The datasets are deliberately awkward: wide tables, nested JSON, raw logs.</p>
+        <ul class="qlist" id="qlist"></ul>
+      </section>
+      <section class="panel" id="qdetail">
+        <p class="q-text" id="q-text"></p>
+        <div class="chips" id="q-meta"></div>
+        <p class="why" id="q-why"></p>
+        <div class="row">
+          <button class="btn primary" id="q-run">Run the reference solution</button>
+          <span class="hint" id="q-status"></span>
+        </div>
+        <ol class="steps" id="q-steps"></ol>
+        <details class="answer"><summary>What the charts show</summary><p id="q-answer"></p></details>
+      </section>
+    </div>
+
+    <!-- 2. Explore -->
+    <div class="view" data-view="explore" hidden>
+      <section class="panel">
+        <div class="row ins-top">
+          <span class="inspect-title" id="ins-name">No handle selected</span>
+          <span class="kind" id="ins-kind" hidden></span>
+          <span class="hint" id="ins-meta"></span>
+          <span class="spacer"></span>
+          <div class="seg" id="ins-mode" role="group" aria-label="View as">
+            <button data-mode="table" aria-pressed="true">Table</button>
+            <button data-mode="raw" aria-pressed="false">Raw</button>
+          </div>
+          <button class="btn ghost" id="ins-download" disabled>Download</button>
+          <button class="btn primary" id="ins-transform" disabled>Transform this</button>
+        </div>
+        <p class="ins-desc" id="ins-desc"></p>
+        <div class="row ins-tools">
+          <input type="text" id="ins-filter" placeholder="Filter rows (case-insensitive)" aria-label="Filter" />
+          <span class="spacer"></span>
+          <span class="hint" id="ins-range"></span>
+          <button class="btn ghost icon" id="ins-prev" aria-label="Previous page">&larr;</button>
+          <button class="btn ghost icon" id="ins-next" aria-label="Next page">&rarr;</button>
+        </div>
+        <div class="data-wrap" id="ins-body"><pre class="raw hint">Pick a handle in the Data list to see everything in it.</pre></div>
+      </section>
+      <section class="panel">
+        <details id="ins-agent-wrap" open>
+          <summary>What the agent sees</summary>
+          <p class="hint">You see the full data here. The agent never does: it gets this bounded summary, plus a short preview after each call.</p>
+          <pre id="ins-agent" class="codebox"></pre>
+        </details>
+      </section>
+    </div>
+
+    <!-- 3. Transform -->
+    <div class="view view-split" data-view="transform" hidden>
+      <section class="panel">
+        <div class="row editor-bar">
+          <div class="seg" id="lang-tabs" role="group" aria-label="Language">
+            <button data-lang="sql" aria-pressed="true">sql</button>
+            <button data-lang="jq" aria-pressed="false">jq</button>
+            <button data-lang="sh" aria-pressed="false">sh</button>
+          </div>
+          <label id="input-wrap" hidden>input <select id="jq-input"></select></label>
+          <label id="flags-wrap" hidden>flags <input type="text" id="jq-flags" placeholder="-r" /></label>
+          <label>save as <input type="text" id="as" placeholder="r1, r2…" /></label>
+          <span class="spacer"></span>
+          <button class="btn primary" id="run" title="Ctrl+Enter">Run <kbd>Ctrl ↵</kbd></button>
+        </div>
+        <textarea id="program" spellcheck="false" aria-label="Program"></textarea>
+        <div class="examples-wrap">
+          <span class="hint">Examples</span>
+          <div class="examples" id="examples"></div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Tool result</h2>
+          <span class="hint">exactly what the agent sees</span>
+          <span class="spacer"></span>
+          <button class="btn ghost" id="to-explore" hidden>Inspect</button>
+          <button class="btn primary" id="to-chart" hidden>Chart this result</button>
+        </div>
+        <pre id="output" class="codebox">Run a program to see its result. Every result is saved as a new handle you can chain from.</pre>
+      </section>
+      <section class="panel span">
+        <details>
+          <summary>Tool definitions given to the model (sandcast and 24 chart tools)</summary>
+          <pre id="tooldef" class="codebox"></pre>
+        </details>
+      </section>
+    </div>
+
+    <!-- 4. Visualize -->
+    <div class="view view-split view-viz" data-view="visualize" hidden>
+      <section class="panel span">
+        <div class="picker" id="chart-picker" role="radiogroup" aria-label="Chart tool"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="chart-title">Chart</h2>
+          <a id="chart-gallery" class="hint" target="_blank" rel="noopener">d3 gallery original</a>
+          <span class="spacer"></span>
+          <button class="btn primary" id="chart-run" title="Ctrl+Enter">Draw <kbd>Ctrl ↵</kbd></button>
+        </div>
+        <p class="hint" id="chart-desc"></p>
+        <textarea id="chart-input" spellcheck="false" aria-label="Chart tool input (JSON)"></textarea>
+        <div class="need" id="chart-need" hidden></div>
+        <p class="hint" id="chart-cols"></p>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>Tool result</h2><span class="hint">text and image returned to the agent</span></div>
+        <pre id="chart-output" class="codebox">Draw a chart to see its result.</pre>
+        <div class="chart-box" id="chart-svg"></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="../main.ts"></script>
+</body>
+</html>

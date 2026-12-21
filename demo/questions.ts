@@ -73,7 +73,7 @@ const REQ = sql('req', `SELECT strptime(regexp_extract(line, '\\[([^ \\]]+)', 1)
   regexp_extract(line, '"([A-Z]+) ', 1) AS method,
   regexp_replace(regexp_extract(line, '"[A-Z]+ ([^ ?]+)', 1), '/\\d+$', '/:id') AS endpoint,
   regexp_extract(line, '" (\\d{3}) ', 1)::INT AS status,
-  regexp_extract(line, 'rt=([\\d.]+)', 1)::DOUBLE AS rt_s,
+  regexp_extract(line, ' rt=([\\d.]+)', 1)::DOUBLE AS rt_s,
   regexp_extract(line, '"([^"]*)" rt=', 1) AS agent
 FROM access_log`);
 

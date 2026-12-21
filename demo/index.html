@@ -3,223 +3,204 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>sandcast playground</title>
-  <style>
-    :root {
-      --bg: #f7f6f3; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6a66; --line: #e3e1db;
-      --accent: #1f6f5c; --accent-ink: #ffffff; --err: #a3341f; --code-bg: #fbfaf8;
-      --mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
-      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #161615; --panel: #1f1f1d; --ink: #ecebe7; --muted: #9c9a94; --line: #34332f;
-        --accent: #5cc4a7; --accent-ink: #0d1f1a; --err: #f08a72; --code-bg: #1a1a18;
-      }
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--sans); }
-    header { display: flex; align-items: baseline; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
-    header h1 { margin: 0; font: 600 18px var(--mono); letter-spacing: -0.02em; }
-    header p { margin: 0; color: var(--muted); }
-    header .status { margin-left: auto; font: 12px var(--mono); color: var(--muted); }
-    main { display: grid; grid-template-columns: 290px 1fr; gap: 16px; padding: 16px 20px; max-width: 1400px; }
-    @media (max-width: 860px) { main { grid-template-columns: 1fr; padding: 12px 16px; } }
-    section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; min-width: 0; }
-    h2 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
-    .stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-    ul.handles { list-style: none; margin: 0; padding: 0; }
-    ul.handles li { padding: 6px 8px; border-radius: 6px; cursor: pointer; display: flex; gap: 8px; align-items: baseline; }
-    ul.handles li:hover { background: var(--code-bg); }
-    ul.handles .name { font: 600 13px var(--mono); }
-    ul.handles .meta { color: var(--muted); font-size: 12px; margin-left: auto; white-space: nowrap; }
-    .kind { font: 11px var(--mono); padding: 0 5px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); }
-    textarea, input, select, button { font: inherit; color: inherit; }
-    textarea, input[type=text], select {
-      width: 100%; background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px;
-    }
-    textarea { font: 13px/1.5 var(--mono); resize: vertical; }
-    #program { min-height: 110px; }
-    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .row > label { font-size: 12px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
-    .row input[type=text] { width: 140px; }
-    .tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-    .tabs button { border: 0; background: transparent; padding: 5px 12px; font: 13px var(--mono); cursor: pointer; }
-    .tabs button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); }
-    button.primary { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 6px; padding: 6px 14px; font-weight: 600; cursor: pointer; }
-    button.ghost { background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
-    .spacer { flex: 1; }
-    pre { margin: 0; font: 12.5px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; overflow-x: auto; }
-    #output { background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px; min-height: 120px; }
-    #output.err { color: var(--err); }
-    .examples { display: flex; flex-wrap: wrap; gap: 6px; }
-    .examples button { font: 12px var(--mono); background: var(--code-bg); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
-    .examples button:hover { border-color: var(--accent); }
-    .hint { color: var(--muted); font-size: 12px; }
-    details summary { cursor: pointer; color: var(--muted); font-size: 12px; }
-    kbd { font: 11px var(--mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; }
-    nav.views { display: flex; gap: 4px; padding: 10px 20px 0; border-bottom: 1px solid var(--line); }
-    nav.views button { border: 0; background: transparent; padding: 8px 14px; font: 600 13px var(--sans); color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; }
-    nav.views button[aria-selected=true] { color: var(--ink); border-bottom-color: var(--accent); }
-    [data-view][hidden] { display: none !important; }
-    .chart-box { background: #fcfcfb; border: 1px solid var(--line); border-radius: 6px; overflow: auto; }
-    .chart-box svg { display: block; max-width: 100%; height: auto; }
-    .chart-box:empty { display: none; }
-    #chart-input { min-height: 160px; }
-    .qlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
-    .qlist li { padding: 7px 8px; border-radius: 6px; cursor: pointer; }
-    .qlist li:hover { background: var(--code-bg); }
-    .qlist li[aria-current=true] { background: var(--code-bg); outline: 1px solid var(--accent); }
-    .qlist .qid { font: 600 12px var(--mono); }
-    .qlist .qcharts { font-size: 11.5px; color: var(--muted); }
-    .q-text { font-size: 15px; margin: 0 0 6px; }
-    .step { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
-    .step .label { font: 600 12px var(--mono); color: var(--muted); }
-    .step pre.prog { background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
-    .chip { font: 11px var(--mono); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; color: var(--muted); }
-    ul.handles li[aria-current=true] { background: var(--code-bg); outline: 1px solid var(--accent); }
-    .inspect-title { font: 600 15px var(--mono); }
-    .data-wrap { overflow: auto; max-height: 70vh; border: 1px solid var(--line); border-radius: 6px; background: var(--code-bg); }
-    table.data { border-collapse: collapse; font: 12px/1.4 var(--mono); min-width: 100%; }
-    table.data th, table.data td { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; white-space: pre; max-width: 480px; overflow: hidden; text-overflow: ellipsis; }
-    table.data th { position: sticky; top: 0; background: var(--panel); cursor: pointer; user-select: none; z-index: 1; }
-    table.data th .ctype { display: block; font-weight: 400; font-size: 10.5px; color: var(--muted); }
-    table.data td.num { text-align: right; }
-    table.data td.rn, table.data th.rn { color: var(--muted); text-align: right; cursor: default; }
-    table.data .null { color: var(--muted); font-style: italic; }
-    table.data tr:hover td { background: var(--panel); }
-    pre.raw { padding: 8px 10px; white-space: pre; word-break: normal; }
-    pre.raw .ln { color: var(--muted); user-select: none; display: inline-block; text-align: right; margin-right: 12px; }
-  </style>
+  <title>sandcast: in-browser data transformation for agents</title>
+  <meta name="description" content="sandcast gives a language model one sandboxed tool for reshaping data in the browser: SQL, jq and a shell-style pipeline over named datasets, with no code execution." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./theme.css" />
+  <link rel="stylesheet" href="./landing/landing.css" />
 </head>
 <body>
-  <header>
-    <h1>sandcast</h1>
-    <p>sql · jq · sh over named handles, sandboxed in a worker</p>
-    <span class="status" id="status">starting…</span>
+  <header class="site">
+    <a class="wordmark" href="/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2.5h18l-6.5 6.5h-5z" fill="var(--bronze)"/><rect x="3.5" y="13" width="4.5" height="8.5" rx="1" fill="var(--accent)"/><rect x="9.75" y="10.5" width="4.5" height="11" rx="1" fill="var(--accent)"/><rect x="16" y="15.5" width="4.5" height="6" rx="1" fill="var(--accent)"/></svg>
+      sandcast
+    </a>
+    <nav>
+      <a href="#fit">How it fits</a>
+      <a href="#uses">Uses</a>
+      <a href="#integrate">Integrate</a>
+      <a href="https://github.com/tmthyln/sandcast">GitHub</a>
+      <a class="btn primary" href="/playground/">Playground</a>
+    </nav>
   </header>
-  <nav class="views" role="tablist">
-    <button role="tab" data-target="run" aria-selected="true">sandcast</button>
-    <button role="tab" data-target="charts" aria-selected="false">Chart tools</button>
-    <button role="tab" data-target="questions" aria-selected="false">Questions</button>
-    <button role="tab" data-target="data" aria-selected="false">Inspect data</button>
-  </nav>
+
   <main>
-    <div class="stack">
-      <section>
-        <h2>Handles</h2>
-        <ul class="handles" id="handles"></ul>
-        <p class="hint">Click a handle to inspect its full data. The playground datasets are deliberately awkward: see the Questions tab.</p>
-      </section>
-      <section>
-        <h2>Load data</h2>
-        <div class="stack" style="gap:8px">
-          <textarea id="load-data" rows="5" placeholder="Paste CSV, JSON, JSON lines or text"></textarea>
-          <div class="row">
-            <input type="text" id="load-name" placeholder="name" />
-            <select id="load-format" style="width:auto">
-              <option value="auto">auto</option><option>csv</option><option>tsv</option>
-              <option>json</option><option>jsonl</option><option>text</option>
-            </select>
-            <button class="ghost" id="load-btn">Load</button>
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>In-browser data transformation for agents</h1>
+        <p class="lede">sandcast gives a language model one sandboxed tool for reshaping data: SQL, jq and a shell-style pipeline over named datasets, running in a Web Worker in the page. The model turns raw logs, nested JSON and wide spreadsheets into tidy tables, then hands them to your chart tools.</p>
+        <div class="cta">
+          <a class="btn primary big" href="/playground/">Open the playground</a>
+          <button class="install" id="copy-install" title="Copy to clipboard"><code>npm install sandcast</code><span id="copy-msg">Copy</span></button>
+        </div>
+        <ul class="facts">
+          <li><b>No code execution.</b> The model writes queries, never JavaScript.</li>
+          <li><b>Nothing leaves the tab.</b> No server-side sandbox, no upload.</li>
+          <li><b>Small context.</b> Results stay in the worker; the model sees bounded previews.</li>
+        </ul>
+      </div>
+
+      <figure class="transcript" aria-label="An agent answering a question with sandcast and a chart tool">
+        <div class="turn user">
+          <span class="who">User</span>
+          <p>Did search get slower in March? The server log is loaded as <code>access_log</code>.</p>
+        </div>
+        <div class="turn call">
+          <span class="who">sandcast sql, saved as req</span>
+          <pre>SELECT strptime(regexp_extract(line, '\[([^ \]]+)', 1), …) AS ts,
+  regexp_extract(line, '"[A-Z]+ ([^ ?]+)', 1) AS endpoint,
+  regexp_extract(line, ' rt=([\d.]+)', 1)::DOUBLE AS rt_s, …
+FROM access_log</pre>
+          <pre class="result">ok: req: table, 17977 rows × 6 cols (ts TIMESTAMP, endpoint VARCHAR, rt_s DOUBLE, …)</pre>
+        </div>
+        <div class="turn call">
+          <span class="who">sandcast sql, saved as search_6h</span>
+          <pre>SELECT time_bucket(INTERVAL 6 HOUR, ts) AS period,
+  quantile_cont(rt_s, 0.5) AS p50, quantile_cont(rt_s, 0.9) AS p90
+FROM req WHERE endpoint = '/search' GROUP BY ALL</pre>
+          <pre class="result">ok: search_6h: table, 224 rows × 3 cols (period TIMESTAMP, percentile VARCHAR, seconds DOUBLE)</pre>
+        </div>
+        <div class="turn call">
+          <span class="who">chart_multi_line</span>
+          <pre>{ "data": "search_6h", "x": "period", "y": "seconds", "series": "percentile", "log": true }</pre>
+          <img src="./landing/latency-chart.svg" alt="Line chart of /search response time per 6 hours: p50 stays near 0.1 s all month; p90 jumps from about 0.12 s to about 1 s on 16 March." width="820" height="500" />
+        </div>
+        <div class="turn agent">
+          <span class="who">Agent</span>
+          <p>Yes. From 16 March around 14:00 UTC, p90 jumps from about 0.12 s to 1.1 s while the median barely moves. Some searches got much slower, the rest didn't: it looks like a cache miss path, not a general slowdown.</p>
+        </div>
+        <figcaption>A real run from the playground. The log has 17,977 lines; the model never saw more than a few of them.</figcaption>
+      </figure>
+    </section>
+
+    <section class="band" id="fit">
+      <div class="wrap">
+        <h2>Where it fits</h2>
+        <p class="sec-lede">sandcast is the transformation step in a browser-based analysis agent. Your app supplies the data and the chart tools; sandcast lets the model get from one to the other without writing code you would have to trust.</p>
+        <div class="fit">
+          <div class="node agent-node">
+            <b>The model</b>
+            <span>any LLM with tool use, called from your app</span>
+          </div>
+          <div class="links">
+            <div class="link"><span class="out">sandcast call: <code>{lang, program, as}</code></span><span class="back">bounded preview of the new handle</span></div>
+            <div class="link"><span class="out">chart call: <code>{data: "search_6h", x, y, …}</code></span><span class="back">chart image the model can look at</span></div>
+          </div>
+          <div class="tab">
+            <span class="tab-label">Browser tab</span>
+            <div class="node">
+              <b>sandcast worker</b>
+              <span>DuckDB, jq and a shell over named handles</span>
+              <div class="handles"><code>access_log</code><code>req</code><code>search_6h</code></div>
+            </div>
+            <div class="node">
+              <b>Your chart tools</b>
+              <span>read a handle by name, draw one mark per row</span>
+            </div>
           </div>
         </div>
-      </section>
-    </div>
-    <div class="stack" data-view="run">
-      <section>
-        <div class="row" style="margin-bottom:10px">
-          <div class="tabs" id="lang-tabs" role="group" aria-label="Language">
-            <button data-lang="sql" aria-pressed="true">sql</button>
-            <button data-lang="jq" aria-pressed="false">jq</button>
-            <button data-lang="sh" aria-pressed="false">sh</button>
-          </div>
-          <label id="input-wrap" hidden>input <select id="jq-input" style="width:auto"></select></label>
-          <label id="flags-wrap" hidden>flags <input type="text" id="jq-flags" placeholder="-r" /></label>
-          <label>as <input type="text" id="as" placeholder="auto (r1, r2…)" /></label>
-          <span class="spacer"></span>
-          <span class="hint"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span>
-          <button class="primary" id="run">Run</button>
-        </div>
-        <textarea id="program" spellcheck="false"></textarea>
-        <div class="examples" id="examples" style="margin-top:10px"></div>
-      </section>
-      <section>
-        <h2>Tool result <span style="text-transform:none;letter-spacing:0">(exactly what the agent sees)</span></h2>
-        <pre id="output">Run a program to see its result.</pre>
-      </section>
-      <section>
-        <details>
-          <summary>Tool definitions given to the model (sandcast + 24 charts)</summary>
-          <pre id="tooldef" style="margin-top:8px"></pre>
-        </details>
-      </section>
-    </div>
-    <div class="stack" data-view="charts" hidden>
-      <section>
-        <div class="row" style="margin-bottom:10px">
-          <select id="chart-tool" style="width:auto"></select>
-          <a id="chart-gallery" class="hint" target="_blank" rel="noopener">d3 gallery</a>
-          <span class="spacer"></span>
-          <span class="hint"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span>
-          <button class="primary" id="chart-run">Draw</button>
-        </div>
-        <p class="hint" id="chart-desc" style="margin:0 0 8px"></p>
-        <textarea id="chart-input" spellcheck="false"></textarea>
-        <p class="hint" style="margin:6px 0 0">Tool input as JSON. Data comes from a handle: shape it on the sandcast tab first.</p>
-      </section>
-      <section>
-        <h2>Tool result</h2>
-        <pre id="chart-output">Draw a chart to see its result.</pre>
-        <div class="chart-box" id="chart-svg" style="margin-top:10px"></div>
-      </section>
-    </div>
-    <div class="stack" data-view="questions" hidden>
-      <section id="qdetail" hidden>
-        <p class="q-text" id="q-text"></p>
-        <div class="row" id="q-meta"></div>
-        <p class="hint" id="q-why"></p>
-        <div class="row"><button class="primary" id="q-run">Run reference solution</button><span class="hint" id="q-status"></span></div>
-        <div id="q-steps"></div>
-        <details style="margin-top:12px"><summary>Expected answer</summary><p id="q-answer"></p></details>
-      </section>
-      <section>
-        <h2>Example questions</h2>
-        <p class="hint" style="margin-top:0">Each needs both a transformation in sandcast and a chart to answer well. Pick one to see its reference solution.</p>
-        <ul class="qlist" id="qlist"></ul>
-      </section>
-    </div>
-    <div class="stack" data-view="data" hidden>
-      <section>
-        <div class="row" style="margin-bottom:8px">
-          <span class="inspect-title" id="ins-name">no handle selected</span>
-          <span class="kind" id="ins-kind" hidden></span>
-          <span class="hint" id="ins-meta"></span>
-          <span class="spacer"></span>
-          <div class="tabs" id="ins-mode" role="group" aria-label="View as">
-            <button data-mode="table" aria-pressed="true">table</button>
-            <button data-mode="raw" aria-pressed="false">raw</button>
-          </div>
-          <button class="ghost" id="ins-download" disabled>Download</button>
-        </div>
-        <p class="hint" style="margin:0 0 8px">Only you see this view. The agent never gets the full data, only the bounded summaries and previews shown under &ldquo;What the agent sees&rdquo;.</p>
-        <div class="row" style="margin-bottom:8px">
-          <input type="text" id="ins-filter" placeholder="filter (substring, case-insensitive)" style="width:260px" />
-          <span class="spacer"></span>
-          <span class="hint" id="ins-range"></span>
-          <button class="ghost" id="ins-prev">&larr;</button>
-          <button class="ghost" id="ins-next">&rarr;</button>
-        </div>
-        <div class="data-wrap" id="ins-body"><pre class="raw hint">Click a handle on the left to inspect it.</pre></div>
-      </section>
-      <section>
-        <details id="ins-agent-wrap">
-          <summary>What the agent sees (describe)</summary>
-          <pre id="ins-agent" style="margin-top:8px"></pre>
-        </details>
-      </section>
-    </div>
+        <ol class="flow-steps">
+          <li><b>Load.</b> Your app loads files, API responses or pasted text as named handles.</li>
+          <li><b>Explore.</b> The model sees the handle list and samples or summarizes what it needs.</li>
+          <li><b>Transform.</b> It parses, joins, unpivots and aggregates with SQL, jq or sh. Each result is a new handle it can chain from.</li>
+          <li><b>Visualize.</b> A chart tool draws a handle and returns the image, so the model answers from what it sees.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap" id="uses">
+      <h2>What people use it for</h2>
+      <div class="uses">
+        <article>
+          <h3>Agents that make charts</h3>
+          <p>Ask a question about a dataset; the model shapes the data with sandcast and draws it with your chart tools. Every chart is backed by a query you can read and rerun.</p>
+          <pre>chart_heatmap {"data": "err_grid", "x": "hour_utc", "y": "weekday"}</pre>
+        </article>
+        <article>
+          <h3>A scriptable CyberChef</h3>
+          <p>Decode, filter, regroup and convert data in the browser with tools people already know: SQL, jq, grep, sed, sort and uniq instead of drag-and-drop recipes. Write the pipeline yourself or ask a model for it in plain English.</p>
+          <pre>grep '" 503 ' access_log | cut -d' ' -f1 | sort | uniq -c | sort -rn</pre>
+        </article>
+        <article>
+          <h3>Big files, small context</h3>
+          <p>An 18,000-line log never enters the prompt. The model refers to data by handle name and sees only summaries and short previews, so token cost stays flat as files grow.</p>
+          <pre>ok: req: table, 17977 rows × 6 cols [105 ms]</pre>
+        </article>
+        <article>
+          <h3>Private, local analysis</h3>
+          <p>Data loaded into sandcast stays in the user's tab: there's no upload and no server sandbox to run. The package has no runtime dependencies and installs airgapped from a single tarball.</p>
+          <pre>npm install ./sandcast-0.1.0.tgz --offline</pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="band" id="integrate">
+      <div class="wrap">
+        <h2>Integrate it</h2>
+        <p class="sec-lede">sandcast ships the tool definition in the Anthropic format and formats every result as text a model can read. Wire it into the agent loop you already have.</p>
+        <ol class="integrate">
+          <li>
+            <div><h3>Install</h3>
+            <p>DuckDB, jq, Arrow and RE2 are bundled with their wasm, so there are no runtime dependencies. With Vite there's nothing to configure.</p></div>
+            <pre class="code">npm install sandcast</pre>
+          </li>
+          <li>
+            <div><h3>Load data as handles</h3>
+            <p>Each dataset gets a name. The model refers to it by that name and never needs the data itself in its context.</p></div>
+            <pre class="code"><span class="k">import</span> { Sandcast, sandcastTool, formatHandles } <span class="k">from</span> <span class="s">'sandcast'</span>;
+
+<span class="k">const</span> sp = <span class="k">await</span> Sandcast.create({ timeoutMs: <span class="n">10_000</span> });
+<span class="k">await</span> sp.load(<span class="s">'access_log'</span>, logText);   <span class="c">// csv, tsv, json, jsonl or text</span>
+<span class="k">await</span> sp.load(<span class="s">'users'</span>, [{ id: <span class="s">'alice'</span> }]); <span class="c">// JS values load as JSON</span></pre>
+          </li>
+          <li>
+            <div><h3>Give the model the tool</h3>
+            <p>Pass <code>sandcastTool</code> with your chart tools and list the handles in the system prompt. Answer each sandcast call with <code>callTool</code>.</p>
+            <p>On a server, <code>sandcast/node</code> runs the same engine in-process. See the <a href="https://github.com/tmthyln/sandcast#readme">README</a> for bundlers, static hosting and the full API.</p></div>
+            <pre class="code"><span class="k">const</span> res = <span class="k">await</span> client.messages.create({
+  model, messages, max_tokens: <span class="n">4096</span>,
+  tools: [sandcastTool, ...chartTools],
+  system: <span class="s">`Datasets:\n${</span>formatHandles(<span class="k">await</span> sp.list())<span class="s">}`</span>,
+});
+<span class="k">for</span> (<span class="k">const</span> block <span class="k">of</span> res.content) {
+  <span class="k">if</span> (block.type === <span class="s">'tool_use'</span> &amp;&amp; block.name === <span class="s">'sandcast'</span>) {
+    <span class="k">const</span> text = <span class="k">await</span> sp.callTool(block.input); <span class="c">// "ok: r1: table, 4 rows × 2 cols …"</span>
+    toolResults.push({ type: <span class="s">'tool_result'</span>, tool_use_id: block.id, content: text });
+  }
+}</pre>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap" id="safety">
+      <h2>What the model can't do</h2>
+      <ul class="limits">
+        <li><b>Run code.</b> It only writes programs in three interpreted languages. There is no <code>eval</code> path.</li>
+        <li><b>Reach the network or files.</b> DuckDB's external access, extensions and settings are locked before any query runs; jq has no file flags; the shell has no filesystem.</li>
+        <li><b>Change anything.</b> SQL must be exactly one query, wrapped in <code>CREATE TABLE … AS</code>: no DDL, <code>COPY</code>, <code>ATTACH</code> or <code>SET</code>.</li>
+        <li><b>Hang the page.</b> Every call has a deadline; a runaway worker is replaced and its handles rebuilt. Shell regexes use RE2, so no catastrophic backtracking.</li>
+      </ul>
+      <div class="closing">
+        <p>Try it on deliberately messy datasets, with twenty example questions and their reference solutions.</p>
+        <a class="btn primary big" href="/playground/">Open the playground</a>
+      </div>
+    </section>
   </main>
-  <script type="module" src="./main.ts"></script>
+
+  <footer class="site">
+    <span>sandcast is MIT licensed.</span>
+    <a href="https://github.com/tmthyln/sandcast">Source on GitHub</a>
+    <a href="https://github.com/tmthyln/sandcast/blob/main/SECURITY.md">Security policy</a>
+  </footer>
+
+  <script type="module">
+    const btn = document.getElementById('copy-install');
+    btn.onclick = async () => {
+      try { await navigator.clipboard.writeText('npm install sandcast'); document.getElementById('copy-msg').textContent = 'Copied'; }
+      catch { document.getElementById('copy-msg').textContent = 'Select and copy'; }
+      setTimeout(() => (document.getElementById('copy-msg').textContent = 'Copy'), 1600);
+    };
+  </script>
 </body>
 </html>

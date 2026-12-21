@@ -155,7 +155,7 @@ injection; label tool results as data in your agent loop.
 npm test            # vitest, runs the engine from source in Node
 npm run test:parity # sh vs GNU coreutils/sed/grep/util-linux/jq (golden.json when they're absent)
 npm run test:parity:record  # re-record test/parity/golden.json from the installed tools
-npm run dev         # playground at http://localhost:5199 (runs from source)
+npm run dev         # site at http://localhost:5199, playground at /playground/ (runs from source)
 npm run typecheck
 npm run build       # dist/
 npm run test:dist   # smoke test of the built dist/node.js
@@ -167,18 +167,21 @@ alias for DuckDB's synchronous browser build (not in its exports map); see
 
 ## Playground
 
-`npm run dev` opens the playground. It has four tabs:
+`npm run dev` serves the site: a landing page at `/` and the playground at `/playground/`.
+The playground follows an analysis in four steps, and each step can hand its result to the next:
 
-- **sandcast**: run programs over the loaded handles.
-- **Chart tools**: 24 agent tools modeled on d3 gallery charts (stacked, grouped and diverging
+- **Ask**: 20 questions, each with a reference solution: sandcast calls, then chart calls. Any
+  step opens in Transform or Visualize.
+- **Explore**: the full contents of a handle (click one in the Data list), as a sortable,
+  filterable table or as raw text, next to the bounded `describe` view the agent gets. This is
+  for the person running the playground; agents only ever see summaries and previews.
+- **Transform**: run sandcast programs over the loaded handles and see exactly what the agent
+  would see.
+- **Visualize**: 24 agent tools modeled on d3 gallery charts (stacked, grouped and diverging
   bars, Marimekko, lines, streamgraph, index, difference, horizon, candlestick, calendar, bump,
   heatmap, histogram, box plot, beeswarm, ridgeline, scatterplot matrix, connected scatter,
   parallel coordinates, treemap, Sankey, chord and force-directed graph). Each draws a handle
   and returns an image.
-- **Questions**: 20 questions, each with a reference solution: sandcast calls, then chart calls.
-- **Inspect data**: the full contents of a handle (click one in the list), as a sortable,
-  filterable table or as raw text, next to the bounded `describe` view the agent gets. This is
-  for the person running the playground; agents only ever see summaries and previews.
 
 Each chart tool takes a handle and column names and draws exactly one mark per row. It never
 aggregates, pivots or parses: that work belongs in sandcast. When the input has the wrong
